@@ -1,10 +1,12 @@
 # 在 Windows 上安装 Malo
 
-[返回首页](../README.md) · [v0.9.0 更新说明](../CHANGELOG.md) · [阅读和编辑](分享版使用说明.md)
+[返回首页](../README.zh-CN.md) · [English](windows.en.md) · [v0.9.0 更新说明](../CHANGELOG.md) · [阅读和编辑](分享版使用说明.md)
 
 ## 选对文件
 
-在 Malo 的 GitHub 项目页打开 **Releases**，找到标有 **v0.9.0** 的预发布条目，展开 **Assets**。只想使用 Malo，下载 **Malo-0.9.0-Setup-x64.exe** 即可。想看代码或自己构建，取 **Malo-0.9.0-source.zip**，参见[构建说明](../BUILD.md)。两份文件各有一个同名的 `.sha256` 校验文件。
+[下载安装包](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe)（约 65 MiB） · [完整源码](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.0/Malo-0.9.0-source.zip) · [查看 v0.9.0 的四份附件与校验值](https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.0)
+
+使用 Malo 只需下载 **Malo-0.9.0-Setup-x64.exe**。自己构建时取 **Malo-0.9.0-source.zip**，参见[构建说明](../BUILD.md)。两份文件各有一个同名的 `.sha256` 校验文件。另见 [GitHub 同版下载](https://github.com/mario110333/Malo/releases/tag/v0.9.0)。
 
 这是 Windows x64 预览版，面向 Windows 10 1903 及以上版本和 Windows 11。安装需要管理员确认，平时读写用普通账户。程序使用 Microsoft Edge WebView2 Runtime。电脑已有运行时时可离线安装，缺少时安装向导会提示联网获取。暂时无法联网，可以取消，等运行时装好后重试。
 

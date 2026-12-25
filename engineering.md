@@ -1,4 +1,4 @@
-[← 返回 Malo 项目首页](README.md)
+[← 返回 Malo 项目首页](README.zh-CN.md) · [English](engineering.en.md)
 
 # Malo 的读写设计与实测记录
 
@@ -39,4 +39,4 @@ Windows 端由 C# 通过 WebView2 接收文件操作。写回已有文件时，�
 
 **长文输入**　复用 Markdown 首次解析得到的普通文本节点，缩小标签显示未保存标记时需要重新计算样式的范围。测试用 Windows 开发程序打开含 100 万个 UTF-16 码元的 Markdown，在首段输入，计至目标字形有尺寸且能在对应坐标命中。这个指标不包含中文输入法选词，也不能代表所有机器的显示延迟。
 
-[返回项目首页](README.md)
+[返回项目首页](README.zh-CN.md)

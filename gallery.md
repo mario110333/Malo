@@ -1,4 +1,4 @@
-[返回 Malo](README.md)　·　[57 秒演示](assets/Malo-1080p.mp4)　·　[观看 4K 版](assets/Malo-4K.mp4)
+[返回 Malo](README.zh-CN.md)　·　[57 秒演示](assets/Malo-1080p.mp4)　·　[观看 4K 版](assets/Malo-4K.mp4) · [English](gallery.en.md)
 
 # 在 Malo 里读和写
 
@@ -34,4 +34,4 @@
 
 [![点第二条出处查看旧库适用范围，右边保留回答。使用本地示例回复](assets/ai.webp)](assets/ai.webp)
 
-[返回 Malo](README.md)　·　[技术细节和实测记录](engineering.md)
+[返回 Malo](README.zh-CN.md)　·　[技术细节和实测记录](engineering.md)
