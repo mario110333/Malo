@@ -46,10 +46,10 @@ export function PlainVersionHistory({ doc, onRestoreCopy, onClose, scopeLabel, t
     </select></label>}
     {selected && <>
       <details className="plain-history-source"><summary>{t('保留时间与来源')}</summary>
-        <p>{t('保留于')}：{new Date(selected.version.retainedAt).toLocaleString()}</p>
-        <p>{t('来源')}：{selected.version.source.filePath ?? t('来源路径未知')}</p>
-        <p>{t('原文件版本')}：{selected.version.source.fileVersion ?? t('来源版本未知')}</p>
-        {!!selected.version.source.assetRoot && <p>{t('资源位置')}：{selected.version.source.assetRoot}</p>}
+        <p>{t('保留于')}{t('：')}{new Date(selected.version.retainedAt).toLocaleString()}</p>
+        <p>{t('来源')}{t('：')}{selected.version.source.filePath ?? t('来源路径未知')}</p>
+        <p>{t('原文件版本')}{t('：')}{selected.version.source.fileVersion ?? t('来源版本未知')}</p>
+        {!!selected.version.source.assetRoot && <p>{t('资源位置')}{t('：')}{selected.version.source.assetRoot}</p>}
       </details>
       <FileTextComparison local={selected.version.content} disk={opened.draft ?? opened.content} t={t} busy={busy}
         beforeLabel={selected.pending ? '待确认保存前版本' : '旧正式版本'} afterLabel={opened.draft !== undefined ? '当前工作稿' : '当前已保存稿'} navigationLabel="版本变化导航" />

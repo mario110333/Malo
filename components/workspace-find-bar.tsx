@@ -1,3 +1,4 @@
+import { searchErrorLabel } from '@/lib/search-error-label';
 import { isCompositionKey } from '@/lib/keyboard-composition';
 import { expandReplacement, unquoteReplacement } from '@/lib/compact-search';
 import { documentSourceLabel } from '@/lib/document-source';
@@ -265,7 +266,7 @@ export function WorkspaceFindBar({
             role={result.error ? 'alert' : 'status'}
           >
             {result.error
-              ? t(result.error)
+              ? searchErrorLabel(result.error, t)
               : whitespaceOnly
                 ? t('仅空白查询请使用源码查找')
                 : notice}
@@ -396,7 +397,7 @@ export function WorkspaceFindBar({
               .map((match, index) => (
                 <button
                   key={index}
-                  title={findChapter(item, match) ?? `${t('第')} ${match.line} ${t('行')}`}
+                  title={findChapter(item, match) ?? t('第 {n} 行').replace('{n}', String(match.line))}
                   aria-current={
                     current?.id === item.id && current.index === index
                       ? 'true'
@@ -489,7 +490,7 @@ export function WorkspaceFindBar({
         onClose={navigation.cancelReplacement} onApply={navigation.confirmReplacement}
         read={index=>{
           const match=review.matches[index];
-          return {label:t('第')+' '+match.line+' '+t('行'),value:review.text,from:match.from,to:match.to,
+          return {label:t('第 {n} 行').replace('{n}', String(match.line)),value:review.text,from:match.from,to:match.to,
             insert:review.regexp?expandReplacement(match,review.replacement):unquoteReplacement(review.replacement)};
         }}/>}
     </div>

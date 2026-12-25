@@ -1,12 +1,12 @@
 # 在 Windows 上安装 Malo
 
-[返回首页](../README.zh-CN.md) · [English](windows.en.md) · [v0.9.0 更新说明](../CHANGELOG.md) · [阅读和编辑](分享版使用说明.md)
+[返回首页](../README.zh-CN.md) · [English](windows.en.md) · [v0.9.1 更新说明](../CHANGELOG.md) · [阅读和编辑](分享版使用说明.md)
 
 ## 选对文件
 
-[下载安装包](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe)（约 65 MiB） · [完整源码](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.0/Malo-0.9.0-source.zip) · [查看 v0.9.0 的四份附件与校验值](https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.0)
+[下载安装包](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.1/Malo-0.9.1-Setup-x64.exe)（约 65 MiB） · [完整源码](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.1/Malo-0.9.1-source.zip) · [查看 v0.9.1 的四份附件与校验值](https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.1)
 
-使用 Malo 只需下载 **Malo-0.9.0-Setup-x64.exe**。自己构建时取 **Malo-0.9.0-source.zip**，参见[构建说明](../BUILD.md)。两份文件各有一个同名的 `.sha256` 校验文件。另见 [GitHub 同版下载](https://github.com/mario110333/Malo/releases/tag/v0.9.0)。
+使用 Malo 只需下载 **Malo-0.9.1-Setup-x64.exe**。自己构建时取 **Malo-0.9.1-source.zip**，参见[构建说明](../BUILD.md)。两份文件各有一个同名的 `.sha256` 校验文件。另见 [GitHub 同版下载](https://github.com/mario110333/Malo/releases/tag/v0.9.1)。
 
 这是 Windows x64 预览版，面向 Windows 10 1903 及以上版本和 Windows 11。安装需要管理员确认，平时读写用普通账户。程序使用 Microsoft Edge WebView2 Runtime。电脑已有运行时时可离线安装，缺少时安装向导会提示联网获取。暂时无法联网，可以取消，等运行时装好后重试。
 
@@ -17,8 +17,8 @@
 在安装包所在文件夹打开 PowerShell，复制下面两行。显示 `True` 表示文件与本版记录的 SHA-256 相符。显示 `False` 或找不到文件时不要运行。校验值用于检查内容是否一致，不能证明发布者身份。
 
 ```powershell
-$expected = '11da4609327c3c73cd441628c7be7e2f52e1f09c65d4a0084a86d6336d227a2a'
-(Get-FileHash -LiteralPath '.\Malo-0.9.0-Setup-x64.exe' -Algorithm SHA256 -ErrorAction Stop).Hash -eq $expected
+$expected = '9df4a0a744cb7fa58280d12423204e202e7622dcc2da823638922efdb192df0d'
+(Get-FileHash -LiteralPath '.\Malo-0.9.1-Setup-x64.exe' -Algorithm SHA256 -ErrorAction Stop).Hash -eq $expected
 ```
 
 ## 第一次打开
@@ -36,7 +36,7 @@ $expected = '11da4609327c3c73cd441628c7be7e2f52e1f09c65d4a0084a86d6336d227a2a'
 
 ## 更新、异常和卸载
 
-本版手动更新。在项目的 Releases 中核对版本，先备份并关闭程序，再运行同一预览渠道的新版安装包。不要用旧安装包覆盖新版本。
+从 v0.9.0 升级时，先保存文稿、备份资料库及原文件，退出 Malo，再运行新版安装包，沿用原来的 Malo Preview 目录。无需先卸载。不要用旧安装包覆盖新版本。
 
 如果保存后看到「需核对」，先点「查询本次保存结果」。无法确认时先把编辑内容保留为独立工作稿，核对磁盘原件和文稿历史。请勿在原件上反复尝试覆盖。
 

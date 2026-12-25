@@ -1,3 +1,4 @@
+import { quickViewReason } from '@/lib/document-diagnostic-labels';
 import { isCompositionKey } from '@/lib/keyboard-composition';
 import { mapDocxPreview } from '@/lib/docx-display-position';
 import type { DocxReadingPosition } from '@/lib/docx-reading';
@@ -58,7 +59,7 @@ export function DocxQuickView({ reading, position, onPosition, onFind, capture, 
   if (!current) return <output className="html-reader-notice">{t('正在检查原包快速版式…')}</output>;
   if (current.error) return <p className="html-reader-notice" role="alert">{t('快速版式不可用：')}{t(current.error)}{t('。原包保留，可切换内容重排。')}</p>;
   const result = current.result!;
-  if (!result.available || !result.artifact) return <section className="html-reader-notice" aria-label={t('快速版式不可用')}><p>{t('当前原包含暂不支持的对象或资源，可切换内容重排。原字节仍保留。')}</p><details><summary>{t('查看检查详情')}</summary><ul>{result.reasons.map((reason, index) => <li key={index}>{t(reason)}</li>)}</ul></details></section>;
+  if (!result.available || !result.artifact) return <section className="html-reader-notice" aria-label={t('快速版式不可用')}><p>{t('当前原包含暂不支持的对象或资源，可切换内容重排。原字节仍保留。')}</p><details><summary>{t('查看检查详情')}</summary><ul>{result.reasons.map((reason, index) => <li key={index}>{quickViewReason(reason, t)}</li>)}</ul></details></section>;
   return <div ref={host} className="docx-quick-view" aria-busy={completed !== reading}>
     {unlocated && <output className="html-reader-notice">{t('此段无法在快速版式中定位，可返回内容重排。')}</output>}<DocxPreview t={t} artifact={result.artifact} stale={false} onStatus={() => setCompleted(reading)} purpose="source" /></div>;
 }

@@ -60,7 +60,7 @@ function LocalLinkDialog({ controller, t }: { controller: LocalLinkController; t
       {state.error && !['link-stale', 'link-source-required', 'link-browser', 'link-protocol', 'link-executable-blocked'].includes(state.error) && <Button variant="ghost" disabled={state.pending} onClick={() => void controller.menu(context)}>{t('重试')}</Button>}
     </div>
     {copyError && <p role="alert">{t('无法自动复制，请选择并复制下方地址。')}</p>}
-    <details><summary>{t('目标详情')}</summary><label>{t('原始链接')}<input readOnly value={context.href} /></label>{info && <p className="local-link-address">{info.path}</p>}{context.sourcePath && <p className="local-link-address">{t('来源位置')}：{context.sourcePath}</p>}</details>
+    <details><summary>{t('目标详情')}</summary><label>{t('原始链接')}<input readOnly value={context.href} /></label>{info && <p className="local-link-address">{info.path}</p>}{context.sourcePath && <p className="local-link-address">{t('来源位置')}{t('：')}{context.sourcePath}</p>}</details>
     {controller.hasNative && <section className="local-link-repair"><h3>{t('重新定位或更换目标')}</h3>
       <div className="local-link-actions"><Button variant="outline" disabled={state.pending} onClick={() => void controller.selectTarget(context, false, absolute)}>{t('选择本机文件…')}</Button><Button variant="outline" disabled={state.pending} onClick={() => void controller.selectTarget(context, true, absolute)}>{t('选择本机文件夹…')}</Button></div>
       <label><input type="checkbox" checked={absolute} disabled={state.pending} onChange={event => setAbsolute(event.target.checked)} />{t('使用绝对文件链接')}</label>

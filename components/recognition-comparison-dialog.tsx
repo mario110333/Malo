@@ -219,7 +219,7 @@ export function RecognitionComparisonDialog({
         </select>
       </label>
       <p className="setting-help">
-        {t('指定目标')}：
+        {t('指定目标')}{t('：')}
         {target ? structuredBlockLabel(target).slice(0, 180) : t('稿件末尾')}
         {action === 'replace' && ` · ${t('将替换此块全部内容，其他块保持。')}`}
       </p>

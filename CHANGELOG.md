@@ -1,4 +1,34 @@
-# Malo 版本记录
+# Malo · Release notes / 版本记录
+
+## v0.9.1 · Windows x64 preview
+
+### What changed
+
+- Before you send a question to AI, expand **Included documents** to see which lines will be shared. The scope notes now appear in English. Quoted text stays in its original language.
+- The Document menu, Document AI button and search scope fit better in narrow windows.
+- In Word reflow view, revision labels and equation placeholders follow the interface language. Citations still point to the same passage when you switch languages.
+- Offline OCR, file comparisons and export errors now give clearer instructions in English. Search errors keep the expression you typed.
+
+### Updating from v0.9.0
+
+Save your work and back up the library, original files and linked images. Quit Malo, then run **Malo-0.9.1-Setup-x64.exe** in the same Malo Preview folder. You can keep your existing library. There’s no need to uninstall v0.9.0 first.
+
+[Installation and backups](docs/windows.en.md) · [Report a problem](https://github.com/mario110333/Malo/issues/new/choose)
+
+## v0.9.1 · Windows x64 公开测试版
+
+### 这次改了什么
+
+- 用英文界面向 AI 提问时，展开「发送范围」就能看懂哪些行会发出、哪些内容不会发出。引用的原文保持原样。
+- 缩窄窗口时，英文的文档菜单、全文 AI 按钮和查找范围不再截字。
+- 在 Word 内容重排里，修订标记和公式占位提示跟随界面语言。切换语言后，引用仍指向原来的句子。
+- 补齐离线 OCR、版本对比和导出错误的英文提示。正则表达式出错时，仍能看到自己输入的表达式。
+
+### 从 v0.9.0 更新
+
+保存文稿，备份资料库、原文件和引用的图片。退出 Malo，运行 **Malo-0.9.1-Setup-x64.exe**，安装到原来的 Malo Preview 目录。无需先卸载，原资料库可以继续用。
+
+[安装与备份](docs/windows.md) · [报告问题](https://github.com/mario110333/Malo/issues/new/choose)
 
 ## v0.9.0 · Windows x64 预览版
 

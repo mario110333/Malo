@@ -1,12 +1,15 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { localizeDocxLabels } from '@/lib/docx-reflow-labels';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { HtmlReader } from './html-reader';
 import { DocxQuickView } from './docx-quick-view';
 import { Button } from './ui/button';
 import { docxSourceAnchors, type DocxReading, type DocxReadingPosition, type DocxSourceAnchor } from '@/lib/docx-reading';
 import './docx-reader.css';
 
+const originalText = (key: string) => key;
+
 /** A visible DOCX content view. The host owns the original, progress and library registration. */
-export function DocxReader({ reading, position, reveal, bodyStyle, onPosition, onSelection, onSourceLocation, onSourceSelection, onPositionMismatch, mode, onModeChange, onReady, onOpenOriginal, onFind, t = key => key }: {
+export function DocxReader({ reading, position, reveal, bodyStyle, onPosition, onSelection, onSourceLocation, onSourceSelection, onPositionMismatch, mode, onModeChange, onReady, onOpenOriginal, onFind, t = originalText }: {
   reading: DocxReading;
   position?: DocxReadingPosition;
   reveal?: { from: number; to: number; requestId: string | number };
@@ -23,6 +26,7 @@ export function DocxReader({ reading, position, reveal, bodyStyle, onPosition, o
   onOpenOriginal?: (original: Blob, name: string) => Promise<void>;
   t?: (key: string) => string;
 }) {
+  const prepareLabels = useCallback((root: HTMLElement) => localizeDocxLabels(root, t), [t]);
   useEffect(() => { onReady?.(); }, [onReady]);
   const sourceKey = JSON.stringify([reading.session.source.sourceId, reading.session.source.byteVersion]);
   const [local, setLocal] = useState<{ sourceKey: string; mode: 'quick' | 'reflow'; seenReveal?: string }>();
@@ -60,7 +64,7 @@ export function DocxReader({ reading, position, reveal, bodyStyle, onPosition, o
       {active === 'quick' ? <><p>{t('快速版式使用系统字体，分页、字体和浮动位置可能与 Word/WPS 不同。')}</p><p>{t('内容重排支持文字续读与检索返回。按可对应的段落衔接，版式和页码可能变化。')}</p></> : <><p>{t('按内容结构显示，原始分页、分栏与浮动位置可能变化。')}</p><p>{t('插入、删除与移动修订以文字标签和下划线／删除线保留。原生公式当前显示占位。')}</p></>}
       <ul>{reading.diagnostics.map((item, index) => <li key={index}>{t(item.detail)}</li>)}</ul>
     </details>
-    <div className="docx-reader-view">{active === 'quick' ? <DocxQuickView t={t} reading={reading} capture={capture} position={position} onPosition={onPosition} onFind={onFind} /> : <HtmlReader session={reading.session} position={position} reveal={reveal} bodyStyle={bodyStyle} label={t('DOCX只读阅读')} diagnosticLabel={t('DOCX内容重排')}
+    <div className="docx-reader-view">{active === 'quick' ? <DocxQuickView t={t} reading={reading} capture={capture} position={position} onPosition={onPosition} onFind={onFind} /> : <HtmlReader t={t} prepareLabels={prepareLabels} session={reading.session} position={position} reveal={reveal} bodyStyle={bodyStyle} label={t('DOCX只读阅读')} diagnosticLabel={t('DOCX内容重排')}
       onPosition={value => { onPosition?.(value); onSourceLocation?.(docxSourceAnchors(reading, value.utf16Offset)); }}
       onSelection={value => { onSelection?.(value); onSourceSelection?.(value ? docxSourceAnchors(reading, value.from, value.to) : null); }}
       onPositionMismatch={onPositionMismatch} />}</div>

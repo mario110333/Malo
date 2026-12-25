@@ -151,6 +151,7 @@
 @container desk (width < 410px) {
   .reader-shell .malo-paper .malo-tools .malo-document-menu .action-menu-label {max-width:3em;overflow:hidden;text-overflow:ellipsis;}
   .reader-shell .malo-tools .malo-document-menu {margin-right:0!important;}
+  .reader-shell:lang(en) .malo-paper .malo-tools .malo-document-menu .action-menu-label {max-width:5em;}
 }
 @container desk (width < 360px) {
   .reader-shell .malo-paper .malo-tools {gap:1px; margin-inline:4px;}

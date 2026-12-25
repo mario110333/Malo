@@ -189,14 +189,14 @@ export function SelectionAiDataPanel({ mode, open, evidence, anchorId, scopeRef,
       {(stale || (metadataStale && !applied)) && <output>{t('资料版本已变化或缺失，请从原资料重新准备片段。')}</output>}
       {request && phase !== 'requesting' && (attempt !== request || question.trim() !== request.question) &&
         <div className="ai-action-row">
-          <p className="ai-scope ai-original-source">{t('上次要求')}：{request.question}</p>
+          <p className="ai-scope ai-original-source">{t('上次要求')}{t('：')}{request.question}</p>
           <Button variant="outline" disabled={saving} onClick={() => {
             setQuestion(request.question); setAttempt(request); setNotice(''); setPhase('complete');
           }}>{t('返回上次结果')}</Button>
         </div>}
       {phase !== 'requesting' && (extraction || metadata) && <div ref={result} className="ai-data-review">
         {extraction && <>
-          <p>{t('已人工核对')}：{checked.length}/{units.length}</p>
+          <p>{t('已人工核对')}{t('：')}{checked.length}/{units.length}</p>
           {units.length > 0 && <fieldset className="ai-evidence-options" aria-label={t('输出范围')}>
             {(['selected','review'] as const).map(choice =>
               <Button key={choice} size="sm" variant={scope===choice?'default':'outline'} disabled={saving}
@@ -212,7 +212,7 @@ export function SelectionAiDataPanel({ mode, open, evidence, anchorId, scopeRef,
             {unit.candidates.map((candidate, index) => <div key={index}>
               <label className="ai-data-choice"><input type="radio" name={`${radioId}-${unit.key}`} checked={decisions[unit.key] === index} disabled={candidate.blocked || stale || saving}
                 onChange={() => setDecisions(previous => ({ ...previous, [unit.key]: index }))} />
-                <span>{candidate.value === null ? `${t('缺项')}：${candidate.missingReason}` : `${candidate.value}${candidate.unit ? ` ${candidate.unit}` : ''}`}
+                <span>{candidate.value === null ? `${t('缺项')}${t('：')}${candidate.missingReason}` : `${candidate.value}${candidate.unit ? ` ${candidate.unit}` : ''}`}
                   {unit.candidates.length > 1 && ` · ${t('冲突候选，需核对')}`}</span></label>
               {candidate.blocked && <p className="ai-review-warning">{t('原文无法支持这个值或单位，已排除。请核对原句后重新提取。')}</p>}
               {citations(candidate.citations)}
@@ -229,9 +229,9 @@ export function SelectionAiDataPanel({ mode, open, evidence, anchorId, scopeRef,
           {!metadata.proposals.length && <output>{t('本次没有可用的元数据建议。')}</output>}
           {metadata.proposals.map(proposal => <section className="ai-data-card" key={proposal.id}>
             <h3>{t(proposal.field === 'displayName' ? '资料显示名' : proposal.field === 'tags' ? '标签' : '日期建议')}</h3>
-            <p>{t('原值')}：{proposal.field === 'displayName' ? original?.displayName ?? t('未设置')
-              : proposal.field === 'tags' ? original?.tags?.join('、') || t('无标签') : original?.documentDate ?? t('未设置')}</p>
-            <p>{t('建议值')}：{Array.isArray(proposal.value) ? proposal.value.join('、') : proposal.value ?? t('未知，不猜测')}</p>
+            <p>{t('原值')}{t('：')}{proposal.field === 'displayName' ? original?.displayName ?? t('未设置')
+              : proposal.field === 'tags' ? original?.tags?.join(t('、')) || t('无标签') : original?.documentDate ?? t('未设置')}</p>
+            <p>{t('建议值')}{t('：')}{Array.isArray(proposal.value) ? proposal.value.join(t('、')) : proposal.value ?? t('未知，不猜测')}</p>
             {citations(proposal.citations)}
             {proposal.value !== null && <label className="ai-data-choice"><input type="checkbox" checked={selected.includes(proposal.id)} disabled={stale || metadataStale || saving || applied || !!liveMetadata?.locked}
                 onChange={event => setSelected(previous => event.target.checked
@@ -244,8 +244,8 @@ export function SelectionAiDataPanel({ mode, open, evidence, anchorId, scopeRef,
     <div className="ai-footer">
       {open && phase === 'requesting' && progress && <AiRequestStatus {...progress} task={t(mode === 'extract-fields' ? '字段与表格提取' : '元数据建议')} t={t} />}
       {notice && <output className="ai-status">{t(notice)}</output>}
-      {filePaths?.outputPath&&<output className="ai-status">{t('CSV 目标文件')}：{filePaths.outputPath}</output>}
-      {filePaths?.recoveryPath&&<output className="ai-status">{t('CSV 恢复副本')}：{filePaths.recoveryPath}</output>}
+      {filePaths?.outputPath&&<output className="ai-status">{t('CSV 目标文件')}{t('：')}{filePaths.outputPath}</output>}
+      {filePaths?.recoveryPath&&<output className="ai-status">{t('CSV 恢复副本')}{t('：')}{filePaths.recoveryPath}</output>}
       {filePhase==='preparing'&&<Button variant="outline" onClick={cancelFile}>{t('取消 CSV 准备')}</Button>}
       {filePhase==='native'&&<output className="ai-status">{t('请在系统窗口中确认或取消 CSV 保存。')}</output>}
       {phase === 'requesting' ? <Button variant="outline" onClick={cancel}>{t('取消请求')}</Button>

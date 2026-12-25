@@ -184,7 +184,7 @@ export function WindowsIntegration({
             </span>
             {result.fileTypes.map((file) => (
               <span key={file.extension}>
-                {file.extension}：{t(states[file.state])}
+                {file.extension}{t('：')}{t(states[file.state])}
               </span>
             ))}
             {result.issues.length > 0 && (

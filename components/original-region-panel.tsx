@@ -41,7 +41,7 @@ export function OriginalRegionPanel({ source, raster, page, textState, box, cont
     <header><strong>{t('框选区域')}</strong>
       <button type="button" onClick={close} aria-label={t('关闭区域面板')}><MaloIcon name="close"/></button></header>
     <div className="malo-box-scroll">
-      <p><b>{t('第')} {raster.pageIndex+1} {t('页')}</b> · {ability}</p>
+      <p><b>{t('第 {n} 页').replace('{n}', String(raster.pageIndex+1))}</b> · {ability}</p>
       <section><div>{t('位置与大小')}
         <button type="button" onClick={reset}><RotateCcw/>{t('重置')}</button>
       </div>{children}</section>
@@ -74,7 +74,7 @@ export function OriginalRegionPanel({ source, raster, page, textState, box, cont
           onAssociate?.(target,regionLocation(source.source,raster.pageIndex,raster.geometry,box));
         }}>{t('确认关联')}</Button>
       </>}>
-      <p>{source.name} · {t('第')} {raster.pageIndex+1} {t('页')}</p>
+      <p>{source.name} · {t('第 {n} 页').replace('{n}', String(raster.pageIndex+1))}</p>
       <label>{t('目标文字块')}
         <select value={target} onChange={event=>setTarget(event.target.value)}>
           {blocks.map((block,index)=><option key={block.id} value={block.id}>

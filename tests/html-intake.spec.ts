@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { resolveTheme } from '../lib/themes';
 import { resolve } from 'node:path';
 import type * as HtmlIntake from '../lib/html-intake';
 import type * as HtmlContent from '../lib/html-reader-content';
@@ -101,7 +102,7 @@ test('reopen rejects changed original/resource bytes, parser drift and cancelled
   expect(result.changed).toBe('html-source-changed'); expect(result.parser).toBe('html-parser-version-mismatch'); expect(result.cancelled).not.toBe('unexpected-success'); expect(result.budget).toBe('invalid-html-intake');
 });
 
-test('visible reader restores its own position and keeps narrow content and diagnostics readable in four themes', async ({ page }) => {
+test('visible reader restores its own position and keeps narrow content and diagnostics readable for both current and legacy themes', async ({ page }) => {
   await page.setViewportSize({ width: 480, height: 360 });
   await page.evaluate(async () => {
     document.getElementById('root')!.style.height = '300px';
@@ -111,15 +112,18 @@ test('visible reader restores its own position and keeps narrow content and diag
   });
   await expect(page.locator('.html-reader-body')).toContainText('第40段');
   await expect.poll(() => page.locator('.html-reader').evaluate(view => view.scrollTop)).toBeGreaterThan(100);
-  for (const [theme, foreground, background] of [['theme-light', 'rgb(41, 45, 52)', 'rgb(252, 252, 253)'], ['theme-dark', 'rgb(231, 233, 237)', 'rgb(23, 23, 23)'], ['theme-paper', 'rgb(38, 58, 57)', 'rgb(250, 248, 242)'], ['theme-ink', 'rgb(233, 232, 220)', 'rgb(32, 40, 42)']]) {
+  for (const theme of ['light', 'dark', 'paper', 'ink'] as const) {
+    const dark = theme === 'dark' || theme === 'ink';
+    const foreground = dark ? 'rgb(212, 209, 203)' : 'rgb(44, 51, 50)';
+    const background = dark ? 'rgb(28, 28, 29)' : 'rgb(255, 255, 255)';
     const state = await page.evaluate(theme => {
       document.documentElement.className = theme;
       const view = document.querySelector<HTMLElement>('.html-reader')!, notice = document.querySelector<HTMLElement>('.html-reader-notice')!;
       view.scrollTop = 0;
       return { color: getComputedStyle(view).color, background: getComputedStyle(view).backgroundColor, notice: getComputedStyle(notice).color, focus: getComputedStyle(view).getPropertyValue('--focus').trim(), overflow: document.documentElement.scrollWidth > window.innerWidth, content: view.textContent };
-    }, theme);
+    }, 'theme-' + resolveTheme(theme, false, false));
     expect(state.color).toBe(foreground); expect(state.background).toBe(background); expect(state.notice).not.toBe(state.background); expect(state.focus).not.toBe(''); expect(state.overflow).toBe(false); expect(state.content).toContain('HTML 安全重排');
-    await page.screenshot({ path: `work/f-validation/screenshots/html-${theme}.png` });
+    await page.screenshot({ path: test.info().outputPath(`html-${theme}.png`) });
   }
 });
 

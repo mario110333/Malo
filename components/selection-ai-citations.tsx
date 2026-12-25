@@ -5,7 +5,14 @@ import { Button } from './ui/button';
 export type SelectionAiCitationTarget = NonNullable<ReturnType<typeof resolveEvidenceCitation>> & {occurrence?:number};
 function pageAndChapter(location: EvidenceLocation | undefined, t: (text: string) => string) {
   return [location?.pageIndex === undefined ? '' : `${t('页')} ${location.pageIndex + 1}`,
-    location?.chapter ? `${t('章节')} ${location.chapter}` : ''].filter(Boolean);
+    location?.chapter ? t('章节 {name}').replace('{name}', () => location.chapter!) : ''].filter(Boolean);
+}
+export function sourceLineLabel(range: string | undefined, t: (text: string) => string) {
+  if (!range) return '';
+  const [start, end] = range.split('-');
+  return !end || start === end
+    ? t('第 {n} 行').replace('{n}', start)
+    : t('行 {range}').replace('{range}', range);
 }
 export function selectionAiSourceLabel(material: EvidenceMaterial, location: EvidenceLocation | undefined, t: (text: string) => string) {
   return [material.title, ...pageAndChapter(location, t)].join(' · ');
@@ -13,6 +20,14 @@ export function selectionAiSourceLabel(material: EvidenceMaterial, location: Evi
 export function selectionAiSourceVersion(material: EvidenceMaterial, location: EvidenceLocation | undefined, t: (text: string) => string) {
   return [`${t('版本')} ${material.revision}`, material.source ? `${t('原件')} ${material.source.byteVersion}` : '',
     location?.blockId ? `${t('块')} ${location.blockId}` : ''].filter(Boolean).join(' · ');
+}
+// Coverage messages travel with the evidence. Localize the display only, never the quotes.
+function coverageReason(reason: string, t: (text: string) => string) {
+  const count = reason.match(/\d+/)?.[0];
+  if (!count) return t(reason);
+  const template = reason.replace(count, '{n}');
+  const translated = t(template);
+  return translated === template ? reason : translated.replace('{n}', count);
 }
 export function SelectionAiEvidenceScope({evidence, onRemove, selected, onToggle, t}: {
   selected?:Set<string>;onToggle?:(id:string)=>void;
@@ -23,13 +38,13 @@ export function SelectionAiEvidenceScope({evidence, onRemove, selected, onToggle
     {evidence.materials.map(material => <section key={material.documentId}>
       <strong>{material.title}</strong>
       <p>{t(material.coverage.method === 'read' ? '通读所提供文字' : material.coverage.method === 'retrieval' ? '检索覆盖' : '选区覆盖')}
-        {' · '}{material.coverage.examinedUnitIds.length}/{material.coverage.totalUnits ?? t('总量未知')} {t('个文字单元')}</p>
-      {material.coverage.omitted.map((reason, index) => <p key={index}>{t('未覆盖')}：{reason}</p>)}
+        {' · '}{t('{count} 个文字单元').replace('{count}', `${material.coverage.examinedUnitIds.length}/${material.coverage.totalUnits ?? t('总量未知')}`)}</p>
+      {material.coverage.omitted.map((reason, index) => <p key={index}>{t('未覆盖')}{t('：')}{coverageReason(reason, t)}</p>)}
       {evidence.fragments.filter(fragment => fragment.documentId === material.documentId).map(fragment => <div key={fragment.id}>
         <label>
           {selected&&<input type="checkbox" checked={selected.has(fragment.id)} disabled={!onToggle} onChange={()=>onToggle?.(fragment.id)}/>}
           <span>{[fragment.id, ...pageAndChapter(fragment.location, t),
-            fragment.location.unitId==='source-lines'?t('行')+' '+fragment.location.blockId:''].filter(Boolean).join(' · ')}</span>
+            fragment.location.unitId==='source-lines' ? sourceLineLabel(fragment.location.blockId, t) : ''].filter(Boolean).join(' · ')}</span>
         </label><blockquote>{fragment.quote}</blockquote>
         {onRemove && evidence.fragments.filter(item=>item.documentId===material.documentId).length > 1 &&
           <Button variant="ghost" size="sm" onClick={() => onRemove(material.documentId,fragment.id)}>{t('移出此片段')}</Button>}

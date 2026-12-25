@@ -74,9 +74,9 @@ export function EpubReader({ book, chapterId, position, onPosition, onSelection,
     {current?.error ? <p className="html-reader-notice" role="alert">{t('章节读取失败')} · {t(current.error)}
         <button type="button" onClick={()=>{setLoaded(undefined);retry(n=>n+1);}}>{t('重试此章')}</button>
         {t('也可以在目录中选择其他章节。')}</p> : !session ? <output className="html-reader-notice">{t('正在读取章节…')}</output> : <>
-      {!!session.resourceDiagnostics.length && <details className="html-reader-notice reflow-reader-notices"><summary>{t('章节资源 ·')} {session.resourceDiagnostics.length} {t('项提示')}</summary><ul>{session.resourceDiagnostics.map((item, index) => <li key={index}>{item.path}：{t(item.reason)}</li>)}</ul></details>}
+      {!!session.resourceDiagnostics.length && <details className="html-reader-notice reflow-reader-notices"><summary>{t('章节资源 ·')} {t('{n} 项提示').replace('{n}', String(session.resourceDiagnostics.length))}</summary><ul>{session.resourceDiagnostics.map((item, index) => <li key={index}>{item.path}{t('：')}{t(item.reason)}</li>)}</ul></details>}
       {fragment && !fragmentPosition && <output className="html-reader-notice">{t('章节中的目标位置已失配，请重新定位。')}</output>}
-      <div style={{ flex: 1, minHeight: 0 }}><HtmlReader session={session} position={saved} reveal={activeReveal} onNavigate={navigate} onPosition={onPosition} onSelection={onSelection} bodyStyle={bodyStyle} label={`${t('EPUB章节')} · ${session.chapter.title}`} diagnosticLabel={t('章节安全重排')} /></div>
+      <div style={{ flex: 1, minHeight: 0 }}><HtmlReader t={t} session={session} position={saved} reveal={activeReveal} onNavigate={navigate} onPosition={onPosition} onSelection={onSelection} bodyStyle={bodyStyle} label={`${t('EPUB章节')} · ${session.chapter.title}`} diagnosticLabel={t('章节安全重排')} /></div>
     </>}
   </section>;
 }

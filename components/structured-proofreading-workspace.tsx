@@ -1142,7 +1142,7 @@ export function StructuredProofreadingWorkspace(props: {
           <MaloIcon name="original"/><span>{t('查看原页')}</span></button> :
         <ActionMenu label={t('查看原页')} icon={<MaloIcon name="original"/>}>
           {locations.map((item,i)=><MenuItem key={i} onClick={()=>locate(selected,i)}>
-            {t('原件')} {entries.findIndex(entry=>sameOriginalVersion(item,entry.version))+1} · {t('第')} {item.pageIndex+1} {t('页')} · {i+1}
+            {t('原件')} {entries.findIndex(entry=>sameOriginalVersion(item,entry.version))+1} · {t('第 {n} 页').replace('{n}', String(item.pageIndex+1))} · {i+1}
           </MenuItem>)}
         </ActionMenu>}
       <button type="button" aria-expanded={panel} aria-label={t('待核列表')} onClick={()=>setPanel(!panel)}>

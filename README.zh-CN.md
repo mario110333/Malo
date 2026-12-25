@@ -10,7 +10,7 @@
   <a href="https://cnb.cool/malioe/Malo/-/git/raw/main/assets/Malo-1080p.mp4"><strong>▶ 看 57 秒演示</strong></a>　·　<a href="gallery.md">4K 图集</a>　·　<a href="engineering.md">技术细节</a>
 </p>
 
-<p align="center"><a href="https://cnb.cool/malioe/Malo/-/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe"><strong>国内下载 · Windows x64</strong></a>　·　<a href="https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.0">v0.9.0 公开测试版</a>　·　<a href="docs/windows.md">安装与备份</a>　·　<a href="https://github.com/mario110333/Malo/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe">GitHub 下载</a></p>
+<p align="center"><a href="https://cnb.cool/malioe/Malo/-/releases/download/v0.9.1/Malo-0.9.1-Setup-x64.exe"><strong>国内下载 · Windows x64</strong></a>　·　<a href="https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.1">v0.9.1 公开测试版</a>　·　<a href="docs/windows.md">安装与备份</a>　·　<a href="https://github.com/mario110333/Malo/releases/download/v0.9.1/Malo-0.9.1-Setup-x64.exe">GitHub 下载</a></p>
 
 <a href="assets/pair.webp"><picture><source media="(max-width: 600px)" srcset="assets/pair-small.webp"><img alt="Malo 双文档对照。左边是带插图的英文摄影手册，右边是正在编辑的中文译稿" src="assets/pair.webp"></picture></a>
 
@@ -46,11 +46,11 @@ Malo 直接沿着本地 Markdown 文件里的链接查找。文件留在原来�
 
 ## 版本与下载
 
-[下载 Windows x64 安装包](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe)（约 65 MiB） · [完整源码](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.0/Malo-0.9.0-source.zip) · [版本说明与 SHA-256](https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.0) · [GitHub 发布页](https://github.com/mario110333/Malo/releases/tag/v0.9.0)
+[下载 Windows x64 安装包](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.1/Malo-0.9.1-Setup-x64.exe)（约 65 MiB） · [完整源码](https://cnb.cool/malioe/Malo/-/releases/download/v0.9.1/Malo-0.9.1-source.zip) · [版本说明与 SHA-256](https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.1) · [GitHub 发布页](https://github.com/mario110333/Malo/releases/tag/v0.9.1)
 
 适用于 Windows 10 1903 及以上版本和 Windows 11 的 x64 电脑。
 
-这是首个预览版，程序和安装包均未签名。建议先用文稿副本。更新前请备份资料库、原文和图片。[安装、校验和备份](docs/windows.md)　·　[已知限制](CHANGELOG.md)　·　[隐私和联网](PRIVACY.md)　·　[安全反馈](SECURITY.md)
+这是公开测试版，程序和安装包均未签名。建议先用文稿副本。更新前请备份资料库、原文和图片。[安装、校验和备份](docs/windows.md)　·　[本次更新](CHANGELOG.md)　·　[隐私和联网](PRIVACY.md)　·　[安全反馈](SECURITY.md)
 
 [从源码构建](BUILD.md)　·　[使用说明](docs/分享版使用说明.md)　·　[参与贡献](CONTRIBUTING.md)　·　[许可与署名](COPYRIGHT.md)
 

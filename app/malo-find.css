@@ -21,6 +21,7 @@
   color:var(--muted-foreground);
 }
 .reader-shell > .compact-find .find-scope span {overflow:hidden;text-overflow:ellipsis;}
+.reader-shell:lang(en) > .compact-find .find-single-label {display:none;}
 .reader-shell > .compact-find .compact-find-field {flex:1 1 0;gap:2px;margin-right:4px;}
 .reader-shell > .compact-find .compact-find-query {
   gap:4px;

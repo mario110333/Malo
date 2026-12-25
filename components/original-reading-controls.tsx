@@ -62,6 +62,7 @@ export function OriginalReadingControls({
       onPage(value - 1);
     setInput(null);
   };
+  const [pagePrefix, pageSuffix] = t('第 {n} 页').split('{n}');
   const stops=[25,50,75,100,125,150,200,300];
   const position=typeof size==='number'?stops.indexOf(size): -1;
   const zoom=(delta:number)=>onSize(stops[position<0 ? 3 : position+delta]);
@@ -73,7 +74,7 @@ export function OriginalReadingControls({
       {source.kind==='pdf' && <div className="malo-original-page">
       <button type="button" aria-label={t('上一页')} disabled={pageIndex<=0} onClick={()=>onPage(pageIndex-1)}><MaloIcon name="previousPage"/></button>
       <label className="original-page-jump">
-        {compact ? <span className="proof-page-label">{t('第')}</span> : <span className="original-page-label">{t('页码')}</span>}
+        {compact ? <span className="proof-page-label">{pagePrefix.trim()}</span> : <span className="original-page-label">{t('页码')}</span>}
         <input
           type="number"
           min={1}
@@ -95,7 +96,7 @@ export function OriginalReadingControls({
             }
           }}
         />
-        {compact && <span className="proof-page-label">{t('页')}</span>}
+        {compact && pageSuffix?.trim() && <span className="proof-page-label">{pageSuffix.trim()}</span>}
         <span>/ {source.pageCount}</span>
       </label>
       <button type="button" aria-label={t('下一页')} disabled={pageIndex>=source.pageCount-1} onClick={()=>onPage(pageIndex+1)}><MaloIcon name="nextPage"/></button>

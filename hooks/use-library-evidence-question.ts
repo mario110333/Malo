@@ -30,6 +30,7 @@ function documentMetadata(doc:ReaderDocument, revision:string):MetadataSnapshot|
 }
 type QuestionState = {session:SelectionAiQuestionSession;captured:LibraryEvidenceVersion[];htmlCaptured?:LibraryHtmlEvidenceVersion[];originalMetadata?:MetadataSnapshot;open:boolean;viewingCitation?:boolean};
 type Options = {
+  t: (key: string) => string;
   storage: ReaderStorage;
   read: () => ReaderSnapshot;
   liveText: (id:string) => string | undefined;
@@ -269,7 +270,7 @@ export function useLibraryEvidenceQuestion(options:Options) {
     latest.current.report('原位置无法可靠定位，原句仍保留。');
     return false;
   }
-  async function saveNote(input:{request:{evidence:EvidenceSnapshot};markdown:string},name='资料问答待核笔记.md') {
+  async function saveNote(input:{request:{evidence:EvidenceSnapshot};markdown:string},name=latest.current.t('资料问答待核笔记.md')) {
     if(saving.current||!latest.current.canSave()||!evidenceCurrent(input.request.evidence))return false;
     saving.current=true;
     try{return await latest.current.exclusive(async()=>{
@@ -327,7 +328,7 @@ export function useLibraryEvidenceQuestion(options:Options) {
   }
   const originalActions:OriginalAiEvidenceActions={current:originalCurrent,question:prepareOriginal,
     locate:async evidence=>{const material=evidence.materials[0],fragment=evidence.fragments[0];return !!material&&!!fragment&&locate({material,fragment,quote:fragment.quote});},
-    saveNote:input=>saveNote({request:{evidence:input.evidence},markdown:input.markdown},'原件AI辅助待核笔记.md')};
+    saveNote:input=>saveNote({request:{evidence:input.evidence},markdown:input.markdown},latest.current.t('原件AI辅助待核笔记.md'))};
   const citationOrigin=useRef<{documentId:string;top:number} | undefined>(undefined);
   async function backToAnswer(){
     const source=citationOrigin.current;

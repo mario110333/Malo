@@ -1,4 +1,7 @@
 export const contentToolsMessages = {
+  '放弃回复？': ['Discard reply?', '放棄回覆？'],
+  '删除回复？': ['Delete reply?', '刪除回覆？'],
+  '放弃修改？': ['Discard changes?', '放棄修改？'],
   '第 {n} 处':['Change {n}','第 {n} 處'],
   '结果不完整':['Incomplete result','結果不完整'],
   '回到 AI':['Back to AI','回到 AI'],
@@ -160,7 +163,7 @@ export const contentToolsMessages = {
   '可删去不准备发送的内容，不改原稿。':['Remove any text you don’t want to send. The draft stays unchanged.','可刪去不打算傳送的內容，原稿不變。'],
   '本次发送的文字':['Text to send','本次傳送的文字'],
   '还原选区':['Restore selection','還原選取範圍'],
-  '等待回答':['Waiting for answer','等待回答'],
+  '等待回答':['Waiting for an answer','等待回答'],
   '请先保留要发送的文字。':['Keep some text to send first.','請先保留要傳送的文字。'],
   '正文已变化，请核对新的发送范围。':['Text has changed. Check the new range before sending.','內文已變更，請核對新的傳送範圍。'],
   '待确认':['Pending confirmation','待確認'],

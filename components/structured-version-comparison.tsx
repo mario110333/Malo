@@ -168,7 +168,7 @@ function BlockPreview({
 const kindLabel = {
   added: '新增',
   removed: '删除',
-  changed: '修改',
+  changed: '已修改',
   moved: '顺序变化',
   metadata: '来源／记录变化',
 } as const;
@@ -218,7 +218,7 @@ function TextDifferencePreview({ before, after, t }: { before: string; after: st
         const boundary = (at: number) => at > 0 && /[\uDC00-\uDFFF]/.test(value[at] ?? '') ? at - 1 : at;
         const from = boundary(Math.max(0, start - 120)), to = boundary(Math.min(value.length, end + 120));
         return <>
-          {current && <p>{t('行')} {value.slice(0, start).split(/\r\n|\r|\n/).length}</p>}
+          {current && <p>{t('第 {n} 行').replace('{n}', String(value.slice(0, start).split(/\r\n|\r|\n/).length))}</p>}
           {end - start <= 20_000 ? <pre>{from > 0 && '…'}{value.slice(from, start)}<mark data-change={side} data-current-change>{value.slice(start, end) || '∅'}</mark>{value.slice(end, to)}{to < value.length && '…'}</pre>
             : <PagedValue key={`${side}:${selected}`} value={value.slice(start, end)} label={t('变化文字')} t={t} />}
           <details><summary>{t('完整文字')}</summary><PagedValue value={value} label={t('文字内容')} t={t} /></details>
@@ -262,7 +262,7 @@ function DifferencePreview({
   return (
     <>
       <p>
-        {t('变化字段')}：
+        {t('变化字段')}{t('：')}
         {difference.fields
           .map((field) => t(fieldLabels[field] ?? '结构属性'))
           .join(' · ')}{' '}
@@ -378,18 +378,18 @@ export function StructuredVersionComparison({
         after.unavailablePages.length > 0) && (
         <output className="version-status">
           {t('部分页无法转换为可编辑对象，完整原始结果与诊断仍参与比较。')}{' '}
-          {t('旧版本')}：
-          {before.unavailablePages.map((page) => page + 1).join(', ') || '—'}；
-          {t('新版本')}：
+          {t('旧版本')}{t('：')}
+          {before.unavailablePages.map((page) => page + 1).join(', ') || '—'}{t('；')}
+          {t('新版本')}{t('：')}
           {after.unavailablePages.map((page) => page + 1).join(', ') || '—'}
         </output>
       )}
       <p>
-        {t('差异')}：{differences.length} · {t('新增')}{' '}
+        {t('差异')}{t('：')}{differences.length} · {t('新增')}{' '}
         {differences.filter((value) => value.kind === 'added').length} ·{' '}
         {t('删除')}{' '}
         {differences.filter((value) => value.kind === 'removed').length} ·{' '}
-        {t('修改')}{' '}
+        {t('已修改')}{' '}
         {differences.filter((value) => value.kind === 'changed').length}
       </p>
       <details className="version-comparison-help">

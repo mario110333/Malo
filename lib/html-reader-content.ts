@@ -187,6 +187,30 @@ export function htmlReadingPosition(content: SafeHtmlContent, byteVersion: strin
 export function resolveHtmlPosition(content: SafeHtmlContent, byteVersion: string, position: HtmlReadingPosition): number | null {
   return position.byteVersion === byteVersion && position.chapterId === content.chapterId && Number.isSafeInteger(position.utf16Offset) && position.utf16Offset >= 0 && position.utf16Offset <= content.text.length && utf16Boundary(content.text, position.utf16Offset) && position.quote === positionQuote(content.text, position.utf16Offset) ? position.utf16Offset : null;
 }
+// A generated label may share a text node with the first run of a DOCX revision.
+// Only the mounted node changes. Progress, quotes and the source stay in canonical UTF-16.
+const displayedLabels = new WeakMap<Text, { original: string; shown: string }>();
+export function displayReflowLabel(node: Text, original: string, shown: string) {
+  if (!original || !shown || original === shown || !node.data.startsWith(original)) return;
+  displayedLabels.set(node, { original, shown });
+  node.replaceData(0, original.length, shown);
+}
+function matchesSegment(node: Node, expected: string) {
+  const label = displayedLabels.get(node as Text);
+  if (!label) return node.textContent === expected;
+  return expected.startsWith(label.original) && node.textContent === label.shown + expected.slice(label.original.length);
+}
+// Treat the label as a unit. Offsets in the author's text remain exact in both directions.
+function labelOffset(node: Node, offset: number, toSource: boolean, end: boolean) {
+  const label = displayedLabels.get(node as Text);
+  if (!label || !offset) return offset;
+  const from = (toSource ? label.shown : label.original).length;
+  const to = (toSource ? label.original : label.shown).length;
+  return offset < from ? (end ? to : 0) : offset - from + to;
+}
+export function reflowSourceOffset(node: Node, offset: number) {
+  return labelOffset(node, offset, true, false);
+}
 export function htmlTextRange(root: Node, content: SafeHtmlContent, from: number, to = from): Range | null {
   if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to < from || to > content.text.length || !utf16Boundary(content.text, from) || !utf16Boundary(content.text, to)) return null;
   const owner = root.ownerDocument ?? document;
@@ -196,10 +220,10 @@ export function htmlTextRange(root: Node, content: SafeHtmlContent, from: number
   if (nodes.length !== content.segments.length) return null;
   const start = content.segments.findIndex(segment => segment.to >= from && segment.from <= from);
   const end = content.segments.findIndex(segment => segment.to >= to && segment.from <= to);
-  if (start < 0 || end < 0 || nodes[start].textContent !== content.text.slice(content.segments[start].from, content.segments[start].to) || nodes[end].textContent !== content.text.slice(content.segments[end].from, content.segments[end].to)) return null;
+  if (start < 0 || end < 0 || !matchesSegment(nodes[start], content.text.slice(content.segments[start].from, content.segments[start].to)) || !matchesSegment(nodes[end], content.text.slice(content.segments[end].from, content.segments[end].to))) return null;
   const range = owner.createRange();
-  range.setStart(nodes[start], from - content.segments[start].from);
-  range.setEnd(nodes[end], to - content.segments[end].from);
+  range.setStart(nodes[start], labelOffset(nodes[start], from - content.segments[start].from, false, false));
+  range.setEnd(nodes[end], labelOffset(nodes[end], to - content.segments[end].from, false, to !== from));
   return range;
 }
 
@@ -209,12 +233,12 @@ export function htmlRangeOffsets(root: HTMLElement, content: SafeHtmlContent, ra
   let node: Node | null, index = 0, from: number | undefined, to: number | undefined;
   while ((node = walker.nextNode())) {
     const segment = content.segments[index++];
-    if (!segment || node.textContent !== content.text.slice(segment.from, segment.to)) return null;
+    if (!segment || !matchesSegment(node, content.text.slice(segment.from, segment.to))) return null;
     const length = node.textContent?.length ?? 0;
     if (range.comparePoint(node, length) < 0) continue;
     if (range.comparePoint(node, 0) > 0) break;
-    from ??= segment.from + (range.startContainer === node ? range.startOffset : 0);
-    to = segment.from + (range.endContainer === node ? range.endOffset : length);
+    from ??= segment.from + (range.startContainer === node ? reflowSourceOffset(node, range.startOffset) : 0);
+    to = range.endContainer === node ? segment.from + labelOffset(node, range.endOffset, true, !range.collapsed) : segment.to;
   }
   return from !== undefined && to !== undefined ? { from, to, quote: content.text.slice(from, to) } : null;
 }

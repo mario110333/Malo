@@ -2183,7 +2183,7 @@ export default function Home() {
     await intake.acceptImageQuickTask(handoff);
   };
   const [choosingMaterials,setChoosingMaterials]=useState(false);
-  const evidenceQuestion=useLibraryEvidenceQuestion({storage,fileBridge:desktop,read:()=>latestLibrary.current!,liveText:editorValue,exclusive:work=>intake.exclusive(work),
+  const evidenceQuestion=useLibraryEvidenceQuestion({t,storage,fileBridge:desktop,read:()=>latestLibrary.current!,liveText:editorValue,exclusive:work=>intake.exclusive(work),
     currentDocumentId:!compareOpen&&editorMode==='read'?current?.id:undefined,reader,
     canPrepare:()=>ready&&!compareOpen&&editorMode==='read'&&!current?.structured&&!current?.formatSource&&!fileSaving&&!closePending.current&&!resourceCleanup&&!externalSources.state&&!complexIntake.state&&intakeState.activity==='idle',
     canPrepareHtml:()=>ready&&!compareOpen&&current?.formatSource?.kind==='html'&&!fileSaving&&!closePending.current&&!resourceCleanup&&!externalSources.state&&!complexIntake.state&&intakeState.activity==='idle',
@@ -2224,7 +2224,7 @@ export default function Home() {
     },
     publish:(doc,kind)=>{const base=latestLibrary.current!;latestLibrary.current={...base,imported:kind==='add'?[...base.imported,doc]:base.imported.map(item=>item.id===doc.id?doc:item)};setDocs(existing=>kind==='add'?[...existing,doc]:existing.map(item=>item.id===doc.id?doc:item));},
   });
-  const annotationCollection=useLibraryAnnotationCollection({documents:docs,storage,read:()=>latestLibrary.current!,exclusive:work=>intake.exclusive(work),
+  const annotationCollection=useLibraryAnnotationCollection({t,documents:docs,storage,read:()=>latestLibrary.current!,exclusive:work=>intake.exclusive(work),
     canSave:()=>{
       if (!ready || fileSaving || closePending.current || intake.isClosing() || resourceCleanup ||
           externalSources.state || complexIntake.state || intakeState.activity !== 'idle' || structuredLibrarySessionBusy()) return false;
@@ -3798,7 +3798,7 @@ export default function Home() {
         visible={!settingsOpen} onClose={()=>{setChoosingMaterials(false);if(evidenceQuestion.collection.pending)evidenceQuestion.show();}}
         onSetup={()=>{setSettingsDestination('AI 服务');setSettingsReturn(null);setEnhancementRequest(value=>value+1);setSettingsOpen(true);}}
         onPreview={choice=>{if(!evidenceQuestion.prepareLines(choice))return false; setChoosingMaterials(false);return true;}}/></Suspense>}
-      {evidenceQuestion.state&&<Suspense fallback={null}><SelectionAiQuestionPanel onEnd={()=>evidenceQuestion.end()} onChooseMaterials={()=>setChoosingMaterials(true)} scopeRef={readingStage} session={evidenceQuestion.state.session} localSources={evidenceQuestion.state.captured} evidenceCollection={evidenceQuestion.collection} open={evidenceQuestion.state.open&&!settingsOpen} t={t} currentVersion={evidenceQuestion.currentVersion} onLocate={evidenceQuestion.locate} onSaveNote={evidenceQuestion.saveNote} originalMetadata={evidenceQuestion.state.originalMetadata} currentMetadata={evidenceQuestion.currentMetadata} onApplyMetadata={evidenceQuestion.applyMetadata} onExportExtractionCsv={evidenceQuestion.exportExtractionCsv} onReviewedExtraction={input=>evidenceQuestion.saveNote({request:input.request,markdown:input.output.markdown},'字段提取核对笔记.md')} onSettings={id=>openTaskSettings(id,'ai')} onDismiss={evidenceQuestion.dismiss} onReturnFromCitation={evidenceQuestion.state.viewingCitation && !settingsOpen ? evidenceQuestion.backToAnswer : undefined}/></Suspense>}
+      {evidenceQuestion.state&&<Suspense fallback={null}><SelectionAiQuestionPanel onEnd={()=>evidenceQuestion.end()} onChooseMaterials={()=>setChoosingMaterials(true)} scopeRef={readingStage} session={evidenceQuestion.state.session} localSources={evidenceQuestion.state.captured} evidenceCollection={evidenceQuestion.collection} open={evidenceQuestion.state.open&&!settingsOpen} t={t} currentVersion={evidenceQuestion.currentVersion} onLocate={evidenceQuestion.locate} onSaveNote={evidenceQuestion.saveNote} originalMetadata={evidenceQuestion.state.originalMetadata} currentMetadata={evidenceQuestion.currentMetadata} onApplyMetadata={evidenceQuestion.applyMetadata} onExportExtractionCsv={evidenceQuestion.exportExtractionCsv} onReviewedExtraction={input=>evidenceQuestion.saveNote({request:input.request,markdown:input.output.markdown},t('字段提取核对笔记.md'))} onSettings={id=>openTaskSettings(id,'ai')} onDismiss={evidenceQuestion.dismiss} onReturnFromCitation={evidenceQuestion.state.viewingCitation && !settingsOpen ? evidenceQuestion.backToAnswer : undefined}/></Suspense>}
       {report && <ImportTaskDialog key={report.id} result={report} documents={docs} t={t}
         busy={intakeState.activity!=='idle' || closeOpen || fileSaving} hide={hideReport} finish={finishReport}
         onOpen={async id=>{ if (await openDoc(id)) { hideReport();setTemporary(false); } }}

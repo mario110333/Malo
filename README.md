@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Read a line. Fix it right there.</strong></p>
 
-<p align="center"><a href="https://github.com/mario110333/Malo/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe"><strong>Download for Windows x64</strong></a> · <a href="https://github.com/mario110333/Malo/releases/tag/v0.9.0">v0.9.0 preview</a> · <a href="docs/windows.en.md">Installation guide</a> · <a href="https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.0">中国大陆下载</a></p>
+<p align="center"><a href="https://github.com/mario110333/Malo/releases/download/v0.9.1/Malo-0.9.1-Setup-x64.exe"><strong>Download for Windows x64</strong></a> · <a href="https://github.com/mario110333/Malo/releases/tag/v0.9.1">v0.9.1 preview</a> · <a href="docs/windows.en.md">Installation guide</a> · <a href="https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.1">中国大陆下载</a></p>
 
 <p align="center"><a href="https://cnb.cool/malioe/Malo/-/git/raw/main/assets/en/Malo-1080p.mp4">▶ Watch the 57-second demo</a> · <a href="gallery.en.md">4K gallery</a> · <a href="engineering.en.md">Inside Malo</a></p>
 
@@ -46,11 +46,11 @@ Malo uses the links already in your Markdown files. You can read, edit and annot
 
 ## Try the Windows preview
 
-[Download the Windows x64 installer](https://github.com/mario110333/Malo/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe) (65 MiB) · [Source ZIP](https://github.com/mario110333/Malo/releases/download/v0.9.0/Malo-0.9.0-source.zip) · [Release notes and checksums](https://github.com/mario110333/Malo/releases/tag/v0.9.0)
+[Download the Windows x64 installer](https://github.com/mario110333/Malo/releases/download/v0.9.1/Malo-0.9.1-Setup-x64.exe) (65 MiB) · [Source ZIP](https://github.com/mario110333/Malo/releases/download/v0.9.1/Malo-0.9.1-source.zip) · [Release notes and checksums](https://github.com/mario110333/Malo/releases/tag/v0.9.1)
 
-For Windows 10 version 1903 or later and Windows 11 on x64. Setup requires administrator approval and Microsoft Edge WebView2 Runtime. Updates are manual.
+For Windows 10 version 1903 or later and Windows 11 on x64. Setup requires administrator approval and Microsoft Edge WebView2 Runtime. Updates are manual. [What’s new in v0.9.1](CHANGELOG.md)
 
-[中国大陆下载 · CNB](https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.0)
+[中国大陆下载 · CNB](https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.1)
 
 **Before you install** · The installer and app are unsigned. A security product stopped an earlier development build for reasons we haven’t established. If protection blocks the download or installation, stop and leave protection on. Start with a copy of a document. [Installation, checksums and backups](docs/windows.en.md)
 

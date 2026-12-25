@@ -30,7 +30,7 @@ function SheetImage({source,page,width,height,scale,t}:Sheet) {
     aria-label={t('预览第')+' '+(page+1)+' '+t('页')}
     style={{width,height,top:22+page*(height+22)}}>
     {failed ? <button onClick={()=>retry(n=>n+1)}>{t('此页显示失败，重试')}</button> :
-      image ? <img src={image} alt={t('第')+' '+(page+1)+' '+t('页')}/> : <span>{t('正在准备…')}</span>}
+      image ? <img src={image} alt={t('第 {n} 页').replace('{n}', String(page+1))}/> : <span>{t('正在准备…')}</span>}
   </section>;
 }
 

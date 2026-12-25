@@ -13,6 +13,7 @@ import { noteCitationLink } from '@/lib/selection-ai-note-citation';
 import { evidenceMarkdownText } from '@/lib/selection-ai-markdown';
 
 type Options = {
+  t: (key: string) => string;
   documents: readonly ReaderDocument[];
   storage: ReaderStorage;
   read: () => ReaderSnapshot;
@@ -107,7 +108,7 @@ export function useLibraryAnnotationCollection(options: Options): AnnotationColl
         if (!latest.current.canSave() || !sourcesCurrent()) return false;
         const base = latest.current.read();
         const links=await noteSourceLinks(base,held.sources);
-        const note: ReaderDocument = { id: `local-${crypto.randomUUID()}`, name: '批注整理笔记.md', content: held.markdown+links,
+        const note: ReaderDocument = { id: `local-${crypto.randomUUID()}`, name: latest.current.t('批注整理笔记.md'), content: held.markdown+links,
           origin: '本地导入', sourceKind: 'untitled', fileKind: 'markdown', encoding: 'utf-8', addedAt: Date.now() };
         await latest.current.storage.saveIfCurrent({ ...base, imported: [...base.imported.filter(doc => doc.origin === '本地导入'), note] },
           () => latest.current.canSave() && base === latest.current.read() && sourcesCurrent());

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { mountHtmlContent, type ReflowReadingSession } from '@/lib/html-intake';
-import { htmlRangeOffsets, htmlReadingPosition, htmlTextRange, resolveHtmlPosition, type HtmlReadingPosition, type HtmlTextSegment, type ReflowLink } from '@/lib/html-reader-content';
+import { reflowSourceOffset, htmlRangeOffsets, htmlReadingPosition, htmlTextRange, resolveHtmlPosition, type HtmlReadingPosition, type HtmlTextSegment, type ReflowLink } from '@/lib/html-reader-content';
 import './html-reader.css';
 
 const diagnosticText = {
@@ -14,8 +14,10 @@ const diagnosticText = {
 };
 
 /** A visible read-only HTML view. The library/host owns saving and search UI. */
-export function HtmlReader({ session, position, reveal, onPosition, onSelection, onPositionMismatch, onNavigate, bodyStyle, label = 'HTML只读阅读', diagnosticLabel = 'HTML 安全重排' }: {
+export function HtmlReader({ session, prepareLabels, position, reveal, onPosition, onSelection, onPositionMismatch, onNavigate, bodyStyle, t = text => text, label = t('HTML只读阅读'), diagnosticLabel = t('HTML 安全重排') }: {
   session: ReflowReadingSession;
+  prepareLabels?: (root: HTMLElement) => void;
+  t?: (text: string) => string;
   label?: string;
   diagnosticLabel?: string;
   bodyStyle?: CSSProperties;
@@ -35,6 +37,7 @@ export function HtmlReader({ session, position, reveal, onPosition, onSelection,
   useEffect(() => {
     const root = article.current!, view = viewport.current!;
     const release = mountHtmlContent(root, session);
+    prepareLabels?.(root);
     const byNode = new WeakMap<Node, HtmlTextSegment>();
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node: Node | null, index = 0;
@@ -53,7 +56,7 @@ export function HtmlReader({ session, position, reveal, onPosition, onSelection,
       const rect = view.getBoundingClientRect(), body = root.getBoundingClientRect();
       const caret = document.caretPositionFromPoint(Math.min(rect.right - 12, Math.max(rect.left + 12, body.left + 8)), Math.max(rect.top + 12, body.top + 2));
       const segment = caret && byNode.get(caret.offsetNode);
-      if (caret && segment) callbacks.current.onPosition?.(htmlReadingPosition(session.content, session.source.byteVersion, segment.from + caret.offset));
+      if (caret && segment) callbacks.current.onPosition?.(htmlReadingPosition(session.content, session.source.byteVersion, segment.from + reflowSourceOffset(caret.offsetNode, caret.offset)));
     };
     const scroll = () => { if (timer) clearTimeout(timer); timer = setTimeout(capture, 160); };
     const selection = () => {
@@ -79,7 +82,7 @@ export function HtmlReader({ session, position, reveal, onPosition, onSelection,
       if (timer) { clearTimeout(timer); capture(); }
       view.removeEventListener('scroll', scroll); root.removeEventListener('mouseup', selection); view.removeEventListener('keyup', selection); root.removeEventListener('click', link); release();
     };
-  }, [session]);
+  }, [session, prepareLabels]);
   useEffect(() => {
     if (revealFrom === undefined || revealTo === undefined || revealRequest === undefined || !article.current) return;
     const range = htmlTextRange(article.current, session.content, revealFrom, revealTo);
@@ -87,11 +90,11 @@ export function HtmlReader({ session, position, reveal, onPosition, onSelection,
     const view = viewport.current!;
     view.scrollTop += range.getBoundingClientRect().top - view.getBoundingClientRect().top - view.clientHeight / 2;
     const selection = document.getSelection(); selection?.removeAllRanges(); selection?.addRange(range);
-  }, [session, revealFrom, revealTo, revealRequest]);
+  }, [session, prepareLabels, revealFrom, revealTo, revealRequest]);
   // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- This named scroll viewport needs focus for PageDown/keyboard reading.
   return <section ref={viewport} className="html-reader" aria-label={label} tabIndex={0} data-source-version={session.source.byteVersion}>
-    {mismatch && <output className="html-reader-notice">保存的位置与当前内容不符，请重新定位。</output>}
-    {!!session.content.diagnostics.length && <details className="html-reader-notice"><summary>{diagnosticLabel} · {session.content.diagnostics.length} 项提示</summary><ul>{session.content.diagnostics.map((item, index) => <li key={index}>{diagnosticText[item.code]}{item.path ? `：${item.path}` : ''}{item.count > 1 ? `（${item.count}）` : ''}</li>)}</ul></details>}
+    {mismatch && <output className="html-reader-notice">{t('保存的位置与当前内容不符，请重新定位。')}</output>}
+    {!!session.content.diagnostics.length && <details className="html-reader-notice"><summary>{diagnosticLabel} · {t('{n} 项提示').replace('{n}', String(session.content.diagnostics.length))}</summary><ul>{session.content.diagnostics.map((item, index) => <li key={index}>{t(diagnosticText[item.code])}{item.path ? t('：') + item.path : ''}{item.count > 1 ? t('（{n}）').replace('{n}', String(item.count)) : ''}</li>)}</ul></details>}
     <article ref={article} className="html-reader-body" lang={session.content.language || undefined} dir={session.content.direction} style={bodyStyle} />
   </section>;
 }

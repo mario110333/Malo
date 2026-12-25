@@ -61,6 +61,7 @@
     background:color-mix(in srgb,var(--progress),var(--foreground) 12%);
   }
   .reader-shell[data-view=single] .malo-paper .malo-edges .malo-bottom-actions {width:137px;gap:9px;}
+  .reader-shell[data-view=single]:lang(en) .malo-paper .malo-edges .malo-bottom-actions {width:180px;}
   .reader-shell[data-view=single] .malo-paper .malo-edges .malo-bottom-end {width:187px;justify-content:flex-end;}
   .reader-shell[data-view=single] .malo-paper .malo-edges .reading-zoom {gap:0;}
   .reader-shell[data-view=single] .malo-paper .malo-edges .reading-zoom::before {margin-inline:0 5px;}

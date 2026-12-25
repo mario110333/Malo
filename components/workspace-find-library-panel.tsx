@@ -1,3 +1,4 @@
+import { searchErrorLabel } from '@/lib/search-error-label';
 import { isCompositionKey } from '@/lib/keyboard-composition';
 import { MaloIcon } from './malo-icon';
 import { useLayoutEffect, useMemo, type KeyboardEvent } from 'react';
@@ -329,7 +330,7 @@ export function WorkspaceFindLibraryPanel({
           )}
           {result.error && (
             <p role="alert">
-              {t(result.error)}{' '}
+              {searchErrorLabel(result.error, t)}{' '}
               <button onClick={result.retry}>{t('重试')}</button>
             </p>
           )}
@@ -384,7 +385,7 @@ export function WorkspaceFindLibraryPanel({
                             {item.object === 'filename'
                               ? t('文件名')
                               : (findChapter(item, match) ??
-                                t('第') + ' ' + match.line + ' ' + t('行'))}
+                                t('第 {n} 行').replace('{n}', String(match.line)))}
                           </small>
                           <FindSnippet item={item} match={match} />
                         </button>

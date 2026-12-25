@@ -116,7 +116,7 @@ export function SelectionAiAnnotationCollection({ documentId, t }: { documentId:
     {!search && notice && <output aria-live="polite">{t(notice)}</output>}
     {search && <>
       <output>{t(search.query.scope.kind === 'library' ? '实际范围：整个资料库的已提交批注' : '实际范围：明确所选资料的已提交批注')} · {t('已检查')} {search.result.coverage.examined}
-        {' · '}{t('匹配')} {search.result.coverage.matched} · {t('返回')} {search.result.coverage.returned}</output>
+        {' · '}{t('匹配')} {search.result.coverage.matched} · {t('返回 {count}').replace('{count}', String(search.result.coverage.returned))}</output>
       {!search.result.coverage.complete && <output>{t('结果未完整返回，请缩小范围或筛选；不代表资料不存在。')}</output>}
       {!search.result.rows.length && <output>{t('没有符合条件的已提交批注；未检查资料正文。')}</output>}
       {!!search.result.rows.length && <div className="annotation-collection-actions">
@@ -148,14 +148,14 @@ export function SelectionAiAnnotationCollection({ documentId, t }: { documentId:
         <label className="annotation-select"><input type="checkbox" aria-label={`${t('选择整理记录')} ${row.annotation.documentId} ${row.annotation.id}`} checked={selected.includes(row.key)} disabled={saving}
           onChange={event => setSelected(previous => event.target.checked ? [...previous, row.key] : previous.filter(key => key !== row.key))} />{t('选择整理记录')}</label>
         <blockquote>{row.annotation.anchor.quote}</blockquote>
-        {row.annotation.note && <p>{t(row.evidence.noteOrigin === 'human' ? '人工整理' : row.evidence.noteOrigin === 'ai' ? 'AI 解释（待核）' : '批注文字（原记录未标明人工或AI来源）')}：{row.annotation.note}</p>}
-        {row.annotation.replies?.map(reply => <p key={reply.id}>{t('已提交回复')}：{reply.text}</p>)}
+        {row.annotation.note && <p>{t(row.evidence.noteOrigin === 'human' ? '人工整理' : row.evidence.noteOrigin === 'ai' ? 'AI 解释（待核）' : '批注文字（原记录未标明人工或AI来源）')}{t('：')}{row.annotation.note}</p>}
+        {row.annotation.replies?.map(reply => <p key={reply.id}>{t('已提交回复')}{t('：')}{reply.text}</p>)}
         <details><summary>{t('来源详情')}</summary>
-          <p>{t('资料ID')}：{row.annotation.documentId} · {t('批注ID')}：{row.annotation.id}</p>
+          <p>{t('资料ID')}{t('：')}{row.annotation.documentId} · {t('批注ID')}{t('：')}{row.annotation.id}</p>
           {row.evidence.material && row.evidence.location && <p>
-            {t('批注版本')}：{row.evidence.material.revision} · {t('原句位置')}：{row.evidence.location.unitId}
+            {t('批注版本')}{t('：')}{row.evidence.material.revision} · {t('原句位置')}{t('：')}{row.evidence.location.unitId}
           </p>}
-          {row.evidence.currentRevision && <p>{t('当前资料版本（不代表批注原版本）')}：{row.evidence.currentRevision}</p>}
+          {row.evidence.currentRevision && <p>{t('当前资料版本（不代表批注原版本）')}{t('：')}{row.evidence.currentRevision}</p>}
         </details>
         {!expired && collection.onLocateAnnotation && row.evidence.availability !== 'missing' && <Button variant="ghost" onClick={() => {
           try {

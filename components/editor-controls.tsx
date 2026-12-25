@@ -51,6 +51,9 @@ export function TablePicker({
   disabled?: boolean;
 }) {
   const [size, setSize] = useState({ rows: 2, columns: 2 });
+  const dimensions = (columns: number, rows: number) =>
+    t(columns === 1 ? '1 列' : '{n} 列').replace('{n}', String(columns)) + ' × ' +
+    t(rows === 1 ? '1 行' : '{n} 行').replace('{n}', String(rows));
   const valid = (rows:number,columns:number) => Number.isInteger(rows) && rows >= 1 && rows <= 100 &&
     Number.isInteger(columns) && columns >= 1 && columns <= 30;
   const invalid = !valid(size.rows,size.columns);
@@ -72,7 +75,7 @@ export function TablePicker({
     <ActionMenu disabled={disabled} className="table-picker-menu" label={t('插入表格')} icon={<Table />} closeOnSelect={false}>
       <div className="table-picker">
         <output aria-live="polite">
-          {size.columns} {t('列')} × {size.rows} {t('行')} · {t('含一行表头')}
+          {dimensions(size.columns, size.rows)} · {t('含一行表头')}
         </output>
         {/* This is an interactive two-dimensional size chooser with arrow-key navigation. */}
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role */}
@@ -116,7 +119,7 @@ export function TablePicker({
                     <button
                       type="button"
                       tabIndex={-1}
-                      aria-label={`${column + 1} ${t('列')} × ${row + 1} ${t('行')}`}
+                      aria-label={dimensions(column + 1, row + 1)}
                       onMouseDown={(event) => event.preventDefault()}
                       onPointerEnter={() =>
                         setSize({ rows: row + 1, columns: column + 1 })

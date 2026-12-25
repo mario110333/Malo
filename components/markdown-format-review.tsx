@@ -379,7 +379,7 @@ export function MarkdownFormatReview({ doc, side, active = true, ownsSource = tr
         <p className="format-review-coverage">{t('对比改动，勾选要修复的地方。高亮中的 · 表示空格。')}</p>
         <label className="format-review-style"><input type="checkbox" checked={includeStyle} disabled={blocked} onChange={event => { const style = event.target.checked; setIncludeStyle(style); saveMarkdownReviewPreference(doc.id, { rules: ignoredRules, style }); void check('display', style); }} />{t('显示结构与换行建议')}</label>
       </div>
-      <details className="format-review-coverage"><summary>{t('检查覆盖与未覆盖')}</summary><p>{t('本地检查覆盖14类代表问题；不是全文正确性或任意异常自动修复的保证。')}</p>{review?.coverage?.map(item => <p key={item.rule}><strong>{item.rule}</strong> · {t('已检查')}：{t(item.detected)}<br />{t('尚未覆盖')}：{t(item.uncovered)}</p>)}</details>
+      <details className="format-review-coverage"><summary>{t('检查覆盖与未覆盖')}</summary><p>{t('本地检查覆盖14类代表问题；不是全文正确性或任意异常自动修复的保证。')}</p>{review?.coverage?.map(item => <p key={item.rule}><strong>{item.rule}</strong> · {t('已检查')}{t('：')}{t(item.detected)}<br />{t('尚未覆盖')}{t('：')}{t(item.uncovered)}</p>)}</details>
       {busy && <output>{t('正在检查，可关闭取消。')}</output>}
       {review?.partial && <output>{t('仅完成部分检查：已达到范围上限，或跳过超长行。没有提示不代表全文正确。')} ({text('已检查{n}行', { n: review.checkedLines })})</output>}
       {!busy && review && !issues.length && <p>{t('本次检查未发现未忽略的疑似问题；不代表全文正确。')}</p>}

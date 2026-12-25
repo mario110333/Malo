@@ -1,3 +1,4 @@
+import { exportProblem } from '@/lib/document-diagnostic-labels';
 import { useCloseActivity } from './close-activities';
 import type { ExportResourceIssue } from '@/lib/export-resource-issue';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -417,7 +418,7 @@ export function ExportDialog({
         setMessage(
           t('导出失败，可重试；原文件未修改。') +
             ' ' +
-            (error instanceof Error ? t(error.message) : ''),
+            (error instanceof Error ? exportProblem(error, t) : ''),
         );
     } finally {
       builder?.dispose();
@@ -684,7 +685,7 @@ export function ExportDialog({
       )}
       {[{ path: destination, label: '目标文件' }, { path: recoveryPath, label: '保留副本' }].filter((item) => item.path).map((item) => (
         <div className="export-destination" key={item.label}>
-          <span>{recoveryPath ? `${t(item.label)}：` : ''}{item.path}</span>
+          <span>{recoveryPath ? t(item.label) + t('：') : ''}{item.path}</span>
           <ToolButton label={t(item.label) + ' · ' + t('打开所在文件夹')} onClick={() => void reveal(item.path)}>
             {t('打开所在文件夹')}
           </ToolButton>

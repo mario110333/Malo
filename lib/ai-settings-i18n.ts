@@ -1,7 +1,7 @@
 import type { Settings } from './settings';
 
 const messages = {
-  工具管理: ['Tool management', '工具管理'],
+  工具管理: ['Manage tools', '工具管理'],
   内置工具: ['Built-in tools', '內建工具'],
   自定义工具: ['Custom tools', '自訂工具'],
   暂无自定义工具: ['No custom tools yet', '暫無自訂工具'],

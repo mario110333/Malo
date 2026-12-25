@@ -4,7 +4,7 @@ import { citationOutline } from '@/lib/library-metadata';
 import type { LibraryEvidenceVersion } from '@/lib/library-evidence-session';
 import { evidenceAvailability, resolveEvidenceCitation, type EvidenceVersion } from '@/lib/selection-ai-evidence';
 import { conflictCitations, type EvidenceAnswer } from '@/lib/selection-ai-question';
-import { selectionAiSourceLabel, selectionAiSourceVersion, type SelectionAiCitationTarget } from './selection-ai-citations';
+import { sourceLineLabel, selectionAiSourceLabel, selectionAiSourceVersion, type SelectionAiCitationTarget } from './selection-ai-citations';
 
 type Ref = {fragmentId:string;quote:string};
 type Props={
@@ -112,7 +112,7 @@ export function AnswerWithSources({answer,question,t,localSources,currentVersion
         const main=local?.title && !labels.duplicates.has(local.title)?local.title:material.title;
         const chapter=row && local && fragment.end<=local.length
           ? local.headings.findLast(item=>item.line<=Number(row[0]))?.title : undefined;
-        const lines=row?.length===2 && row[0]===row[1] ? t('第 {n} 行').replace('{n}',row[0]) : t('行')+' '+location.blockId;
+        const lines=sourceLineLabel(location.blockId, t);
         return <div className="ai-citation" key={i} id={'evidence-source-'+n}>
           <button type="button" className="malo-source-link" aria-label={t('回到引用位置')+' · '+label+' · '+t('片段')+' '+fragment.id}
             title={quote} disabled={!available[i]||repeated} aria-pressed={current===n} onClick={()=>open(n)}>

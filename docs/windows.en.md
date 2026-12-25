@@ -1,8 +1,8 @@
 # Install Malo on Windows
 
-[Home](../README.md) · [简体中文](windows.md) · [Download v0.9.0](https://github.com/mario110333/Malo/releases/tag/v0.9.0)
+[Home](../README.md) · [简体中文](windows.md) · [Download v0.9.1](https://github.com/mario110333/Malo/releases/tag/v0.9.1)
 
-Choose [**Malo-0.9.0-Setup-x64.exe**](https://github.com/mario110333/Malo/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe) (about 65 MiB) for Windows 11 or Windows 10 version 1903 and later on x64. Setup asks for administrator approval. Run the app as a standard user. Microsoft Edge WebView2 Runtime is required. If it is missing, setup will need an internet connection to get it.
+Choose [**Malo-0.9.1-Setup-x64.exe**](https://github.com/mario110333/Malo/releases/download/v0.9.1/Malo-0.9.1-Setup-x64.exe) (about 65 MiB) for Windows 11 or Windows 10 version 1903 and later on x64. Setup asks for administrator approval. Run the app as a standard user. Microsoft Edge WebView2 Runtime is required. If it is missing, setup will need an internet connection to get it.
 
 ## Check the download
 
@@ -11,8 +11,8 @@ The installer and program are unsigned. A security product stopped an earlier de
 In PowerShell, go to the folder containing the download and run the following command.
 
 ```powershell
-$expected = '11da4609327c3c73cd441628c7be7e2f52e1f09c65d4a0084a86d6336d227a2a'
-(Get-FileHash -LiteralPath '.\Malo-0.9.0-Setup-x64.exe' -Algorithm SHA256 -ErrorAction Stop).Hash -eq $expected
+$expected = '9df4a0a744cb7fa58280d12423204e202e7622dcc2da823638922efdb192df0d'
+(Get-FileHash -LiteralPath '.\Malo-0.9.1-Setup-x64.exe' -Algorithm SHA256 -ErrorAction Stop).Hash -eq $expected
 ```
 
 If the result is `False` or the file is missing, stop. A match confirms the file’s contents. A checksum alone cannot identify the publisher.
@@ -28,7 +28,7 @@ If the result is `False` or the file is missing, stop. A match confirms the file
 
 Use the library’s backup and restore command. Copy your original documents **and** any folders with linked images. A backup can contain a path without including the file. Keep the old library until you’ve checked your drafts and images on the new installation.
 
-Updates are manual. Back up, close the app and use a newer installer from the same preview channel. If the outcome of a save is unclear, check its status and preserve a separate copy of your work before trying again.
+To update from v0.9.0, save your work, back up your files and quit Malo. Run the installer in the same Malo Preview folder. You don’t need to uninstall first. If the outcome of a save is unclear, check its status and preserve a separate copy of your work before trying again.
 
 To uninstall, close Malo and open Windows Settings → Apps → Malo Preview. Personal data and external documents are kept separately from the program. Check your backups before removing any remaining local data. This release was tested in isolation. Standard elevated setup and file associations still need wider testing.
 

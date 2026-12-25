@@ -86,7 +86,7 @@ export function LayoutControl({
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label={translate(locale, '减小{label}', { label })}
+          aria-label={translate(locale, '减小{label}', { label: label.toLowerCase() })}
           disabled={value <= item.min}
           onPointerDown={onPointerStart}
           onClick={() => {
@@ -111,7 +111,7 @@ export function LayoutControl({
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label={translate(locale, '增大{label}', { label })}
+          aria-label={translate(locale, '增大{label}', { label: label.toLowerCase() })}
           disabled={value >= item.max}
           onPointerDown={onPointerStart}
           onClick={() => {

@@ -172,7 +172,7 @@ function HtmlLibrarySession(props: HtmlLibraryWorkspaceProps) {
   const paths = htmlSession ? [...new Set(htmlSession.content.resources.flatMap(resource => resource.path ? [resource.path] : []))] : [];
   return <div ref={host} className="html-library-workspace">
     <div className="html-library-content">{error ? <p role="alert">{error}<Button variant="outline" onClick={()=>{setError('');retry(n=>n+1);}}>{props.t('重试原件')}</Button></p> : opened ? <Suspense fallback={<LoadingIndicator pending label={props.t('正在准备只读资料…')} scopeKey={props.doc.id} />}>
-      {opened.kind === 'html' ? <HtmlReader session={opened.session} bodyStyle={props.bodyStyle} position={props.doc.formatSource?.position} reveal={reveal} onPosition={props.onPosition} onSelection={annotations.onSelection} />
+      {opened.kind === 'html' ? <HtmlReader t={props.t} session={opened.session} bodyStyle={props.bodyStyle} position={props.doc.formatSource?.position} reveal={reveal} onPosition={props.onPosition} onSelection={annotations.onSelection} />
         : opened.kind === 'docx' ? <DocxReader onReady={ready} reading={opened.reading} onSelection={annotations.onSelection}
           onFind={()=>{setDocxMode('reflow');find?.open(props.doc.id,'body');}} position={props.doc.formatSource?.position} reveal={reveal} bodyStyle={props.bodyStyle} onPosition={props.onPosition} mode={docxMode} onModeChange={setDocxMode} onOpenOriginal={props.onOpenDocxOriginal} t={props.t} />
         : <EpubReader book={opened.book} position={props.doc.formatSource?.position} bodyStyle={props.bodyStyle} onPosition={props.onPosition} reveal={reveal} t={props.t}
