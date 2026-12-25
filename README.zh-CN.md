@@ -7,7 +7,7 @@
 <p align="center"><strong>读到哪儿，就在哪儿改。</strong></p>
 
 <p align="center">
-  <a href="assets/Malo-1080p.mp4"><strong>▶ 看 57 秒演示</strong></a>　·　<a href="gallery.md">4K 图集</a>　·　<a href="engineering.md">技术细节</a>
+  <a href="https://cnb.cool/malioe/Malo/-/git/raw/main/assets/Malo-1080p.mp4"><strong>▶ 看 57 秒演示</strong></a>　·　<a href="gallery.md">4K 图集</a>　·　<a href="engineering.md">技术细节</a>
 </p>
 
 <p align="center"><a href="https://cnb.cool/malioe/Malo/-/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe"><strong>国内下载 · Windows x64</strong></a>　·　<a href="https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.0">v0.9.0 公开测试版</a>　·　<a href="docs/windows.md">安装与备份</a>　·　<a href="https://github.com/mario110333/Malo/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe">GitHub 下载</a></p>
@@ -20,7 +20,7 @@
 
 在 Malo 的「章节配对」里，把 *Light trails* 拖到「车灯的轨迹」上。再往下读，译稿就会跟着原文走到对应的章节。同名的章节，Malo 会先帮你配好。
 
-[看这两篇怎么对齐，13 秒](assets/chapters.mp4)
+[看这两篇怎么对齐，13 秒](https://cnb.cool/malioe/Malo/-/git/raw/main/assets/chapters.mp4)
 
 ## 查一个数字，接着写
 
@@ -54,7 +54,7 @@ Malo 直接沿着本地 Markdown 文件里的链接查找。文件留在原来�
 
 [从源码构建](BUILD.md)　·　[使用说明](docs/分享版使用说明.md)　·　[参与贡献](CONTRIBUTING.md)　·　[许可与署名](COPYRIGHT.md)
 
-[完整演示 · 1080p · 5.2 MB](assets/Malo-1080p.mp4)　·　[4K 版 · 16.6 MB](assets/Malo-4K.mp4)　·　[七张全屏截图](gallery.md)
+[下载演示 · 1080p · 5.2 MB](https://github.com/mario110333/Malo/raw/main/assets/Malo-1080p.mp4)　·　[下载 4K 版 · 16.6 MB](https://github.com/mario110333/Malo/raw/main/assets/Malo-4K.mp4)　·　[七张全屏截图](gallery.md)
 
 画面来自开发版，使用示例文稿。演示经过剪辑，操作耗时以实际使用为准。校订从预置识别稿开始，AI 回答为本地示例。使用 AI 需要自行配置服务，日常读写和批注可以离线完成。
 

@@ -1,6 +1,6 @@
 # Malo in seven screenshots
 
-[Back to Malo](README.md) · [简体中文](gallery.md) · [57-second demo · 1080p](assets/en/Malo-1080p.mp4) · [4K](assets/en/Malo-4K.mp4)
+[Back to Malo](README.md) · [简体中文](gallery.md) · [57-second demo · 1080p](https://cnb.cool/malioe/Malo/-/git/raw/main/assets/en/Malo-1080p.mp4) · [4K](https://cnb.cool/malioe/Malo/-/git/raw/main/assets/en/Malo-4K.mp4)
 
 Open any image to see the full 3840 × 2160 screen. These are English sample documents in Malo v0.9.0.
 
@@ -8,7 +8,7 @@ Open any image to see the full 3840 × 2160 screen. These are English sample doc
 
 [![Night Photography on the left and A Walk at Dusk on the right, each with its own outline](assets/en/pair.webp)](assets/en/pair.webp)
 
-[Watch chapter pairing in motion · 13 seconds](assets/en/chapters.mp4)
+[Watch chapter pairing in motion · 13 seconds](https://cnb.cool/malioe/Malo/-/git/raw/main/assets/en/chapters.mp4)
 
 ### Write a field note in the light theme
 

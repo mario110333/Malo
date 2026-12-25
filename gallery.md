@@ -1,4 +1,4 @@
-[返回 Malo](README.zh-CN.md)　·　[57 秒演示](assets/Malo-1080p.mp4)　·　[观看 4K 版](assets/Malo-4K.mp4) · [English](gallery.en.md)
+[返回 Malo](README.zh-CN.md)　·　[57 秒演示](https://cnb.cool/malioe/Malo/-/git/raw/main/assets/Malo-1080p.mp4)　·　[观看 4K 版](https://cnb.cool/malioe/Malo/-/git/raw/main/assets/Malo-4K.mp4) · [English](gallery.en.md)
 
 # 在 Malo 里读和写
 
@@ -8,7 +8,7 @@
 
 [![英文原稿与中文译稿并排打开，文稿各有自己的目录和阅读进度](assets/pair.webp)](assets/pair.webp)
 
-[看两篇怎么按章节联动，13 秒](assets/chapters.mp4)
+[看两篇怎么按章节联动，13 秒](https://cnb.cool/malioe/Malo/-/git/raw/main/assets/chapters.mp4)
 
 ### 白天，写一篇摄影手记
 

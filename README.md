@@ -8,7 +8,7 @@
 
 <p align="center"><a href="https://github.com/mario110333/Malo/releases/download/v0.9.0/Malo-0.9.0-Setup-x64.exe"><strong>Download for Windows x64</strong></a> · <a href="https://github.com/mario110333/Malo/releases/tag/v0.9.0">v0.9.0 preview</a> · <a href="docs/windows.en.md">Installation guide</a> · <a href="https://cnb.cool/malioe/Malo/-/releases/tag/v0.9.0">中国大陆下载</a></p>
 
-<p align="center"><a href="assets/en/Malo-1080p.mp4">▶ Watch the 57-second demo</a> · <a href="gallery.en.md">4K gallery</a> · <a href="engineering.en.md">Inside Malo</a></p>
+<p align="center"><a href="https://cnb.cool/malioe/Malo/-/git/raw/main/assets/en/Malo-1080p.mp4">▶ Watch the 57-second demo</a> · <a href="gallery.en.md">4K gallery</a> · <a href="engineering.en.md">Inside Malo</a></p>
 
 <a href="assets/en/pair.webp"><picture><source media="(max-width: 600px)" srcset="assets/en/pair-small.webp"><img alt="Night Photography and A Walk at Dusk open side by side, each with its own outline" src="assets/en/pair.webp"></picture></a>
 
@@ -20,7 +20,7 @@ An illustration pushes the first paragraph down in *Night Photography*. Your fie
 
 Open **Chapter pairing**. Malo has already matched headings like *Reflections*. Drag *Light trails* onto *The bend in the road* and apply the pairing. Scroll to the guide’s advice on light trails and the journal follows along to the night you photographed the last bus.
 
-[Watch the two documents scroll together · 13 seconds](assets/en/chapters.mp4)
+[Watch the two documents scroll together · 13 seconds](https://cnb.cool/malioe/Malo/-/git/raw/main/assets/en/chapters.mp4)
 
 ## Check a detail without losing your place
 
@@ -56,7 +56,7 @@ For Windows 10 version 1903 or later and Windows 11 on x64. Setup requires admin
 
 Recorded in English at 3840 × 2160 in Malo v0.9.0. The scan uses a prepared transcript and the citation example uses a simulated answer. The clips are edited for timing.
 
-[Full demo · 1080p](assets/en/Malo-1080p.mp4) · [4K video](assets/en/Malo-4K.mp4) · [Seven full-screen screenshots](gallery.en.md)
+[Download demo · 1080p · 5.3 MB](https://github.com/mario110333/Malo/raw/main/assets/en/Malo-1080p.mp4) · [Download 4K · 16.6 MB](https://github.com/mario110333/Malo/raw/main/assets/en/Malo-4K.mp4) · [Seven full-screen screenshots](gallery.en.md)
 
 [Build from source](engineering.en.md#build-on-windows) · [Report an issue](https://github.com/mario110333/Malo/issues/new/choose) · [Privacy and security](docs/windows.en.md#privacy-and-feedback) · [License](LICENSE) · [Brand guidelines](BRANDING.md)
 
