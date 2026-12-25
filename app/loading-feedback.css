@@ -1,0 +1,62 @@
+/* Actual pending work only. Existing save feedback supplies the rotation token. */
+.loading-indicator {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-inline-size: calc(100% - 28px);
+  color: var(--muted-foreground);
+  background: var(--paper);
+  border-radius: var(--tool-radius);
+  padding: 4px 7px;
+  box-sizing: border-box;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.loading-ring {
+  display: block;
+  flex: none;
+  color: var(--primary);
+  inline-size: 18px;
+  block-size: 18px;
+  box-sizing: border-box;
+  border: 1.5px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-block-start-color: currentColor;
+  border-radius: 50%;
+  /* One turn acknowledges a delayed opening. Longer work is communicated
+     by its actual status rather than a never-ending busy animation. */
+  animation: save-spin 1s linear 1;
+}
+.loading-label {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.compare-body > .loading-indicator {
+  inset-block-start: 10px;
+}
+.startup-fallback.reader-loading {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-ring {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .loading-indicator {
+    color: CanvasText;
+  }
+  .loading-ring {
+    border-color: GrayText;
+    border-block-start-color: Highlight;
+  }
+}

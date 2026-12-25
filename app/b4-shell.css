@@ -1,0 +1,1054 @@
+/* Shared B4 geometry and motion. Malo colors live in theme-colors.css. */
+:root {
+  --motion-enter: 180ms;
+  --motion-exit: 120ms;
+  --motion-hover: 100ms;
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-exit: cubic-bezier(0.23, 1, 0.32, 1);
+  --tool-icon: 16px;
+  --tool-height: 32px;
+  --tool-radius: 7px;
+  --tool-size: 32px;
+  --tool-gap: 4px;
+}
+.reader-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  color: var(--foreground);
+  background: var(--paper);
+  font-family: 'Noto Sans SC Variable', system-ui, sans-serif;
+}
+.document-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0;
+  background: transparent;
+}
+.reader-shell button[data-variant='default'] {
+  color: var(--primary-foreground);
+}
+.reader-shell button {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--motion-hover);
+}
+.reader-shell button[aria-pressed='true'] {
+  color: var(--primary);
+  background: var(--accent);
+  box-shadow: none;
+}
+.reader-shell
+  :where(button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.reader-shell :where(button, [role='tab'], .floating-panel-head) svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+  flex-shrink: 0;
+}
+.reader-shell :where(input, textarea, select) {
+  accent-color: var(--primary);
+}
+.action-menu-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.action-menu > button > svg {
+  flex: none;
+}
+.window-controls {
+  margin: 0;
+  padding: 0;
+  gap: 2px;
+  border: 0;
+}
+.window-controls button {
+  width: 38px;
+  height: 32px;
+  color: var(--muted-foreground);
+}
+.reader-shell > .reading-view-toolbar {
+  height: 52px;
+  min-height: 52px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  border: 0;
+  background: var(--paper);
+  position: relative;
+  z-index: 20;
+}
+.reading-view-toolbar > .library-toggle {
+  gap: 6px;
+  padding: 0 7px;
+  font-size: 13px;
+  min-height: 32px;
+  color: var(--muted-foreground);
+  border-radius: 7px;
+}
+.reading-view-toolbar > .library-toggle[aria-expanded='true'] {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.reader-shell > .workspace {
+  display: flex;
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.workspace > .reading-stage {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+.document-panels {
+  flex: 1;
+  min-height: 0;
+}
+.reader-scroll,
+.compare-scroll {
+  background: var(--paper);
+  padding-top: calc(40px + var(--anchor-space, 0px));
+  padding-inline: 24px;
+  padding-bottom: 32px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.reader-scroll .markdown-body,
+.compare-scroll .markdown-body {
+  margin-inline: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+}
+.markdown-body :is(h1, h2, h3, h4) {
+  font-weight: 560;
+  color: var(--foreground);
+}
+.markdown-body h1 {
+  font-size: 2.1em;
+  margin: 0 0 0.75em;
+  letter-spacing: -0.025em;
+}
+.markdown-body h2 {
+  font-size: 1.3em;
+  padding: 0;
+  border: 0;
+  margin: 1.75em 0 0.8em;
+}
+.markdown-body p {
+  margin: 1.05em 0;
+}
+.markdown-body.long-document > .reading-chunk {
+  margin-block: 1.05em;
+}
+.markdown-body blockquote {
+  background: none;
+  border-left: 2px solid var(--border);
+  padding: 0 0 0 20px;
+  color: var(--muted-foreground);
+}
+.reader-shell .is-dirty .document-save-status {
+  color: var(--warning);
+  background: var(--warning-surface);
+}
+.reader-shell .save-failed .document-save-status {
+  color: var(--danger);
+  background: var(--danger-surface);
+}
+
+/* Nonmodal anchored utilities; native modal boundary is enabled only when space is insufficient. */
+.workspace .floating-panel,
+.floating-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 1px solid var(--float-border);
+  border-radius: 15px;
+  color: var(--foreground);
+  background: var(--float-surface);
+  box-shadow: var(--float-shadow);
+  overflow: hidden;
+  flex-direction: column;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+}
+.workspace .floating-panel[open],
+.floating-panel[open] {
+  display: flex;
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}
+.floating-panel::backdrop {
+  background: #10182024;
+  transition: opacity var(--motion-enter);
+}
+.floating-panel[data-modal='true'] {
+  background: var(--modal-surface);
+}
+.floating-panel[data-instant='true'] {
+  transition-duration: 0ms;
+}
+.floating-panel-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 18px 10px;
+}
+.floating-panel-head > div {
+  min-width: 0;
+  flex: 1;
+}
+.floating-panel-head h2 {
+  font-size: 14px;
+  font-weight: 550;
+  margin: 0;
+}
+.floating-panel-head p {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 8px 0 0;
+}
+.floating-panel-head > button {
+  padding: 5px;
+  width: 28px;
+  height: 28px;
+  color: var(--muted-foreground);
+}
+.floating-panel-content {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.floating-panel-head-compact {
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  padding: 0;
+  z-index: 3;
+}
+.floating-panel-head-compact > div {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.workspace .library-panel {
+  transform-origin: top left;
+}
+.library-panel .floating-panel-content {
+  overflow: hidden;
+  height: min(608px, calc(100dvh - 140px));
+}
+.library-panel[data-modal='true'] .floating-panel-content {
+  height: calc(100dvh - 65px);
+}
+/* Reuse the compact library navigation when vertical space is scarce, so
+   result/undo actions retain their fixed space below the scrollable tree. */
+.library-panel .library-explorer {
+  height: 100%;
+  min-height: 0;
+}
+.workspace .library-panel .panel-head {
+  min-height: 52px;
+  height: 52px;
+  padding: 12px 46px 7px 18px;
+  gap: 8px;
+  border: 0;
+}
+.library-panel .panel-head strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.library-head-actions {
+  margin-left: auto;
+}
+.library-head-actions button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.library-search {
+  margin: 8px 16px 14px;
+  padding: 0 10px;
+  min-height: 36px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.library-search input {
+  min-width: 0;
+  font-size: 12px;
+  border: 0;
+  background: none;
+}
+.library-tree {
+  padding: 5px 12px 12px;
+}
+.library-row {
+  border: 0;
+  border-radius: 8px;
+  margin: 2px 0;
+  padding-block: 9px;
+  min-height: 38px;
+  box-shadow: none;
+  background: none;
+}
+.library-explorer .library-row.active,
+.library-explorer .library-row.selected {
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: none;
+}
+.library-row progress {
+  display: none;
+}
+.library-row strong {
+  font-size: 12px;
+  font-weight: 450;
+}
+.library-row small {
+  color: var(--ink-quiet);
+}
+.library-panel .library-target {
+  font-size: 10px;
+  white-space: nowrap;
+}
+.context-panel .floating-panel-content {
+  min-height: 0;
+  padding: 0 14px 15px;
+}
+.context-panel [data-slot='tabs'] {
+  gap: 0;
+  min-height: 0;
+}
+.context-content {
+  padding: 8px 0;
+  overflow: auto;
+  min-height: 0;
+}
+.context-title {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  margin-bottom: 10px;
+}
+.toc-list button {
+  min-height: 36px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  border: 0;
+  font-weight: 400;
+}
+.toc-list button.active {
+  color: var(--foreground);
+  background: var(--accent);
+  font-weight: 500;
+  border: 0;
+  box-shadow: none;
+}
+.confirmation-message {
+  white-space: pre-line;
+}
+.external-file-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 4px 12px 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--secondary);
+  font-size: 12px;
+}
+.external-file-message {
+  flex: 1 1 180px;
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.external-file-message strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 550;
+}
+.external-file-message span {
+  color: var(--muted-foreground);
+}
+.external-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.external-file-actions button {
+  min-height: 28px;
+  padding: 4px 7px;
+  font-size: 11px;
+}
+
+/* Source is a shaded editing surface, never a second kind of document divider. */
+.document-panels:has(> .editor-host) {
+  margin: 0 24px;
+}
+.editor-host {
+  display: flex;
+  background: var(--source-surface);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.editor-host
+  :where(
+    .editor-workspace,
+    .markdown-editor,
+    .cm-editor,
+    .cm-gutters,
+    .format-toolbar
+  ) {
+  background: var(--source-surface);
+}
+.editor-host .cm-gutters {
+  border: 0;
+  color: var(--ink-quiet);
+}
+.editor-host .cm-content {
+  padding: 10px 8px 32px;
+}
+.format-toolbar,
+.visual-format-toolbar {
+  border: 0;
+  background: none;
+  padding: 8px 12px;
+}
+.mode-split > .reader-scroll {
+  padding-top: 40px;
+  padding-inline: 40px;
+}
+.mode-split > .read-viewport > .reader-scroll {
+  padding-inline: 40px;
+}
+.split-divider {
+  width: 12px;
+  min-width: 12px;
+  cursor: col-resize;
+}
+.split-divider::before {
+  inset: 0;
+}
+.split-divider[data-appearance='source']::after {
+  background: none;
+}
+.split-divider[data-appearance='source']:is(
+    :hover,
+    [data-dragging='true']
+  )::after {
+  background: var(--divider-mid);
+}
+.split-divider[data-appearance='source']:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+  border-radius: 4px;
+}
+.mode-split.source-stacked > .horizontal-divider {
+  height: 12px;
+  min-width: 0;
+  width: 100%;
+}
+.source-compact-tabs {
+  display: flex;
+  position: absolute;
+  z-index: 5;
+  top: 2px;
+  left: 24px;
+  padding: 0;
+  gap: 4px;
+  flex: none;
+}
+.source-compact-tabs button {
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.source-compact-tabs button[aria-selected='true'] {
+  background: var(--accent);
+}
+.document-panels.source-compact {
+  display: flex;
+  /* Reserve the tab row inside the panel measured for compact mode. */
+  padding-top: 32px;
+}
+.source-compact[data-source-tab='source'] > .reader-scroll {
+  display: none;
+}
+.source-compact[data-source-tab='preview'] > .editor-host {
+  display: none;
+}
+.source-compact[data-source-tab='preview'] > .reader-scroll {
+  display: block;
+}
+.source-view-toggle {
+  color: var(--muted-foreground);
+}
+
+/* All command surfaces share the same material, radius and spacing. */
+.action-menu-popup[popover],
+.annotation-color-menu[popover],
+.library-menu[popover],
+.selection-bubble[popover] {
+  border: 1px solid var(--float-border);
+  border-radius: 12px;
+  background: var(--float-surface);
+  color: var(--foreground);
+  box-shadow: var(--float-shadow);
+  padding: 6px;
+}
+.selection-bubble[popover][data-compact] {
+  gap: 2px;
+}
+.selection-bubble[popover][data-compact] button {
+  padding-inline: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .selection-bubble[popover]:popover-open {
+    transition: opacity 100ms var(--ease-enter);
+    @starting-style { opacity: 0; }
+  }
+}
+.action-menu-popup > button {
+  color: var(--foreground);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.action-menu-popup > button:hover {
+  background: var(--secondary);
+}
+.source-options-note {
+  max-width: 260px;
+  margin: 4px 8px 8px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.task-dialog :is(select, input[type='number']) {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 38px;
+}
+.unsaved-files {
+  background: var(--secondary);
+  border-radius: 10px;
+  padding: 7px 14px;
+}
+.editor-error,
+.storage-error {
+  color: var(--danger);
+  background: var(--danger-surface);
+  border: 0;
+  padding: 8px 18px;
+  font-size: 12px;
+}
+.notice {
+  pointer-events: none;
+  width: max-content;
+  overflow-wrap: anywhere;
+  text-align: center;
+  background: var(--float-surface);
+  color: var(--foreground);
+  border: 1px solid var(--float-border);
+  box-shadow: var(--float-shadow);
+  border-radius: 12px;
+  max-width: calc(100vw - 32px);
+  bottom: calc(var(--foot-h, 56px) + var(--inset, 0px) + 8px);
+}
+.reader-shell:has(.pane-replacement) > .notice {
+  bottom: calc(var(--foot-h) + var(--inset) + 56px);
+}
+
+@container malo-window (max-width: 1000px) {
+  .reader-shell > .reading-view-toolbar {
+    padding-inline: 16px;
+    gap: 8px;
+  }
+}
+@container malo-window (max-width: 720px) {
+  .reader-shell > .reading-view-toolbar {
+    height: 52px;
+    min-height: 52px;
+    padding: 0 12px;
+    align-items: center;
+  }
+  .reading-view-toolbar > .library-toggle {
+    min-height: 32px;
+    padding: 0 7px;
+  }
+  .reading-view-toolbar > .library-toggle span {
+    display: none;
+  }
+  .document-panels:has(> .editor-host) {
+    margin: 0 12px;
+  }
+  .editor-command-row {
+    gap: 6px;
+  }
+  .reader-scroll {
+    padding-inline: 29px;
+    padding-top: 40px;
+  }
+  .task-dialog-head {
+    padding: 16px 18px 8px;
+  }
+  .task-dialog-body {
+    padding: 8px 18px 14px;
+  }
+  .task-dialog-actions {
+    padding: 10px 18px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader-shell {
+    --motion-enter: 0ms;
+    --motion-exit: 0ms;
+    --motion-hover: 0ms;
+  }
+  .reader-shell *,
+  .reader-shell *::before,
+  .reader-shell *::after {
+    scroll-behavior: auto;
+    animation-duration: 0s;
+    transition-duration: 0s;
+  }
+}
+/* Pointer opening should not leave a keyboard ring; keyboard navigation stays visible. */
+html[data-input='keyboard']
+  .reader-shell
+  :is(button, [role='tab'], input, select, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .floating-panel,
+  .task-dialog,
+  .settings-window,
+  .action-menu-popup[popover] {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .split-divider[data-appearance='documents']::after {
+    background: CanvasText;
+  }
+  .editor-host {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* B4.2 complete command/material and layout contract. */
+.reader-shell {
+  font-size: 13px;
+}
+.reader-shell
+  :where(button, input, select, textarea, [tabindex]):focus-visible {
+  box-shadow: none;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.reader-shell[data-input='pointer']
+  :where(button, input, select, textarea, [tabindex]):focus {
+  outline: none;
+  box-shadow: none;
+}
+.workspace-view-controls {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  gap: 14px;
+}
+.reader-shell[data-input='keyboard'] .action-menu-popup[popover] {
+  transition-duration: 0ms;
+}
+.comparison-tools-slot:empty,
+.workspace-editor-slot:empty,
+.workspace-editor-slot:has(> .editor-command-row[hidden]) {
+  display: none;
+}
+.workspace-editor-slot {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+}
+.editor-command-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: 6px;
+  padding: 0;
+  min-height: 32px;
+  min-width: 0;
+  background: transparent;
+}
+.editor-command-row[hidden] {
+  display: none;
+}
+.editor-target-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.visual-tools-slot {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible;
+}
+.visual-tools-slot :is(.visual-format-toolbar, .editor-format-tools) {
+  display: flex;
+  flex-wrap: nowrap;
+  width: auto;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0;
+  gap: 4px;
+}
+.visual-tools-slot :is(.visual-format-toolbar, .editor-format-tools) > * {
+  flex: none;
+}
+.visual-tools-slot .editor-format-tools > button {
+  min-width: 32px;
+  font-size: 0;
+  padding: 6px 8px;
+}
+.visual-tools-slot .editor-format-tools > .action-menu {
+  margin: 0;
+}
+.visual-tools-slot .editor-format-tools > .action-menu > button {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 5px 8px;
+  min-height: 32px;
+}
+.editing-view-tools {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  max-width: none;
+  gap: 4px;
+  overflow: visible;
+  min-width: 0;
+}
+.editing-view-tools > button,
+.editing-view-tools > .action-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 8px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.action-menu-popup[popover],
+.library-menu[popover],
+.annotation-color-menu[popover] {
+  background: var(--float-surface);
+  border-radius: 11px;
+}
+.reader-shell :is(.action-menu-popup, .library-menu) .menu-command,
+.reader-shell .action-menu-popup > button,
+.reader-shell .action-menu-popup > .action-menu > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 32px;
+  height: auto;
+  padding: 6px 10px;
+  gap: 8px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--foreground);
+  background: none;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+.menu-command-label {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.menu-command-label > svg {
+  width: 16px;
+  height: 16px;
+}
+.action-menu-popup:has(.menu-command-label > svg)
+  .menu-command-label:not(:has(> svg))::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.menu-command-label > svg.lucide-check {
+  display: none;
+}
+.menu-command-check {
+  width: 16px;
+  text-align: center;
+  color: var(--primary);
+  font-size: 13px;
+}
+.menu-command kbd {
+  color: var(--muted-foreground);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 400;
+}
+.reader-shell :is(.action-menu-popup, .library-menu) button:hover {
+  background: var(--secondary);
+}
+.reader-shell
+  :is(.action-menu-popup, .library-menu)
+  button:is([aria-checked='true'], [aria-pressed='true']) {
+  color: var(--foreground);
+  background: var(--accent);
+}
+.reader-shell
+  :is(.action-menu-popup, .library-menu)
+  button:is(:disabled, [aria-disabled='true']) {
+  opacity: 0.45;
+}
+.action-menu-popup > .action-menu > button > svg:last-child {
+  margin-left: auto;
+}
+.action-menu-popup hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 5px 6px;
+}
+.reading-stage { position: relative; }
+/* In side-by-side reading each pane owns its rail and breakpoints.
+   Avoid walking both document trees for an unused outer container. */
+.reading-stage:not(:has(> .comparison-reader)) {
+  container: reading-pane / inline-size;
+}
+.compare-pane {
+  container-name: reading-pane comparison-pane;
+  container-type: inline-size;
+  position: relative;
+}
+.reading-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding-left: 4px;
+  border-left: 1px solid var(--border);
+}
+.reading-zoom button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  width: 24px;
+  padding: 3px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+}
+.reading-zoom button.reading-zoom-reset {
+  width: 42px;
+}
+.reader-shell .reading-zoom button svg {
+  width: 12px;
+  height: 12px;
+}
+.reading-zoom button:hover {
+  background: var(--secondary);
+}
+.reading-zoom button[aria-disabled='true'] {
+  opacity: 0.35;
+}
+.read-viewport {
+  display: flex;
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.read-viewport[hidden] {
+  display: none;
+}
+.read-viewport > .reader-scroll {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.visual-viewport > .visual-scroll,
+.comparison-reader .compare-scroll:has(.ProseMirror) {
+  padding-bottom: var(--editor-caret-margin, 72px);
+}
+.mode-split > .read-viewport:not([hidden]) {
+  grid-column: 3;
+}
+.document-panels.source-stacked > .read-viewport {
+  grid-column: 1;
+}
+.document-panels.source-compact[data-source-tab='source'] > .read-viewport {
+  display: none;
+}
+.document-panels.source-compact[data-source-tab='preview'] > .read-viewport {
+  display: flex;
+}
+@container malo-window (max-width: 900px) {
+  .editing-view-tools {
+    margin-left: auto;
+  }
+}
+@container malo-window (max-width: 720px) {
+  .reading-view-toolbar > .workspace-view-controls {
+    align-self: center;
+    flex: 1 1 auto;
+  }
+  .workspace-view-controls {
+    gap: 8px;
+  }
+  .editor-command-row {
+    padding: 0;
+    gap: 4px;
+  }
+  .editor-target-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .editor-command-row .visual-tools-slot {
+    flex-basis: auto;
+  }
+  .editing-view-tools {
+    margin-left: 0;
+  }
+  .visual-tools-slot .editor-format-tools > .action-menu > button {
+    font-size: 12px;
+  }
+}
+@media (forced-colors: active) {
+  .read-viewport::before,
+  .read-viewport::after {
+    display: none;
+  }
+  .reading-progress-control {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}
+@media print {
+  .read-viewport::before,
+  .read-viewport::after,
+  .chapter-rail,
+  .malo-edges,
+  .reading-end-marker {
+    display: none;
+  }
+}
+
+.reader-shell .editing-view-tools > button {
+  border-radius: 7px;
+}
+.action-menu > button[data-icon-only='true'] > svg:last-child {
+  display: none;
+}
+.reader-shell .action-menu > button[data-icon-only='true'] {
+  font-size: 0;
+  padding: 6px 8px;
+  gap: 0;
+  min-width: 32px;
+}
+.reading-chapter > svg:first-child {
+  width: 13px;
+  height: 13px;
+}
+.reader-shell .library-menu .menu-command kbd {
+  margin-left: auto;
+}
+.reader-shell .action-menu-popup .paragraph-style {
+  font-size: 13px;
+  font-weight: 400;
+}
+.reader-shell .action-menu-popup .paragraph-style.style-1 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.reader-shell .action-menu-popup .paragraph-style.style-2 {
+  font-size: 16px;
+  font-weight: 550;
+}
+.reader-shell .action-menu-popup .paragraph-style.style-3 {
+  font-size: 15px;
+  font-weight: 550;
+}
+.reader-shell .action-menu-popup .paragraph-style.style-4 {
+  font-size: 14px;
+  font-weight: 500;
+}
+@container malo-window (max-width: 720px) {
+  .reader-shell[data-view='compare']
+    .reading-view-toolbar
+    > .workspace-view-controls {
+    align-self: center;
+  }
+}
+@media (max-height: 480px) {
+  .editor-command-row {
+    padding-bottom: 3px;
+    gap: 2px 4px;
+  }
+}

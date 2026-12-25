@@ -1,0 +1,77 @@
+/* Both title menus keep the heading in view while the current row scrolls. */
+.reader-shell .malo-titlebar .caption-list .action-menu-popup {
+  width:min(326px, 100vw - 16px);
+  max-width:calc(100vw - 16px);max-height:calc(100dvh - var(--cap) - 12px);
+  padding:7px;
+  border-radius:14px;
+  font-size:14.7px;
+  white-space:normal;
+  overscroll-behavior:contain;
+}
+.reader-shell .malo-titlebar .access-log .action-menu-popup {
+  width:min(374px, 100vw - 16px);
+}
+.malo-titlebar .caption-choice-head {
+  display:flex; align-items:center; gap:9px;
+  height:42px; padding:0 4px 3px 12px; margin-bottom:4px;
+  border-bottom:1px solid var(--border); color:var(--muted-foreground);
+  font-size:14px; font-variant-numeric:tabular-nums;
+}
+.malo-titlebar .caption-choice-head strong {color:var(--heading);font-weight:550;}
+.reader-shell .malo-titlebar .caption-choice-head button {
+  margin-left:auto;width:32px;height:32px;padding:0;
+}
+.caption-choices {
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;
+  max-height:min(506px, 100dvh - var(--cap) - 74px);
+  scrollbar-color:var(--divider-mid) transparent;
+}
+.malo-titlebar .tab-list-item {position:relative;}
+.reader-shell .malo-titlebar .caption-list>button[aria-expanded=true] {
+  background:var(--secondary);color:var(--primary);
+}
+.malo-all-tabs>button[aria-expanded=true] [data-symbol=tabs] {rotate:180deg;}
+.reader-shell .malo-titlebar .caption-choices .menu-command {
+  display:flex;align-items:center;width:100%;height:auto;min-width:0;
+  min-height:58px;padding:7px 13px;gap:12px;margin:0;border-radius:8px;
+  font:inherit;line-height:1.4;white-space:normal;text-align:left;
+}
+.malo-titlebar .caption-choices .menu-command-label {gap:12px;}
+.malo-titlebar .caption-choices .menu-command-check {width:18px;font-size:17px;}
+.caption-choices .caption-choice-name {
+  display:grid;flex:1;min-width:0;gap:1px;
+  font-weight:445;overflow-wrap:anywhere;word-break:normal;
+}
+.malo-titlebar .caption-choices .menu-command-label :is(small,svg) {
+  color:var(--muted-foreground);
+}
+.malo-titlebar .caption-choices .menu-command-label small {
+  font-size:12.5px;font-weight:400;font-variant-numeric:tabular-nums;
+}
+.caption-choices .visit-index {text-align:center;min-width:22px;}
+.reader-shell .malo-titlebar .caption-choices .menu-command[aria-current=location] {
+  color:var(--primary);background:var(--accent);
+}
+.malo-titlebar .caption-choices [aria-current=location] :is(small,svg) {color:var(--primary);}
+.malo-titlebar .caption-choices [aria-current=location] .caption-choice-name {font-weight:560;}
+.malo-titlebar .caption-choices .menu-command:focus-visible {outline-offset:-3px;}
+.reader-shell .malo-titlebar .caption-choices .caption-close-tab {
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;padding:0;opacity:0;pointer-events:none;
+}
+.reader-shell .malo-titlebar .tab-list-item:is(:hover,:has(.caption-close-tab:focus-visible)) .caption-close-tab {
+  opacity:1;pointer-events:auto;
+}
+.malo-titlebar .tab-list-item:is(:hover,:has(.caption-close-tab:focus-visible)) .menu-command-check {visibility:hidden;}
+.malo-titlebar .tab-list-item:not(:hover,:has(.caption-close-tab:focus-visible)) .menu-command[aria-checked=false] .malo-unsaved {transform:translateX(30px);}
+@media (width < 650px) {
+  .reader-shell .malo-titlebar .malo-all-tabs .action-menu-popup {width:min(351px,100vw - 16px);}
+  .reader-shell .malo-titlebar .caption-choices .menu-command {padding:6px 10px;min-height:43px;gap:8px;font-size:14px;}
+  .malo-titlebar .malo-all-tabs .caption-choice-name {display:flex;justify-content:space-between;align-items:baseline;gap:5px;}
+  .malo-titlebar .malo-all-tabs .caption-choice-name small {flex:none;max-width:38%;}
+  .malo-titlebar .tab-list-item:not(:hover,:has(.caption-close-tab:focus-visible)) .menu-command[aria-checked=false] .malo-unsaved {transform:translateX(20px);}
+}
+@media (forced-colors: active) {
+  .caption-choices .menu-command[aria-current=location] {outline:1px solid Highlight;outline-offset:-2px;}
+  .malo-all-tabs.has-dirty::after {background:ButtonText;forced-color-adjust:none;}
+}

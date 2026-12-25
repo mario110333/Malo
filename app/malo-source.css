@@ -1,0 +1,215 @@
+/* The return action owns its own slot. Hiding format commands never hides
+   it, the preview switch or the pane from which the command was invoked. */
+.reader-shell .malo-tools .source-return-target:empty { display:none; }
+.reader-shell .malo-tools .source-return-target,
+.reader-shell .malo-tools .source-return-target::before,
+.reader-shell .malo-tools .editing-view-tools:not(:empty)::before {
+  flex:none;
+  display:flex;
+  align-items:center;
+}
+.reader-shell .malo-tools .source-return-target::before,
+.reader-shell .malo-tools .editing-view-tools:not(:empty)::before {
+  content:"";
+  width:1px;
+  height:1.2em;
+  margin:0 .45em;
+  background:var(--divider-mid);
+}
+.reader-shell .malo-tools .source-view-toggle:not(.menu-command),
+.reader-shell .malo-tools .source-preview-toggle:not(.menu-command) {
+  gap:.48em;
+  padding-inline:.56em;
+  font:inherit;
+  min-height:max(2.2em,var(--hit));
+}
+.reader-shell .malo-tools .source-preview-toggle[aria-pressed=true] {
+  position:relative;
+  background:var(--accent);
+  color:var(--primary);
+}
+.reader-shell .malo-tools .source-preview-toggle[aria-pressed=true]::after {
+  content:""; position:absolute; bottom:2px; left:10px;right:10px;
+  height:2px; border-radius:1px; background:currentColor;
+}
+.reader-shell .malo-tools .source-options>button>svg:last-of-type { order:2; }
+.reader-shell .malo-tools:has(.source-view-toggle) .insert-menu::before {display:none;}
+.reader-shell .malo-tools:has(.source-view-toggle) .malo-document-menu {margin-right:0!important;}
+.reader-shell .malo-tools .source-option {
+  display:flex;align-items:center; justify-content:space-between;gap:12px;
+  font:inherit; padding:4px 9px; min-height:36px;
+}
+.reader-shell .source-option select {font:inherit; padding:4px; background:var(--muted);border-radius:6px;}
+.reader-shell .malo-tools .source-options-note {color:var(--muted-foreground);font-size:.94em;padding:4px 9px;}
+.reader-shell .malo-paper {
+  --source-link:#145f8e;--source-surface:#f4f6f6;--source-heading:#036e68;--source-active:#e8f2ef;--source-mark:#14725e;
+}
+.reader-shell.theme-dark .malo-paper {
+  --source-link:#99cadf;--source-surface:#262629;--source-heading:#89cfc5;--source-active:#423b31;--source-mark:#e0bd8e;
+}
+.reader-shell .malo-paper :is(.source-editor-body,.editor-host,.compare-source-layout,.compare-source-editor,.cm-editor,.markdown-editor) {
+  min-width:0;min-height:0;
+  background:var(--source-surface);border:0;box-shadow:none;border-radius:0;
+}
+.reader-shell .malo-paper .compare-source-layout,
+.reader-shell .malo-paper .editor-host {margin:0;padding:0;}
+@property --malo-gutter {syntax:"<number>";inherits:false;initial-value:.48;}
+.reader-shell .malo-paper .markdown-editor .cm-gutters {
+  background:color-mix(in srgb, var(--secondary) calc(var(--malo-gutter)*100%), var(--source-surface));
+  border:none;
+  color:var(--muted-foreground);
+  min-width:0;
+  font-variant-numeric:tabular-nums;
+}
+.reader-shell .malo-paper .cm-gutters .cm-lineNumbers .cm-gutterElement {padding-inline:1.3em .32em;font-size:.9em;}
+.reader-shell .malo-paper .cm-gutters .cm-foldGutter {width:1.1em;}
+.reader-shell .malo-paper .cm-gutters .cm-foldGutter .cm-gutterElement:not(:hover) {color:transparent;}
+.reader-shell .malo-paper .markdown-editor .cm-scroller {
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+  background:var(--source-surface);font-variant-ligatures:none;
+}
+.reader-shell .malo-paper .markdown-editor .cm-content {padding-block:7px 18px;}
+/* The paired preview aligns with the same source column in either layout.
+   Grow the gutter past two digits without masking a fold control. */
+.reader-shell .malo-paper .compare-source-layout.has-preview .cm-gutters {
+  background:var(--source-surface);
+}
+@container reading-pane (width >= 365px) {
+  .reader-shell .malo-paper .compare-source-layout.has-preview .cm-lineNumbers .cm-gutterElement {
+    min-width:3.04em;padding-inline:.55em .24em;font-size:.83em;line-height:2.16;
+  }
+  .reader-shell .malo-paper .compare-source-layout.has-preview .cm-foldGutter {
+    width:.71em;
+  }
+}
+.reader-shell .malo-paper .markdown-editor .cm-source-heading {color:var(--source-heading);font-weight:400;}
+.reader-shell .malo-paper .markdown-editor .cm-editor .cm-selectionBackground {background:var(--selection-background);}
+/* CodeMirror paints selections below the line. Keep the line wash
+   translucent, otherwise it hides a selection within the current line. */
+.reader-shell .malo-paper .cm-editor:has(.cm-selectionBackground) .cm-activeLine {
+  background:color-mix(in srgb,var(--source-mark) 6%,transparent);
+}
+.reader-shell .malo-paper .cm-editor .cm-source-link {color:var(--source-link);}
+.reader-shell .malo-paper .cm-editor .cm-source-url {color:var(--source-link);}
+.reader-shell .malo-paper :is(.document-panels.mode-edit,.compare-source-layout:not(.has-preview)) .markdown-editor {
+  --source-surface:#f2f6f7;--source-heading:#087568;--selection-background:#c8e5f9;
+}
+.reader-shell.theme-dark .malo-paper :is(.document-panels.mode-edit,.compare-source-layout:not(.has-preview)) .markdown-editor {
+  --source-surface:#232527;--source-heading:#a8d6bf;--selection-background:#244c68;
+}
+.reader-shell .malo-paper :is(.document-panels.mode-edit,.compare-source-layout:not(.has-preview)) .markdown-editor .cm-source-heading {font-weight:550;}
+.reader-shell .malo-paper :is(.document-panels.mode-edit,.compare-source-layout:not(.has-preview)) .cm-editor:has(.cm-selectionBackground) :is(.cm-activeLine,.cm-activeLineGutter) {
+  background:transparent;
+}
+.reader-shell .malo-paper::highlight(source-selection) {
+  background-color:var(--source-active);color:var(--heading);text-decoration:underline solid var(--source-mark);
+}
+.reader-shell .malo-paper .cm-preview-selection {background:var(--source-active);border-bottom:2px solid var(--source-mark);}
+.reader-shell .malo-paper .source-block-selection {outline:2px solid var(--source-mark);outline-offset:3px;}
+.reader-shell .malo-paper .source-preview .source-range-line {position:relative;}
+.reader-shell .malo-paper .source-preview .source-range-line::before {
+  content:"";position:absolute;left:clamp(-16px,-3cqw,-9px);top:.18em;height:1.5em;
+  border-left:2px solid var(--source-mark);pointer-events:none;
+}
+.preview-object-head .source-approximate {display:none;}
+.preview-object-head:has(+ .reader-scroll[data-coarse-selection]) .source-approximate {display:inline;}
+@media (forced-colors:active) {
+  .reader-shell .malo-paper .markdown-editor .cm-editor .cm-selectionBackground {background:Highlight;forced-color-adjust:none;opacity:.45;}
+  .reader-shell .malo-paper::highlight(source-selection) {color:HighlightText;background:Highlight;}
+  .reader-shell .malo-paper .markdown-editor .cm-scroller {scrollbar-width:auto;}
+}
+.reader-shell .malo-paper .markdown-editor .cm-content {
+  padding-inline:0 12px;
+  color:var(--paper-text);
+}
+.reader-shell .malo-paper .cm-activeLine,
+.reader-shell .malo-paper .cm-activeLineGutter {background:var(--source-active);}
+.reader-shell .malo-paper .preview-object-head {
+  display:flex; align-items:center; gap:4px; justify-content:flex-end;
+  height:39px; font:500 13px/1.4 var(--malo-ui); pointer-events:auto;
+  padding:0 clamp(5px,2.3cqw,20px); color:var(--muted-foreground);
+  background:var(--paper);
+}
+.reader-shell .malo-paper .preview-object-head>span { margin-right:auto;min-width:0; }
+.reader-shell .malo-paper .preview-object-head>button {
+  padding-inline:5px;gap:6px;display:inline-flex;align-items:center;
+}
+.reader-shell .malo-paper .preview-object-head>button[aria-pressed=true] {
+  position:relative;
+  color:var(--primary);
+}
+.reader-shell .malo-paper .preview-object-head>button[aria-pressed=true]::after {
+  content:"";
+  position:absolute;
+  inset: auto 5px 2px;
+  border-bottom:2px solid currentColor;
+  pointer-events:none;
+}
+.reader-shell .malo-paper .compare-source-layout.is-stacked .split-divider {
+  background:linear-gradient(var(--source-surface) 50%,var(--paper) 50%);
+}
+.reader-shell .malo-paper .compare-source-layout .preview-object-head {
+  flex:none;height:38px;padding:0 12px 4px min(23px,4.2cqw);gap:6px;
+}
+.reader-shell .malo-paper .preview-object-head>button[aria-pressed=true]:not(:hover) {
+  background:transparent;color:var(--source-mark);
+}
+.reader-shell .malo-paper .preview-object-head+.reader-scroll.source-preview .markdown-body {
+  letter-spacing:normal;
+}
+.reader-shell .malo-paper .reading-stage .read-viewport .preview-object-head+.reader-scroll.source-preview {
+  padding:calc(5px + var(--anchor-space,0px)) clamp(14px,6.25%,35px) 45px;
+  background:var(--paper);border-radius:0;
+}
+.reader-shell .malo-paper .preview-object-head+.reader-scroll .markdown-body :is(h1,h2):first-child {
+  margin:0 0 .35em;color:var(--heading);font-size:1.3em;font-weight:600;line-height:1.45;
+}
+.reader-shell .malo-paper .preview-object-head+.reader-scroll .markdown-body :is(h2:not(:first-child),h3) {
+  font-size:1.12em;font-weight:600;line-height:1.45;margin:1em 0 .36em;
+}
+.reader-shell .malo-paper .preview-object-head+.reader-scroll .markdown-body p {margin:.35em 0;}
+.reader-shell .malo-paper :is(.mode-split:not(.source-compact),.compare-source-layout) .read-viewport:not([hidden]) {
+  display:flex; flex-direction:column;
+  background:var(--paper);
+}
+.reader-shell .malo-paper .compare-source-layout .read-viewport[hidden] {display:none;}
+.reader-shell .malo-paper .compare-source-layout .compare-source-preview {margin:0;}
+.reader-shell .malo-paper .source-compact-tabs {padding:0 6px; min-height:29px;}
+.reader-shell .malo-paper .source-compact-tabs>button {min-height:28px;font-size:13px;}
+.reader-shell .malo-paper .source-compact-tabs>button[aria-selected=true] {background:var(--accent);color:var(--primary);}
+@container desk (width < 940px) {
+  .reader-shell .malo-tools .source-return-target::before,
+  .reader-shell .malo-tools .editing-view-tools:not(:empty)::before {margin:0 .15em;}
+  .reader-shell .malo-tools:has(.source-view-toggle) .malo-pair .malo-shared {display:none;}
+}
+@container desk (width < 815px) {
+  .reader-shell .malo-tools .source-options>button>.action-menu-label {display:none;}
+  .reader-shell .malo-tools:has(.source-view-toggle) .malo-pair .malo-relation>button,
+  .reader-shell .malo-tools:has(.source-view-toggle) .malo-pair .malo-relation>button+div::before {display:none;}
+}
+@container desk (width < 660px) {
+  .reader-shell .malo-tools .source-view-toggle>span,.reader-shell .malo-tools .source-preview-toggle>span,
+  .reader-shell .malo-tools .source-return-target::before,.reader-shell .malo-tools .editing-view-tools:not(:empty)::before {display:none;}
+  .reader-shell .malo-tools .source-view-toggle:not(.menu-command),
+  .reader-shell .malo-tools .source-preview-toggle:not(.menu-command) {padding-inline:3px;min-height:30px;}
+}
+@container desk (width < 545px) {
+  .reader-shell .malo-tools:has(.source-view-toggle) .document-quick-access::before,
+  .reader-shell .malo-tools:has(.source-view-toggle) .document-quick-access::after {display:none;}
+  .reader-shell .malo-tools .source-options>button svg:last-of-type {display:none;}
+}
+@container desk (width < 470px) {
+  .reader-shell .malo-paper .malo-tools :is(.editor-command-row:has(.source-format-menu),.editing-view-tools) {gap:0;}
+  .reader-shell .malo-tools .source-format-menu>button {padding-inline:1px;gap:0;font-size:13px;}
+}
+@container reading-pane (width < 365px) {
+  .reader-shell .malo-paper .cm-gutters .cm-lineNumbers .cm-gutterElement {padding-inline:.25em;}
+  .reader-shell .malo-paper .cm-gutters .cm-foldGutter {width:.82em;}
+  .reader-shell .malo-paper .read-viewport .preview-object-head {height:30px;gap:0;padding:0 5px;}
+  .reader-shell .malo-paper .markdown-editor .cm-content {padding-block:6px;}
+}
+@container reading-pane (width < 185px) {
+  .reader-shell .malo-paper .cm-gutters .cm-foldGutter {display:none;}
+  .reader-shell .malo-paper .preview-object-head>span,.reader-shell .malo-paper .preview-object-head button>span {display:none;}
+  .reader-shell .malo-paper .preview-object-head {justify-content:space-between;}
+}

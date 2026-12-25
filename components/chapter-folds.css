@@ -1,0 +1,16 @@
+.markdown-body [data-chapter-hidden="true"], .ProseMirror [data-chapter-hidden="true"] { display: none !important; }
+.markdown-body :is(h1,h2,h3,h4,h5,h6):has(>.chapter-fold-toggle) { position:relative; }
+.chapter-fold-toggle { display:inline-flex; position:absolute; inset-inline-start:calc(-1 * var(--fold-hit,32px)); top:0; align-items:center; justify-content:center; width:var(--fold-hit,32px); height:var(--fold-hit,32px); margin:0; border: 0; border-radius: 5px; background: transparent; color: var(--muted-foreground); font-size: 20px; line-height: 1; cursor: pointer; user-select: none; }
+.chapter-fold-toggle[aria-expanded="true"] { transform:rotate(90deg); opacity:0; }
+.markdown-body :is(h1,h2,h3,h4,h5,h6):hover>.chapter-fold-toggle, .markdown-body .chapter-fold-toggle:focus-visible {opacity:1;}
+.chapter-fold-toggle svg { width: 16px; height: 16px; }
+.chapter-fold-toggle:hover { color: var(--primary); background: var(--secondary); }
+.chapter-fold-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.chapter-fold-label { margin-inline-start: 10px; color: var(--muted-foreground); font-size: 12px; font-weight: 400; user-select: none; }
+.chapter-fold-label[hidden] { display: none; }
+.toc-fold-state { display: inline-flex; vertical-align: middle; margin-inline-start: 6px; color: var(--muted-foreground); }
+@container reading-pane (width < 600px) {
+  .chapter-fold-toggle { --fold-hit:28px; }
+  .chapter-fold-label { display:block; margin-inline-start:0; }
+}
+@media (forced-colors:active) { .chapter-fold-toggle[aria-expanded="true"] {opacity:1;} }

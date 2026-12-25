@@ -1,0 +1,309 @@
+.comparison-reader.compact-comparison {
+  container: comparison-layout / inline-size;
+}
+
+.comparison-reader {
+  background: var(--paper);
+  color: var(--foreground);
+}
+
+.comparison-columns[data-reading-grid] { reading-flow: grid-rows; }
+.comparison-columns[data-reading-grid] > .compare-pane[data-side='left'] { order: -1; }
+.comparison-columns[data-reading-grid] > .compare-pane[data-side='right'] { order: 1; }
+
+.comparison-reader .comparison-columns {
+  --compare-header-height: 36px;
+  --compare-format-height: 0px;
+  background: var(--paper);
+}
+
+.comparison-reader
+  .comparison-columns
+  > .split-divider[data-appearance='documents'] {
+  width: 12px;
+  justify-self: center;
+  background: transparent;
+}
+
+.comparison-reader
+  .comparison-columns
+  > .split-divider[data-appearance='documents']::before {
+  inset: 0;
+}
+
+.comparison-reader
+  .comparison-columns
+  > .split-divider[data-appearance='documents']::after {
+  inset: calc(var(--compare-header-height) + var(--compare-format-height)) 0 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--divider-mid) 28%,
+    var(--divider-mid) 72%,
+    transparent 100%
+  );
+}
+
+.comparison-reader
+  .comparison-columns
+  > .split-divider[data-appearance='documents']:is(
+    :hover,
+    :focus-visible,
+    [data-dragging='true']
+  )::after {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--divider-strong) 28%,
+    var(--divider-strong) 72%,
+    transparent 100%
+  );
+}
+
+.comparison-reader
+  .compare-source-layout
+  > .split-divider[data-appearance='source']::after {
+  display: none;
+}
+
+.comparison-reader
+  .compare-source-layout
+  > .split-divider[data-appearance='source'] {
+  width: 12px;
+  justify-self: center;
+}
+
+.comparison-reader
+  .compare-source-layout
+  > .split-divider[data-appearance='source']::before {
+  inset: 0;
+}
+
+.comparison-reader
+  .compare-source-layout
+  > .split-divider.horizontal-divider[data-appearance='source'] {
+  width: 100%;
+  height: 12px;
+  align-self: center;
+}
+
+.comparison-reader .compare-pane,
+.comparison-reader .compare-pane.active {
+  border: 0;
+  background: var(--paper);
+  outline: none;
+}
+
+.comparison-reader .compare-pane .document-header,
+.comparison-reader .compare-pane.active .document-header {
+  height: var(--compare-header-height);
+  min-height: var(--compare-header-height);
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  /* The header is a direct pane child. Keep its padding relative to that
+     same width without making every resize invalidate container units. */
+  padding: 0 clamp(8px, 1.5%, 24px);
+  gap: 3px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.comparison-reader .compare-pane :is(button, select, input):focus-visible {
+  outline: 2px solid var(--ring, var(--primary));
+  outline-offset: 2px;
+}
+
+.comparison-reader .compare-pane .save-control {
+  margin-right: 0;
+}
+
+.comparison-reader .compare-body {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.comparison-reader .compare-scroll[hidden] {
+  display: none;
+}
+
+.comparison-reader .compare-scroll {
+  background: var(--paper);
+}
+
+.comparison-reader .compare-source-layout {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 8px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--source-surface);
+}
+
+.comparison-reader .compare-source-layout.has-preview:not(.is-compact) {
+  display: grid;
+}
+
+.comparison-reader .compare-source-layout.is-compact {
+  flex-direction: column;
+}
+
+.comparison-reader .compare-source-editor {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  flex: 1;
+  background: var(--source-surface);
+}
+
+.comparison-reader .compare-source-editor[hidden],
+.comparison-reader .compare-source-preview[hidden] {
+  display: none;
+}
+
+.comparison-reader .compare-source-editor .editor-workspace,
+.comparison-reader .compare-source-editor .markdown-editor,
+.comparison-reader .compare-source-editor .cm-editor,
+.comparison-reader .compare-source-editor .cm-scroller,
+.comparison-reader .compare-source-editor .cm-gutters {
+  min-width: 0;
+  min-height: 0;
+  background: var(--source-surface);
+}
+
+.comparison-reader .compare-source-editor .editor-workspace {
+  flex: 1;
+  width: 100%;
+}
+
+.comparison-reader .compare-source-editor .cm-content {
+  /* A narrow pane keeps a readable wrapped line and scrolls it horizontally. */
+  min-inline-size: 20ch;
+}
+
+.comparison-reader
+  .compare-source-layout.is-compact
+  :is(.compare-source-editor, .compare-source-preview) {
+  flex: 1 1 0;
+}
+
+.comparison-reader .compare-source-preview {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--paper);
+}
+
+.comparison-reader .compare-source-preview .markdown-body {
+  min-width: 0;
+}
+
+.comparison-reader .compare-source-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 3px;
+  width: max-content;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+}
+
+.comparison-reader .compare-source-tabs button {
+  flex: none;
+  min-width: 44px;
+  min-height: 28px;
+}
+
+.comparison-reader .compare-source-tabs button[data-active] {
+  background: var(--secondary);
+  font-weight: 600;
+}
+
+.compare-floating-panel .floating-panel-content {
+  padding: 0 14px 15px;
+}
+
+.comparison-reader .compare-source-tabs button::after {
+  display: none;
+}
+
+.compare-floating-panel .compare-bookmarks > button {
+  width: 100%;
+  text-align: left;
+}
+
+.compare-floating-panel .bookmark-card {
+  margin-top: 12px;
+}
+
+.compare-floating-panel .bookmark-card textarea {
+  width: 100%;
+}
+
+@container comparison-pane (max-width: 520px) {
+  .comparison-reader .compare-pane .document-header,
+  .comparison-reader .compare-pane.active .document-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 3px;
+  }
+}
+
+/* At minimum window height the wrapped toolbars must leave at least 64px
+   of editable source, even with the two-row reading footer. */
+@media (max-height: 408px) {
+  .reader-shell[data-view='compare']:has(> .reading-view-toolbar[data-compact='true']):has(.compare-source-layout) {
+    & > .reading-view-toolbar[data-compact='true'] {
+      padding-block: 2px;
+      row-gap: 2px;
+    }
+    & .editor-command-row {
+      padding-block: 0;
+      row-gap: 0;
+    }
+    & .compare-status-bar {
+      padding-block: 1px;
+      row-gap: 0;
+    }
+    & .compare-source-layout .preview-object-head {
+      height: 20px;
+    }
+  }
+}
+
+@container comparison-pane (max-width: 170px) {
+  .comparison-reader .compare-pane .document-header,
+  .comparison-reader .compare-pane.active .document-header {
+    padding-inline: 2px;
+  }
+  .comparison-reader .compare-pane .document-save-status span {
+    display: none;
+  }
+  .comparison-reader .compare-pane .compare-scroll {
+    scrollbar-width: none;
+  }
+  .comparison-reader .compare-pane:is(:hover, :focus-within) .compare-scroll {
+    scrollbar-width: thin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison-reader *,
+  .compare-floating-panel * {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-height: 480px) {
+  .comparison-reader .compare-pane .document-header {
+    padding-block: 0;
+  }
+  .reader-shell[data-view='compare'] .editor-target-label {
+    line-height: 18px;
+  }
+}

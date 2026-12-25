@@ -1,0 +1,163 @@
+/* B4 task dialogs: 33–35, 37–38. Imported after the shared shell stylesheet. */
+.task-dialog,
+.file-comparison,
+.media-viewer {
+  border: 1px solid var(--float-border);
+  border-radius: 16px;
+  background: var(--modal-surface);
+  color: var(--foreground);
+  box-shadow: var(--float-shadow);
+}
+.task-dialog::backdrop,
+.file-comparison::backdrop,
+.media-viewer::backdrop { background: #10182045; }
+/* A closing auto popover must not remain painted beneath a just-opened modal. */
+body:has(dialog:modal) .action-menu-popup[popover]:not(:popover-open) { display: none; transition-duration: 0ms; }
+.task-dialog { width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); }
+.task-dialog-head { padding: 23px 26px 16px; }
+.task-dialog-head h2 { font-size: 20px; font-weight: 560; }
+.task-dialog-head button { color: var(--muted-foreground); }
+:where(.task-dialog-body, .settings-window, .ai-document-sidebar) :where(select, textarea, input:not([type]), input[type=text], input[type=url], input[type=password], input[type=number]) {
+  color: var(--foreground); background-color: var(--secondary); border: 1px solid var(--border); border-radius: 7px; font: inherit;
+}
+:where(.task-dialog-body, .settings-window, .ai-document-sidebar) :where(input[type=checkbox], input[type=radio]) { accent-color: var(--primary); }
+.task-dialog-body { padding: 0 26px 26px; }
+.task-dialog-actions { align-items: center; gap: 9px; padding: 16px 26px 20px; border-top: 1px solid var(--border); }
+.task-dialog-actions button { min-height: 36px; padding: 7px 13px; border-radius: 8px; }
+.task-dialog-actions button svg { width: 15px; height: 15px; }
+.task-dialog :where(button, select, input, textarea):focus-visible,
+.file-comparison :where(button, textarea):focus-visible,
+.media-viewer :where(button, section):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* B4 scenes 29/45: both editing engines use the same task fields and preview.
+   The common task frame owns the surface, close control and narrow scrolling. */
+.editor-insert-dialog .task-dialog-body { display: flex; flex-direction: column; gap: 16px; }
+.editor-insert-dialog .task-dialog-body label { display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: var(--muted-foreground); }
+.editor-insert-dialog .task-dialog-body :is(input, textarea) { width: 100%; min-width: 0; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--secondary); color: var(--foreground); }
+.editor-insert-dialog .task-dialog-body input { min-height: 38px; }
+.editor-insert-dialog .task-dialog-body textarea { min-height: 160px; resize: vertical; font: 13px/1.7 ui-monospace, monospace; }
+.editor-insert-dialog .task-dialog-body textarea.editor-insert-text { min-height: 38px; font: inherit; }
+.editor-insert-dialog .task-dialog-body > button { align-self: flex-start; }
+.editor-insert-dialog .link-preview { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 14px; border-radius: 8px; background: var(--source-surface); overflow-wrap: anywhere; }
+.editor-insert-dialog .link-preview small { color: var(--muted-foreground); }
+.editor-insert-dialog .insert-image-preview { overflow: auto; max-height: 200px; padding: 12px; border-radius: 8px; background: var(--source-surface); }
+.editor-insert-dialog .insert-image-preview img { display: block; max-width: 100%; max-height: 176px; margin: auto; object-fit: contain; }
+.editor-insert-dialog .task-dialog-body .editor-insert-error { margin: 0; padding: 12px; border-radius: 8px; background: var(--danger-surface); color: var(--danger); }
+.editor-insert-dialog .task-dialog-actions .editor-remove-link { padding-left: 0; }
+
+.comment-composer { width: min(520px, calc(100vw - 32px)); }
+.comment-composer textarea { display: block; width: 100%; min-height: 140px; resize: vertical; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--secondary); color: var(--foreground); font: inherit; line-height: 1.65; }
+
+.library-task-dialog { width: min(520px, calc(100vw - 32px)); }
+.library-row .library-folder-error { flex: 0 0 26px; width: 26px; height: 26px; min-height: 26px; padding: 4px; }
+.folder-recovery-dialog .folder-recovery-path { overflow-wrap: anywhere; color: var(--foreground); }
+.folder-recovery-dialog h3 { margin-top: 16px; font-size: 13px; }
+.folder-recovery-dialog output { display: block; margin: 10px 0; font-size: 13px; line-height: 1.7; }
+.resource-cleanup-summary { display: grid; gap: 10px; margin: 18px 0; font-size: 13px; }
+.resource-cleanup-summary > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; }
+.resource-cleanup-summary dt { color: var(--muted-foreground); }
+.resource-cleanup-summary dd { margin: 0; font-variant-numeric: tabular-nums; }
+.library-task-dialog .task-dialog-body { scrollbar-width: thin; }
+.library-task-dialog .task-dialog-body label { display: block; margin: 10px 0; font-size: 13px; }
+.library-task-dialog .task-dialog-body :is(input:not([type=checkbox]), select) { display: block; width: 100%; min-height: 38px; margin-top: 7px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--secondary); color: var(--foreground); }
+.library-task-dialog .task-dialog-body p { margin: 10px 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.7; }
+.library-task-dialog :is(dd, li) { overflow-wrap: anywhere; }
+.library-task-dialog dd { margin: 4px 0 14px; font-size: 13px; }
+.library-task-dialog dt { color: var(--muted-foreground); font-size: 12px; }
+.library-task-dialog li { margin: 6px 0; }
+
+.export-selection-review { margin-block-end: 12px; font-size: 13px; line-height: 1.55; }
+.export-selection-review summary { cursor: pointer; }
+.export-selection-review pre {
+  max-height: min(22dvh, 160px);
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--secondary);
+}
+.docx-artifact-preview { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--secondary); }
+.docx-artifact-preview > p { font-size: 12px; margin: 0 0 10px; color: var(--muted-foreground); }
+.docx-artifact-preview iframe { display: block; width: 100%; height: min(48vh, 470px); border: 0; background: #e9ecef; border-radius: 4px; }
+.docx-artifact-preview[data-stale=true] iframe { opacity: .5; }
+.docx-preview-controls { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; padding-top: 6px; }
+.comparison-note { display: flex; gap: 11px; padding: 14px 16px; border-radius: 10px; background: var(--secondary); font-size: 12px; line-height: 1.55; }
+.comparison-note svg { width: 16px; height: 16px; flex: none; color: var(--muted-foreground); stroke-width: 1.6; }
+.comparison-note strong { font-size: 12px; font-weight: 550; }
+.comparison-note p { margin: 7px 0 0; color: var(--muted-foreground); }
+.export-dialog .missing-resources { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--danger-surface); }
+.export-dialog .missing-resources ul { margin-top: 0; }
+.export-dialog .export-destination { margin-top: 13px; }
+
+.unsaved-dialog { width: min(580px, calc(100vw - 32px)); }
+.unsaved-dialog .unsaved-files { max-height: 180px; overflow: auto; background: none; margin: 0 0 13px; padding: 0; }
+.unsaved-dialog .unsaved-files li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.unsaved-dialog .unsaved-files strong { font-size: 13px; }
+.unsaved-dialog .task-dialog-actions .discard-action { margin-right: auto; color: var(--danger); background: var(--danger-surface); border-color: transparent; }
+.unsaved-dialog .task-error { margin: 12px 0 0; padding: 12px; border-radius: 9px; background: var(--danger-surface); }
+
+.file-comparison { width: min(990px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; }
+.file-comparison[open] { display: flex; flex-direction: column; }
+.file-comparison .comparison-head { flex: none; display: flex; align-items: center; margin: 0; padding: 22px 26px 14px; }
+.comparison-head h2 { flex: 1; margin: 0; font-size: 20px; font-weight: 560; }
+.comparison-head button { width: 32px; height: 32px; padding: 7px; color: var(--muted-foreground); }
+.comparison-head svg { width: 16px; height: 16px; }
+.file-comparison .comparison-body { display: flex; flex-direction: column; min-height: 0; overflow: auto; gap: 15px; padding: 4px 26px 26px; }
+.comparison-context { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 12px; }
+.comparison-context svg { width: 16px; height: 16px; }
+.comparison-context strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground); font-size: 13px; font-weight: 500; }
+.comparison-context span { margin-left: auto; max-width: 72%; overflow-wrap: anywhere; }
+.file-comparison .comparison-columns { display: grid; flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; min-height: 0; }
+.file-comparison .comparison-columns section { display: flex; flex-direction: column; min-width: 0; padding: 16px 18px; border-radius: 10px; background: var(--secondary); color: var(--muted-foreground); font-size: 12px; }
+.file-comparison .comparison-columns h3 { margin: 0; font-size: 12px; font-weight: 550; }
+.file-comparison .comparison-columns textarea,
+.file-comparison .comparison-lines { min-height: 220px; height: min(38dvh, 370px); width: 100%; overflow: auto; resize: none; margin: 12px 0 0; padding: 0; border: 0; outline-offset: 4px; border-radius: 0; background: transparent; color: var(--foreground); font: 12px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; }
+.comparison-line { display: flex; width: max-content; min-width: 100%; }
+.comparison-line-number { flex: none; width: 32px; padding-right: 9px; text-align: right; color: var(--muted-foreground); user-select: none; }
+.comparison-line-text { padding-right: 12px; }
+.comparison-line[data-change=local] { color: var(--danger); background: var(--danger-surface); }
+.comparison-line[data-change=disk] { color: var(--success); background: color-mix(in srgb, var(--success) 14%, var(--secondary)); }
+.file-comparison .comparison-note { flex: none; }
+.file-comparison .comparison-actions { flex: none; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 14px 26px 20px; border-top: 1px solid var(--border); }
+.file-comparison .comparison-error { margin: 0; padding: 12px; border-radius: 9px; background: var(--danger-surface); color: var(--danger); font-size: 12px; }
+
+.media-viewer { width: min(1100px, calc(100vw - 32px)); height: min(780px, calc(100dvh - 32px)); max-width: none; max-height: none; padding: 0; }
+.media-viewer[open] { gap: 0; }
+.media-viewer .media-viewer-head { display: flex; flex: none; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.media-viewer-title { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 160px; }
+.media-viewer-title svg { width: 17px; height: 17px; color: var(--muted-foreground); }
+.media-viewer-title strong { font-size: 14px; font-weight: 550; white-space: nowrap; }
+.media-viewer-title small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground); font-size: 12px; }
+.media-zoom-tools { display: flex; align-items: center; gap: 6px; }
+.media-zoom-tools output { min-width: 55px; text-align: center; color: var(--muted-foreground); font-size: 12px; }
+.media-viewer button { min-height: 32px; border-radius: 8px; color: var(--foreground); }
+.media-viewer button svg { width: 16px; height: 16px; }
+.media-viewer .media-canvas { min-height: 0; margin: 18px; border-radius: 10px; background: var(--secondary); }
+.media-viewer .media-canvas:has(> img) { display: flex; align-items: center; justify-content: center; }
+.media-viewer .media-canvas > img { flex: none; }
+.media-viewer .media-canvas .markdown-body { width: max-content; min-width: 100%; }
+
+@container malo-window (max-width: 600px) or (max-height: 430px) {
+  .task-dialog-head { padding: 14px 17px 10px; }
+  .task-dialog-body { padding: 0 17px 14px; }
+  .task-dialog-actions { padding: 10px 17px 13px; gap: 7px; }
+  .task-dialog-actions button { min-height: 32px; padding: 5px 9px; }
+  .file-comparison .comparison-head { padding: 14px 17px 10px; }
+  .file-comparison .comparison-body { padding: 0 17px 14px; }
+  .file-comparison .comparison-columns { gap: 10px; }
+  .file-comparison .comparison-columns section { padding: 10px; }
+  .file-comparison .comparison-columns :is(textarea, .comparison-lines) { height: 130px; min-height: 130px; }
+  .file-comparison .comparison-actions { padding: 10px 17px 13px; }
+  .media-viewer .media-viewer-head { padding: 9px; }
+  .media-viewer .media-canvas { margin: 8px; }
+}
+@container malo-window (max-width: 440px) {
+  .file-comparison .comparison-columns { grid-template-columns: 1fr; }
+  .unsaved-dialog .task-dialog-actions .discard-action { margin-right: 0; }
+  .unsaved-dialog .task-dialog-actions { justify-content: flex-end; }
+  .media-zoom-tools { order: 3; width: 100%; justify-content: flex-end; }
+}
+@media (forced-colors: active) {
+  .task-dialog, .file-comparison, .media-viewer { border: 1px solid CanvasText; box-shadow: none; }
+}

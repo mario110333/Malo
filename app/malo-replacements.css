@@ -1,0 +1,30 @@
+/* 11-07. The same per-hit review serves raw source and the structured draft. */
+.task-dialog.malo-replacements {width:min(720px,calc(100vw - 24px));font-family:var(--malo-ui);border-radius:18px;}
+.malo-replacements p {overflow-wrap:anywhere;color:var(--muted-foreground);}
+.malo-replacements [role=alert] {color:var(--destructive);}
+.replacement-summary,.malo-replacements nav {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:10px 8px;}
+.replacement-summary span {flex:1 1 auto;color:var(--heading);font-weight:550;}
+.malo-replacements nav {justify-content:center;}
+.malo-replacements :is(nav,.replacement-summary) button {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 9px;
+  color:var(--primary);font-size:13px;border-radius:7px;
+}
+.malo-replacements :is(nav,.replacement-summary) button:hover:not(:disabled) {background:var(--secondary);}
+.malo-replacements button:disabled {opacity:.5;}
+.structured-replacement-list {border-block:1px solid var(--float-border);}
+.replacement-entry {display:grid;grid-template-columns:17px auto 1fr;align-items:start;gap:10px;
+  padding:11px 6px;font-size:13px;line-height:1.7;cursor:pointer;overflow-wrap:anywhere;}
+.replacement-entry+.replacement-entry {border-top:1px solid var(--float-border);}
+.replacement-entry:hover {background:color-mix(in srgb,var(--primary) 4%,transparent);}
+.replacement-entry input {margin-top:4px;width:15px;height:15px;accent-color:var(--primary);}
+.replacement-entry input:not(:checked)~span {color:var(--muted-foreground);}
+.replacement-pair {display:grid;min-width:0;gap:5px;}
+.replacement-pair>span {display:flex;gap:10px;}
+.replacement-pair small {flex:none;font-size:12px;color:var(--muted-foreground);}
+.replacement-pair code {white-space:pre-wrap;font:inherit;max-height:9em;overflow:auto;}
+.replacement-pair del {background:color-mix(in srgb,var(--destructive) 12%,transparent);}
+.replacement-pair ins {color:var(--primary);background:color-mix(in srgb,var(--primary) 11%,transparent);}
+@media(max-width:580px) {
+  .replacement-entry {grid-template-columns:17px 1fr;gap:6px;}
+  .replacement-pair {grid-column:2;}
+}

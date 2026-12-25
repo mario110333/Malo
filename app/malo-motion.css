@@ -1,0 +1,37 @@
+/* One placement transform on the parent. All labels, shortcuts and glyphs
+   share one ink value, including during a reversal. */
+@property --malo-layer-ink {
+  syntax:"<number>";
+  inherits:true;
+  initial-value:1;
+}
+.reader-shell :is(.action-menu-popup[popover],.ai-service-popup[popover],.annotation-color-menu[popover],
+  .floating-panel,.task-dialog,.settings-window,.file-comparison,.media-viewer)[data-instant=false] {
+  transition:display 120ms allow-discrete,overlay 120ms allow-discrete;
+}
+.reader-shell [data-placing] {opacity:0;}
+.reader-shell [data-revealing] > :not([popover],dialog) {opacity:var(--malo-layer-ink);}
+.reader-shell [data-placing],
+.reader-shell [data-placing] *,
+.reader-shell [data-revealing=out],
+.reader-shell [data-revealing=out] * {pointer-events:none!important;}
+.reader-shell [data-revealing=out]::backdrop {pointer-events:none;}
+.reader-shell :is([popover]:not(:popover-open),dialog:not([open]))[data-instant=false] {
+  pointer-events:none;
+}
+.reader-shell::highlight(malo-reading-origin) {
+  background-color:color-mix(in srgb,var(--primary) 18%,var(--paper));
+}
+@media (forced-colors:active) {
+  .reader-shell::highlight(malo-reading-origin) {background-color:Highlight;color:HighlightText;}
+}
+.reader-shell .ai-request-indicator {animation:none;}
+/* The edge shadow may settle after the theme pair. Text, surfaces and
+   selection switch together even during a second theme change. */
+.reader-shell [data-symbol] {transition-property:none;}
+.reader-shell[data-paint-palette] :is(button,.library-row,.check-setting input) {
+  transition-property:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  .reader-shell :is([popover],dialog)[data-instant=false] {transition:none;}
+}

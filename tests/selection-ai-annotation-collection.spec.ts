@@ -1,0 +1,97 @@
+import { expect, test, type Page } from '@playwright/test';
+import { resolve } from 'node:path';
+import { mkdir } from 'node:fs/promises';
+const output = resolve(process.env.MALO_AI_SCREENSHOT_DIR ?? 'test-results/annotation-collection');
+const panel = (page: Page) => page.locator('.annotation-collection-fixture');
+const collection = (page: Page) => page.locator('.annotation-collection');
+async function open(page: Page) {
+  page.on('pageerror', error => { throw error; });
+  await page.goto('/selection-ai-annotation-fixture.html');
+  await page.getByRole('button', { name: '打开本篇批注', exact: true }).click();
+}
+test.beforeAll(() => mkdir(output, { recursive: true }));
+
+test('actual annotation panel defaults to this material, explicitly adds sources and preserves unsubmitted edit/reply across collection views', async ({ page }) => {
+  await open(page);
+  await panel(page).getByRole('button', { name: '编辑批注', exact: true }).click();
+  await panel(page).getByRole('textbox', { name: '编辑批注', exact: true }).fill('未提交编辑不得混入');
+  await panel(page).getByRole('textbox', { name: '回复批注', exact: true }).fill('未提交回复不得混入');
+  await panel(page).getByRole('button', { name: '整理已提交批注', exact: true }).click();
+  await collection(page).getByRole('button', { name: '查找已提交批注' }).click();
+  await expect(collection(page).locator('.annotation-card')).toHaveCount(1);
+  await collection(page).getByRole('checkbox', { name: '选择整理记录 a same-id', exact: true }).check();
+  await collection(page).getByRole('button', { name: /复制所选整理 MD/u }).click();
+  let state = await page.evaluate(() => window.annotationCollectionFixture);
+  expect(state.copied[0]).toContain('已提交说明A');
+  expect(state.copied[0]).toContain('已提交回复 A-001');
+  expect(state.copied[0]).not.toContain('未提交编辑');
+  expect(state.copied[0]).not.toContain('未提交回复');
+  expect(state.copied[0]).not.toContain('资料乙');
+  await panel(page).getByRole('button', { name: '返回本篇批注' }).click();
+  await expect(panel(page).getByRole('textbox', { name: '编辑批注', exact: true })).toHaveValue('未提交编辑不得混入');
+  await expect(panel(page).getByRole('textbox', { name: '回复批注', exact: true })).toHaveValue('未提交回复不得混入');
+  await panel(page).getByRole('button', { name: '整理已提交批注', exact: true }).click();
+  await expect(collection(page).getByRole('checkbox', { name: '选择整理记录 a same-id', exact: true })).toBeChecked();
+  await collection(page).getByRole('combobox', { name: '加入资料到本次范围' }).selectOption('b');
+  await collection(page).getByRole('button', { name: '查找已提交批注' }).click();
+  await expect(collection(page).locator('.annotation-card')).toHaveCount(2);
+  for (const id of ['a', 'b']) await collection(page).getByRole('checkbox', { name: `选择整理记录 ${id} same-id`, exact: true }).check();
+  await collection(page).getByRole('button', { name: /复制所选整理 MD/u }).click();
+  state = await page.evaluate(() => window.annotationCollectionFixture);
+  expect((state.copied.at(-1)!.match(/> 重复原句/gu) ?? []).length).toBe(2);
+  expect(state.copied.at(-1)).toContain('资料甲'); expect(state.copied.at(-1)).toContain('资料乙');
+  expect(state.copied.at(-1)).not.toContain('未选资料不得混入');
+  expect(state.copied.at(-1)).toContain('来源版本未知');
+  expect(state.copied.at(-1)).toContain('当前资料版本（不代表批注原版本）：current:9');
+  expect(state.copied.at(-1)).toContain('原记录未标明人工或AI来源');
+  await collection(page).getByRole('searchbox', { name: '查询已提交批注文字' }).fill('a-001');
+  await collection(page).getByRole('button', { name: '查找已提交批注' }).click();
+  await expect(collection(page).locator('.annotation-card')).toHaveCount(1);
+  await collection(page).getByRole('searchbox', { name: '查询已提交批注文字' }).fill('');
+  await collection(page).getByRole('combobox', { name: '整理批注状态' }).selectOption('resolved');
+  await collection(page).getByRole('button', { name: '查找已提交批注' }).click();
+  await expect(collection(page).locator('.annotation-card')).toHaveCount(1);
+  await expect(collection(page).locator('.annotation-card')).toContainText('资料乙');
+  await page.screenshot({ path: resolve(output, 'annotation-collection-wide.png') });
+});
+
+test('explicit library scope retains missing provenance, failed save selections and blocks changed submitted records', async ({ page }) => {
+  await open(page);
+  await panel(page).getByRole('button', { name: '整理已提交批注', exact: true }).click();
+  await collection(page).getByRole('combobox', { name: '批注整理查询范围' }).selectOption('library');
+  await collection(page).getByRole('button', { name: '查找已提交批注' }).click();
+  await expect(collection(page).locator('.annotation-card')).toHaveCount(4);
+  await expect(collection(page)).toContainText('实际范围：整个资料库的已提交批注');
+  const missing = collection(page).locator('.annotation-card').filter({ has: page.getByRole('checkbox', { name: '选择整理记录 missing lost', exact: true }) });
+  await expect(missing.getByText('来源缺失，保留原句')).toBeVisible();
+  await expect(missing.getByText('资料ID：missing · 批注ID：lost')).toBeHidden();
+  await missing.locator('summary').click();
+  await expect(missing.getByText('资料ID：missing · 批注ID：lost')).toBeVisible();
+  await collection(page).getByRole('checkbox', { name: '选择整理记录 a same-id', exact: true }).check();
+  await collection(page).getByRole('checkbox', { name: '选择整理记录 missing lost', exact: true }).check();
+  await page.evaluate(() => { window.annotationCollectionFixture.failSave = true; });
+  await collection(page).getByRole('button', { name: '保存为整理笔记' }).click();
+  await expect(collection(page)).toContainText('保存未完成，所选记录与结果仍保留');
+  await expect(collection(page).locator('.annotation-collection-notice')).toBeInViewport({ ratio: 1 });
+  await expect(collection(page).getByRole('checkbox', { name: '选择整理记录 a same-id', exact: true })).toBeChecked();
+  await collection(page).getByRole('button', { name: /复制所选整理 MD/u }).click();
+  const copied = await page.evaluate(() => window.annotationCollectionFixture.copied.at(-1));
+  expect(copied).toContain('来源缺失'); expect(copied).toContain('失联原句');
+  await page.setViewportSize({ width: 480, height: 360 });
+  for (const theme of ['light', 'dark', 'paper', 'ink']) {
+    await page.evaluate(value => { document.documentElement.className = `theme-${value}`; }, theme);
+    await collection(page).getByRole('button', { name: /复制所选整理 MD/u }).scrollIntoViewIfNeeded();
+    const button = await collection(page).getByRole('button', { name: /复制所选整理 MD/u }).boundingBox();
+    expect(button!.y + button!.height).toBeLessThanOrEqual(360);
+    expect(await panel(page).evaluate(element => element.scrollWidth > element.clientWidth + 1)).toBe(false);
+    await page.screenshot({ path: resolve(output, `annotation-collection-480-${theme}.png`) });
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const before = await page.evaluate(() => window.annotationCollectionFixture.copied.length);
+  await page.getByRole('button', { name: '模拟已提交批注变化', exact: true }).click();
+  await collection(page).getByRole('button', { name: /复制所选整理 MD/u }).click();
+  await expect(collection(page)).toContainText('批注或出处已变化，请重新查询后选择');
+  await expect(collection(page).locator('.annotation-collection-notice')).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.annotationCollectionFixture.copied.length)).toBe(before);
+  await page.screenshot({ path: resolve(output, 'annotation-collection-wide.png') });
+});

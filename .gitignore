@@ -1,0 +1,41 @@
+# Local dependencies and build products
+/node_modules/
+/.pnpm-store/
+/desktop-dist/
+/dist/
+/windows/packages/
+/work/
+/output/
+/outputs/
+/release/
+/installed/
+/tmp/
+*.tsbuildinfo
+*.log
+*.pid
+__pycache__/
+
+# Profiles, credentials and private working notes
+UserData/
+EBWebView/
+*.WebView2/
+.env*
+.npmrc
+*.pfx
+*.p12
+*.key
+*.pem
+*.kdbx
+*.sqlite*
+update-source.json
+/.scratch/
+/.codex/
+/.agents/
+/exa-results/
+
+# Test reports and system files
+/coverage/
+/test-results/
+/playwright-report/
+.DS_Store
+Thumbs.db

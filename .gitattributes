@@ -1,0 +1,13 @@
+# Preserve the exact reviewed bytes across Windows and Unix checkouts.
+* -text
+*.png binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.woff2 binary
+*.ttf binary
+*.pfb binary
+*.bcmap binary
+*.icc binary
+*.traineddata binary
+*.wasm binary

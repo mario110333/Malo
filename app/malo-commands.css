@@ -1,0 +1,79 @@
+/* Group 9. Popovers keep their own type scale, even inside compact tool rows. */
+.reader-shell .malo-commands>.action-menu-popup {
+  box-sizing:border-box;width:213px;max-width:calc(100vw - 16px);
+  border-radius:14px;padding:6px;font:400 14.5px/1.45 var(--malo-ui);
+  color:var(--heading);text-align:left;letter-spacing:normal;
+}
+.reader-shell .malo-brand .malo-commands:has(:popover-open)>button {
+  background:var(--secondary);
+}
+.reader-shell .malo-brand .malo-commands:has(:popover-open)>button>svg {transform:rotate(180deg);}
+.reader-shell .malo-brand .malo-commands>.action-menu-popup {margin:0;transform-origin:top left;}
+.reader-shell .malo-brand .malo-commands .action-menu-popup>.menu-command {min-height:38px;}
+.reader-shell .malo-commands .action-menu-popup .menu-command:focus-visible {background:var(--accent);color:var(--primary);}
+.malo-document-menu .document-wide-label {display:none;}
+@container desk (width >= 700px) {
+  .malo-document-menu:lang(zh) .document-wide-label {display:inline;}
+  .malo-document-menu:lang(zh) .document-short-label {display:none;}
+}
+.reader-shell .malo-commands.malo-document-menu>.action-menu-popup {width:264px;}
+.reader-shell .malo-commands .action-menu-popup .menu-command {
+  display:flex;align-items:center;gap:10px;text-align:left;
+  box-sizing:border-box;width:100%;height:auto;min-height:36px;white-space:normal;
+  margin:0;border-radius:8px;padding:0 11px 0 10px;
+  color:var(--heading);font:400 14.5px/1.4 var(--malo-ui);letter-spacing:0;
+}
+.reader-shell .malo-commands .menu-command+.menu-command {margin-top:1px;}
+.reader-shell .malo-commands .menu-command .menu-command-label {
+  display:flex;align-items:center;flex:auto;min-width:0;gap:10px;
+  overflow-wrap:anywhere;white-space:normal;
+}
+.reader-shell .malo-commands .menu-command-label>:is(svg,.malo-art) {
+  display:inline-flex;justify-content:center;align-items:center;flex:none;min-width:18px;
+  color:var(--tool);
+}
+.reader-shell .malo-commands .menu-command kbd {
+  font:400 12.25px/1.5 var(--malo-ui);white-space:nowrap;color:var(--muted-foreground);
+  background:none;border:0;box-shadow:none;padding:0;
+}
+.reader-shell .malo-commands .menu-command[aria-disabled=true] {opacity:.58;}
+.reader-shell .malo-commands .action-menu-popup>hr {
+  height:1px;margin:5px 9px;border:0;background:var(--border);
+}
+.reader-shell .malo-commands .action-menu-popup>hr:first-child,
+.reader-shell .malo-commands .action-menu-popup>hr:nth-child(2) { display:none; }
+.reader-shell .malo-commands .malo-document-identity {
+  padding:6px 11px 10px;gap:2px;line-height:1.45;margin:0 0 5px;
+}
+.malo-document-identity strong {font-size:14.5px;font-weight:580;letter-spacing:.005em;}
+.malo-document-identity .malo-unsaved {vertical-align:middle;margin-left:8px;}
+.reader-shell .malo-commands :is(.malo-document-identity small,.malo-menu-note) {
+  display:block;font-size:12.5px;color:var(--muted-foreground);overflow-wrap:anywhere;white-space:normal;
+}
+.malo-menu-note {padding:8px 11px 6px;}
+.reader-shell .malo-paper[data-empty=true] {grid-template-rows:0 minmax(0,1fr);}
+.reader-shell .malo-paper[data-empty=true]>.malo-tools {visibility:hidden;overflow:hidden;height:0;padding:0;}
+.malo-blank {
+  flex:1;min-height:0;padding:20px;overflow:auto;display:flex;gap:25px;
+  align-items:center;justify-content:safe center;flex-direction:column;color:var(--heading);
+}
+.malo-empty-actions {
+  display:grid;gap:12px;grid-template-columns:repeat(2,auto);text-align:center;
+  flex:none;max-width:100%;
+}
+.malo-empty-actions button {
+  appearance:none;border:0;font:400 15px/1.4 var(--malo-ui);min-height:40px;
+  padding:0 16px;gap:8px;display:inline-flex;justify-content:center;align-items:center;
+  color:inherit;background:var(--secondary);border-radius:9px;
+}
+.malo-empty-actions button:first-child {background:var(--primary);color:var(--primary-foreground);}
+.malo-empty-actions button:hover {box-shadow:inset 0 0 0 2px currentColor;}
+.malo-empty-actions>span {grid-column:1/-1;color:var(--muted-foreground);font-size:13.5px;}
+.malo-survivors {display:grid;gap:4px;overflow:auto;min-height:60px;color:var(--foreground);}
+.malo-survivors button {text-align:left;padding:6px 10px;border-radius:7px;overflow-wrap:anywhere;}
+.malo-survivors button:hover {background:var(--accent);}
+.markdown-body[data-empty-hint]::before {content:attr(data-empty-hint);color:var(--muted-foreground);pointer-events:none;}
+@container desk (width < 355px) {
+  .malo-empty-actions {grid-template-columns:1fr;}
+  .document-quick-access button[aria-label]>span:not(.malo-art) {display:none;}
+}

@@ -1,0 +1,33 @@
+
+.visual-tools-slot { flex-shrink:0; }
+.visual-tools-slot .visual-format-toolbar { position:static; }
+.visual-tools-slot[hidden] { display:none; }
+
+.reader-shell :where(.reading-view-toolbar,.format-toolbar,.visual-format-toolbar,.selection-bubble,.action-menu-popup) button {
+  min-height:var(--tool-size); border-radius:var(--tool-radius); gap:var(--tool-gap);
+}
+.reader-shell :where(.reading-view-toolbar,.format-toolbar,.visual-format-toolbar,.selection-bubble,.action-menu-popup) svg { width:var(--tool-icon); height:var(--tool-icon); stroke-width:1.75; flex-shrink:0; }
+.reader-shell :where(.reading-view-toolbar,.format-toolbar,.visual-format-toolbar) button:hover { background:var(--secondary); }
+.reader-shell :where(.reading-view-toolbar,.format-toolbar,.visual-format-toolbar,.selection-bubble) button:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.format-toolbar,.visual-format-toolbar { gap:var(--tool-gap); padding:6px 10px; align-items:center; }
+.format-toolbar > .action-menu { margin-left:8px; }
+.visual-format-toolbar > button { font-size:0; min-width:32px; justify-content:center; }
+.visual-format-toolbar > .action-menu { margin-inline:6px; }
+.compare-pane.active { border-color:transparent; }
+.source-map-status { font-size:11px; color:var(--muted-foreground); padding:3px 10px; }
+@container malo-window (max-width: 1000px) {
+  .format-toolbar > .action-menu > button,
+  .visual-format-toolbar > .action-menu:last-child > button { font-size:0; gap:2px; min-width:32px; }
+  .format-toolbar > .action-menu { margin-left:0; }
+  .format-toolbar > button { font-size:0; min-width:32px; }
+  .format-toolbar > button svg { width:16px; }
+}
+
+.pane-replacement{display:flex;align-items:center;gap:4px;font-size:11px;animation:replacement-attention .65s ease-out}
+.pane-replacement>output{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.reader-shell .pane-replacement button{display:inline-flex;align-items:center;flex-shrink:0;min-height:28px;padding:2px 6px;white-space:nowrap;background:var(--accent);color:var(--primary);border:1px solid var(--primary);font-size:11px;font-weight:600}
+.annotation-menu-actions{border-top:1px solid var(--border);margin-top:4px;padding-top:4px;display:flex;flex-direction:column}
+.annotation-menu-actions button{display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:12px}
+.annotation-menu-actions button:disabled{opacity:.45}
+@keyframes replacement-attention{from{background:color-mix(in srgb,var(--primary) 25%,transparent)}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){.pane-replacement{animation:none}}

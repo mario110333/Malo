@@ -1,0 +1,55 @@
+/* Group 11. This surface is limited to unused caption space. It takes
+   no part in tab sizing, and never overlaps native window commands. */
+.malo-titlebar .malo-tasks {
+  position:absolute;z-index:5;right:calc(var(--sys-w) + 13px);bottom:5px;
+  display:inline-flex;align-items:center;color:var(--heading);
+  font:400 13.5px/1.25 var(--malo-ui);white-space:nowrap;
+  -webkit-app-region:no-drag;app-region:no-drag;
+}
+@media (980px <= width < 1320px) {
+ .reader-shell[data-view=compare] .malo-tasks {right:calc(var(--sys-w) + 10px - var(--inset))}
+}
+.malo-tasks[data-place=local] {visibility:hidden;pointer-events:none;}
+.malo-task-width {position:absolute;visibility:hidden;pointer-events:none;white-space:nowrap;padding:0 27px;}
+.malo-titlebar .malo-tasks .malo-task-key,.malo-titlebar .malo-tasks .malo-task-list>button {
+  display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:0 10px;
+  min-width:var(--hit);height:max(var(--hit),30px);font:inherit;
+  background:color-mix(in srgb,var(--paper) 65%,transparent);box-shadow:inset 0 0 0 1px var(--border);
+}
+.malo-tasks b {font-variant-numeric:tabular-nums;font-weight:600;}
+.malo-tasks .malo-task-list>button .action-menu-label {display:none;}
+.malo-tasks :is(svg,.malo-art) {color:var(--primary);}
+.reader-shell .malo-tasks button:hover,.reader-shell .malo-tasks button[aria-expanded=true] {
+  background:var(--background);color:var(--primary);
+  box-shadow:0 1px 4px #071a1210,inset 0 0 0 1px var(--border);
+}
+.reader-shell .malo-tasks[data-place=count] :is(.malo-task-list>button,.malo-task-key) {padding-inline:9px;gap:6px;}
+.malo-tasks .malo-task-list>.action-menu-popup {
+  width:min(342px,calc(100vw - 16px));padding:10px 7px 8px;border-radius:15px;white-space:normal;
+}
+.malo-task-heading {display:flex;align-items:center;justify-content:space-between;margin:0 1px 5px 11px;font-size:15.5px;font-weight:610;}
+.malo-task-heading button {width:32px;height:32px;display:grid;place-content:center;}
+.malo-titlebar .malo-task-list .menu-command {
+  display:flex;width:100%;padding:9px 11px;border-radius:9px;
+  text-align:left;position:relative;white-space:normal;line-height:1.45;height:auto;
+}
+.malo-tasks .malo-task-list .menu-command-label {
+  display:grid;grid-template-columns:23px minmax(0,1fr) auto;align-items:center;
+  gap:10px;width:100%;white-space:normal;overflow-wrap:anywhere;
+}
+.malo-tasks .malo-task-symbol {align-self:start;display:flex;justify-content:center;margin-top:2px;}
+.malo-tasks .malo-task-symbol+span {display:grid;gap:3px;}
+.malo-tasks .menu-command strong {font-size:14.5px;font-weight:560;line-height:1.55;}
+.malo-tasks .menu-command small {display:block;color:var(--muted-foreground);font-size:12.8px;line-height:1.5;font-weight:400;}
+.malo-task-flag {display:flex;align-items:center;gap:5px;font-size:12.8px;font-weight:450;color:var(--muted-foreground);max-width:8em;}
+.malo-tasks [data-state=error] .malo-task-flag,
+.malo-tasks [data-state=error] .malo-task-flag :is(svg,.malo-art) {color:var(--destructive);}
+.reader-shell .malo-titlebar .malo-task-list .malo-task-symbol:not([data-kind=answer]) :is(svg,.malo-art) {color:var(--foreground);}
+.malo-tasks [data-state=fresh] .malo-task-flag {color:var(--primary);}
+.malo-tasks [data-state=fresh] .malo-task-flag::before {
+  content:'';display:inline-block;vertical-align:middle;width:6px;height:6px;margin-right:5px;border-radius:50%;background:currentColor;
+}
+.malo-tasks .menu-command+.menu-command {margin-top:3px;}
+.malo-tasks .menu-command+.menu-command::before {
+  content:'';height:1px;position:absolute;left:44px;right:12px;top:-2px;background:var(--border);
+}

@@ -1,0 +1,24 @@
+.image-quick-task-dialog { width:min(760px,calc(100vw - 24px)); }
+.image-quick-task-dialog .task-dialog-body { display:flex; flex-direction:column; gap:12px; }
+.image-quick-task-dialog .task-dialog-actions { flex-wrap:wrap; }
+.image-quick-task-dialog p { margin:0; overflow-wrap:anywhere; }
+.image-quick-inputs { display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-width:0; }
+.image-quick-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; color:var(--muted-foreground); font-size:12px; }
+.image-quick-task-dialog fieldset[aria-label] { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 16px; }
+.image-quick-task-dialog fieldset[aria-label]>label { display:flex; flex-direction:column; gap:6px; min-width:0; font-size:12px; }
+.image-quick-task-dialog fieldset[aria-label]>p { grid-column:1 / -1; }
+.image-quick-task-dialog select,.image-quick-result textarea { min-width:0; width:100%; color:var(--foreground); background:var(--secondary); border:1px solid var(--border); border-radius:var(--b4-control-radius,8px); padding:7px 9px; }
+.image-quick-region { display:flex; align-items:center; gap:8px; font-size:13px; }
+.image-quick-region input { accent-color:var(--primary); }
+.image-quick-preview { height:clamp(140px,34dvh,280px); min-height:140px; overflow:auto; border:1px solid var(--border); border-radius:var(--b4-control-radius,8px); background:var(--muted); }
+.image-quick-preview .original-page-view { min-height:100%; padding:12px; }
+.image-quick-help,.image-quick-status,.image-quick-result>span { font-size:12px; color:var(--muted-foreground); }
+.image-quick-status:empty { display:none; }
+.image-quick-result { display:flex; flex-direction:column; gap:8px; font-size:13px; }
+.image-quick-result textarea { min-height:140px; max-height:40dvh; resize:vertical; font:inherit; line-height:1.65; }
+@media(max-width:520px) {
+  .image-quick-task-dialog .task-dialog-head { padding:16px 16px 12px; }
+  .image-quick-task-dialog .task-dialog-body { padding:0 16px 16px; }
+  .image-quick-task-dialog .task-dialog-actions { padding:12px 16px; gap:6px; }
+  .image-quick-task-dialog .task-dialog-actions button { flex:1 1 auto; }
+}

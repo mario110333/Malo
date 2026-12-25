@@ -1,0 +1,214 @@
+
+
+.save-control {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: none;
+}
+.reader-shell .document-save-status {
+  color: var(--muted-foreground);
+  min-width: 68px;
+}
+.reader-shell .is-dirty .document-save-status {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+}
+.reader-shell .save-failed .document-save-status {
+  color: var(--destructive);
+}
+.save-error-detail > summary {
+  cursor: pointer;
+  padding: 4px;
+  color: var(--destructive);
+}
+.save-error-detail > div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(280px, 80vw);
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  z-index: 35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: 0 8px 24px #0003;
+}
+.save-error-detail p {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.spin {
+  animation: save-spin 1s linear infinite;
+}
+@keyframes save-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.comparison-tools-slot {
+  min-width: 0;
+}
+.comparison-tools-slot:empty {
+  display: none;
+}
+.library-target {
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 400;
+}
+
+.task-dialog {
+  inset: 0;
+  margin: auto;
+  width: min(600px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--foreground);
+  box-shadow: 0 18px 70px #0004;
+  font-size: 13px;
+}
+.task-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.task-dialog::backdrop {
+  background: #0006;
+}
+.task-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 10px;
+  flex: none;
+}
+.task-dialog-head h2 {
+  margin: 0;
+  flex: 1;
+  font-size: 18px;
+  font-weight: 650;
+}
+.task-dialog button {
+  font-size: 13px;
+  min-height: 32px;
+  border-radius: 6px;
+}
+.task-dialog-head button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+}
+.task-dialog-head svg {
+  width: 16px;
+  height: 16px;
+}
+.task-dialog-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 20px 20px;
+}
+.task-dialog-body > p {
+  margin: 0 0 12px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.task-dialog-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  flex: none;
+}
+.dialog-action-spacer {
+  flex: 1;
+}
+.task-dialog-actions button {
+  padding: 6px 12px;
+}
+.task-dialog-actions .discard-action {
+  margin-right: auto;
+  color: var(--muted-foreground);
+}
+.unsaved-files {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.unsaved-files li {
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.unsaved-files strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.unsaved-files small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.task-error {
+  color: var(--destructive) !important;
+}
+.export-result {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 16px;
+  font-size: 12px;
+}
+.missing-resources {
+  padding-top: 12px;
+}
+.missing-resources ul {
+  max-height: 100px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding-left: 18px;
+  margin-bottom: 8px;
+}
+.missing-resources button {
+  margin: 4px 6px 0 0;
+}
+.export-destination {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.export-destination span {
+  flex: 1;
+  min-width: 0;
+}
+@container malo-window (max-width: 720px) {
+
+  .document-header {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .document-save-status span {
+    display: none;
+  }
+  .reader-shell .document-save-status {
+    min-width: 32px;
+  }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

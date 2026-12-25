@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="author" content="malioe" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>Malo · 马洛</title>
+    <style>
+      /* 07 B. Match StartupFeedbackPanel in logical pixels. Only the progress
+         line and the two independent paper layers move while the reader loads. */
+      :is(#startup-shell,#startup-exit,.startup-fallback) {
+        --boot-bg:#fff;--boot-fg:#2c3332;--boot-muted:#52615e;--boot-line:#e4eae8;--boot-accent:#096a59;--boot-on:#fff;--boot-soft:#ecf1ef;
+        --boot-x:max(24px,min(15.55556vw,100vw - 284px));--boot-y:clamp(0px,55.784vh,100vh - 150px);
+        --boot-width:min(260px,100vw - 48px);--boot-logo:min(274px,32vw,38vh);
+        --boot-fold:max(0px,min(480px,100vw / 3,100vh * 480 / 925,(100vw - var(--boot-x) - var(--boot-width) - 8px) * 480 / 431.2));
+        position:fixed;inset:0;isolation:isolate;overflow:hidden;background:var(--boot-bg);
+        color:var(--boot-fg);font:14px/21px "Segoe UI","Microsoft YaHei UI",sans-serif;text-align:left;
+      }
+      #startup-shell {z-index:80;pointer-events:auto;user-select:none}
+      /* Paint the real workspace and the final fold underneath the opaque
+         native entrance so their first GPU work cannot interrupt the turn. */
+      #startup-shell[data-native-cover],#startup-shell[data-native-cover] .startup-card {background:transparent}
+      #startup-shell[data-native-cover] :is(.startup-logo,.startup-track,.startup-label,.startup-close) {visibility:hidden}
+      /* Use the already hidden label to resolve the workspace's font stack
+         before the library tree and caption first need it together. */
+      #startup-shell[data-native-cover] .startup-label {font:400 15px var(--malo-ui,sans-serif)}
+      #startup-shell[data-native-cover] .startup-label::after {content:"Malo 文";font-weight:560}
+      /* Populate the composited scale and rotation paths behind the native
+         panel. The visible turn starts at the exact, untransformed pose. */
+      #startup-shell[data-native-cover] .startup-art {will-change:transform;transform:scale(.997)}
+      #startup-shell[data-native-cover] .startup-tuck {will-change:transform;transform:translate(.25%,.5%) rotate(.05deg)}
+      #startup-exit,#startup-exit .startup-card {display:contents;pointer-events:none}
+      #startup-exit .startup-art {position:fixed;z-index:80}
+      :is(#startup-shell,.startup-fallback)[data-theme=dark] {
+        --boot-bg:#1c1c1d;--boot-fg:#d4d1cb;--boot-muted:#adaead;--boot-line:#303031;--boot-accent:#dfbc8d;--boot-on:#1c1c1d;--boot-soft:#303031;color-scheme:dark
+      }
+      .startup-card {position:absolute;inset:0;background:var(--boot-bg)}
+      .startup-logo {
+        position:absolute;display:block;margin:0;max-width:none;width:var(--boot-logo);height:auto;aspect-ratio:310/136;
+        left:calc(var(--boot-x) - var(--boot-logo) * 4 / 274);
+        top:calc(var(--boot-y) - 32px - var(--boot-logo) * (86 / 274 + 68 / 310));
+      }
+      .startup-art {
+        position:absolute;bottom:0;right:0;width:var(--boot-fold);aspect-ratio:480/444;
+        pointer-events:none;transform-origin:right bottom;overflow:hidden;
+      }
+      .startup-fold,.startup-cut,.startup-tuck,.startup-rise {position:absolute;inset:0;width:100%;height:100%;transform-origin:right bottom}
+      .startup-cut {clip-path:polygon(100% 100%,10.16667% 100%,100% 10.65225%)}
+      .startup-face {
+        position:absolute;left:41.66667%;top:42.2973%;width:59.5%;height:83.08559%;
+        transform-origin:50% 38.70968%;transform:rotate(-25deg)
+      }
+      [data-stage=error] .startup-cut {display:none}
+      @media(prefers-reduced-motion:no-preference) {
+        :is(#startup-shell[aria-busy=true],#startup-exit) .startup-art {--ease:cubic-bezier(.34,0,.21,1);--offset:var(--boot-offset,0ms)}
+        :is(#startup-shell[aria-busy=true],#startup-exit) .startup-fold {animation:boot-open 840ms var(--ease) calc(215ms - var(--offset)) backwards}
+        :is(#startup-shell[aria-busy=true],#startup-exit) .startup-cut {animation:boot-uncover 840ms var(--ease) calc(215ms - var(--offset)) backwards}
+        :is(#startup-shell[aria-busy=true],#startup-exit) .startup-rise {animation:boot-rise 638ms var(--ease) calc(342ms - var(--offset)) backwards}
+        :is(#startup-shell[aria-busy=true],#startup-exit) .startup-face {animation:boot-tilt 560ms cubic-bezier(.21,.55,.24,1) calc(525ms - var(--offset)) backwards}
+        /* On a fast launch, tuck the corner from its current pose. */
+        #startup-exit .startup-art :is(.startup-fold,.startup-cut,.startup-rise,.startup-face) {animation-play-state:paused}
+        #startup-exit .startup-art {animation:boot-turn 296ms var(--ease) forwards}
+        #startup-exit .startup-tuck {animation:boot-tuck 296ms var(--ease) forwards}
+        #startup-exit :is(.startup-art,.startup-tuck) {animation-play-state:paused;will-change:transform}
+      }
+      @keyframes boot-open {from{transform:scale(.2435065)}}
+      @keyframes boot-uncover {from{clip-path:polygon(100% 100%,78.125% 100%,100% 78.24324%)}}
+      @keyframes boot-rise {from{transform:translate(27.41667%,64.00901%)}}
+      @keyframes boot-tilt {from{transform:rotate(-13deg)}}
+      @keyframes boot-turn {to{transform:scale(0)}}
+      @keyframes boot-tuck {to{transform:translate(20%,56%) rotate(7deg)}}
+      .startup-track,.startup-label,.startup-actions {
+        position:absolute;left:var(--boot-x);width:var(--boot-width);margin:0
+      }
+      .startup-track {top:var(--boot-y);height:3px;background:var(--boot-line);border-radius:2px;overflow:hidden}
+      .startup-fill {display:block;width:100%;height:100%;background:var(--boot-accent);transform:scaleX(.42);transform-origin:left center;transition:transform 280ms cubic-bezier(.2,.8,.2,1)}
+      .startup-label {
+        top:calc(var(--boot-y) + 20px);color:var(--boot-muted);font:14px/21px "Microsoft YaHei UI","Segoe UI",sans-serif;
+        overflow-wrap:anywhere;max-height:63px;overflow-y:auto;text-align:left
+      }
+      .startup-actions {top:calc(var(--boot-y) + 86px);display:flex;gap:12px}
+      .startup-actions .startup-action {
+        box-sizing:border-box;flex:1;min-width:0;height:38px;font:inherit;line-height:17px;background:var(--boot-soft);color:var(--boot-fg);
+        border:0;border-radius:9px;padding:0 6px;cursor:pointer
+      }
+      .startup-actions .startup-action:first-child,.startup-actions #startup-wait {background:var(--boot-accent);color:var(--boot-on)}
+      .startup-close {position:absolute;z-index:1;right:0;top:0;width:46px;height:58.75px;border:0;background:transparent;color:var(--boot-fg);cursor:pointer;padding:0}
+      .startup-close>svg {display:block;margin:auto}
+      @media(width<1320px){.startup-close{width:32px;height:54px}}
+      @media (980px <= width < 1320px), (820px <= width < 980px) and (height < 650px) {.startup-close{width:38px;height:53px}}
+      @media(width<820px){.startup-close{height:49px}}
+      @media(width<650px){.startup-close{height:42px}}
+      :is(.startup-action,.startup-close):focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+      @media(hover:hover){.startup-actions .startup-action:hover {filter:brightness(.93)}.startup-close:hover{background:#c42b1c;color:white}}
+      .startup-actions .startup-action:active {filter:brightness(.85)}
+      .startup-actions[hidden],.startup-action[hidden],#startup-shell[hidden],#startup-shell[data-stage=error] .startup-track,.startup-fallback[aria-busy=false] .startup-track {display:none}
+      @media(prefers-reduced-motion:reduce){.startup-fill{transition:none}#startup-exit{display:none}}
+      @media(forced-colors:active){.startup-track{border:1px solid CanvasText}.startup-fill{background:Highlight}.startup-action{outline:1px solid ButtonText}}
+    </style>
+  </head>
+  <body>
+    <section id="startup-shell" aria-label="Malo" aria-busy="true" data-theme="light" data-stage="interface">
+      <button type="button" class="startup-close" id="startup-close" aria-label="关闭窗口" hidden>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M4.5 4.5l15 15m0-15-15 15"/></svg>
+      </button>
+      <div class="startup-card">
+        <img class="startup-logo" width="310" height="136" alt="Malo" />
+        <div class="startup-art" aria-hidden="true">
+          <img class="startup-fold" alt="" />
+          <div class="startup-cut"><div class="startup-tuck"><div class="startup-rise"><img class="startup-face" src="/branding/startup/face.png" alt="" /></div></div></div>
+        </div>
+        <div class="startup-track" aria-hidden="true"><span class="startup-fill"></span></div>
+        <p id="startup-label" class="startup-label" role="status" aria-live="polite">正在准备阅读界面…</p>
+        <div class="startup-actions" hidden>
+          <button type="button" class="startup-action" id="startup-retry" hidden>重试</button>
+          <button type="button" class="startup-action" id="startup-wait" hidden>继续等待</button>
+          <button type="button" class="startup-action" id="startup-stop" hidden>停止并关闭</button>
+          <button type="button" class="startup-action" id="startup-dismiss" hidden>关闭窗口</button>
+        </div>
+      </div>
+    </section>
+    <div id="root" inert></div>
+    <script>
+      (() => {
+        const host = window.__maloNativeStartup;
+        const shell = document.getElementById('startup-shell');
+        const label = document.getElementById('startup-label');
+        const close = document.getElementById('startup-close');
+        const retry = document.getElementById('startup-retry');
+        const actions = shell.querySelector('.startup-actions');
+        const wait = document.getElementById('startup-wait');
+        const stop = document.getElementById('startup-stop');
+        const root = document.getElementById('root');
+        const fill = shell.querySelector('.startup-fill');
+        // Visual stage targets describe milestones, never measured percentages.
+        let target = .42;
+        let presented = host?.host !== true;
+        if (host?.host === true && Number.isFinite(host.progress)) {
+          fill.style.transition = 'none'; fill.style.transform = `scaleX(${host.progress})`;
+          getComputedStyle(fill).transform;
+          fill.style.removeProperty('transition');
+        }
+        const locale = host?.locale || 'zh-CN';
+        const text = (cn, en, tw) => locale === 'en' ? en : locale === 'zh-TW' ? tw : cn;
+        const marks = [];
+        window.__maloStartupMarks = marks;
+        const mark = stage => { marks.push({stage, time: performance.now()}); performance.mark('malo-startup-' + stage); };
+        const theme = host?.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        shell.dataset.theme = theme === 'dark' || theme === 'ink' ? 'dark' : 'light';
+        const logo = shell.querySelector('.startup-logo');
+        const fold = shell.querySelector('.startup-fold');
+        const face = shell.querySelector('.startup-face');
+        logo.src = './branding/startup/word-' + shell.dataset.theme + '.png';
+        fold.src = './branding/startup/fold-' + shell.dataset.theme + '.png';
+        const elapsed = Number.isFinite(host?.originMs) ? Math.max(0, Date.now() - host.originMs) : 0;
+        let covered = host?.host === true && host.nativeEntrance === true && elapsed < 1085 &&
+          matchMedia('(prefers-reduced-motion:no-preference)').matches;
+        if (covered) shell.dataset.nativeCover = '';
+        shell.style.setProperty('--boot-offset', (covered ? 1085 : Math.min(elapsed,1085)) + 'ms');
+        document.documentElement.lang = locale;
+        label.textContent = text('正在准备阅读界面…', 'Preparing the reading workspace…', '正在準備閱讀介面…');
+        close.hidden = host?.host !== true;
+        close.setAttribute('aria-label', text('关闭窗口', 'Close window', '關閉視窗'));
+        close.onclick = () => window.chrome?.webview?.postMessage('close-window');
+        retry.textContent = text('重试', 'Retry', '重試');
+        retry.onclick = () => location.reload();
+        const dismiss = document.getElementById('startup-dismiss');
+        dismiss.textContent = close.getAttribute('aria-label');
+        dismiss.onclick = close.onclick;
+        wait.textContent = text('继续等待', 'Keep waiting', '繼續等待');
+        stop.textContent = text('停止并关闭', 'Stop and close', '停止並關閉');
+        stop.onclick = close.onclick;
+        let finished = false;
+        let entranceTimer, workspaceReady = false;
+        const uncover = () => {
+          clearTimeout(entranceTimer);
+          covered = false;
+          delete shell.dataset.nativeCover;
+        };
+        let timeout;
+        const armTimeout = () => {
+          clearTimeout(timeout);
+          actions.hidden = true;
+          wait.hidden = stop.hidden = true;
+          if (host?.host !== true) return;
+          timeout = setTimeout(() => {
+            shell.style.setProperty('--boot-offset','1085ms');
+            shell.setAttribute('aria-busy','false');
+            actions.hidden = wait.hidden = stop.hidden = false;
+            mark('waiting');
+          }, 12000);
+        };
+        wait.onclick = () => { shell.setAttribute('aria-busy','true'); armTimeout(); };
+        // The desktop reader also handles document-level shortcuts and file
+        // drops. Neither may reach an invisible command behind this surface.
+        const block = event => {
+          if (event.type !== 'keydown') event.preventDefault();
+          event.stopImmediatePropagation();
+        };
+        const blocked = ['keydown','dragover','drop'];
+        blocked.forEach(type => addEventListener(type, block, true));
+        const turnPage = () => {
+          // Keep the original layers in place so a partially opened page never
+          // restarts. Only the corner paints over the now interactive reader.
+          close.remove();
+          shell.querySelectorAll('.startup-card > :not(.startup-art)').forEach(node => node.remove());
+          shell.id = 'startup-exit';
+          shell.inert = true;
+          shell.removeAttribute('aria-busy');
+          shell.setAttribute('aria-hidden','true');
+          const lifetime = new AbortController();
+          let frame;
+          const discard = () => {
+            lifetime.abort();
+            cancelAnimationFrame(frame);
+            clearTimeout(expiry);
+            shell.remove();
+          };
+          // The first reader paint can consume the entire turn on a cold WebView.
+          // Scrub both transforms together, counting at most 1/30 s for a stalled frame.
+          // This bounds the jump, without imposing any limit on fast displays.
+          const expiry = setTimeout(discard,900);
+          const turns = shell.getAnimations({subtree:true}).filter(a =>
+            a.animationName === 'boot-turn' || a.animationName === 'boot-tuck');
+          if (!turns.length) { discard(); return; }
+          const duration = turns[0].effect.getComputedTiming().endTime;
+          let last, elapsed = 0;
+          const draw = now => {
+            if (last !== undefined) elapsed += Math.min(1000/30, now - last);
+            last = now;
+            if (elapsed >= duration) { discard(); return; }
+            for (const animation of turns) animation.currentTime = elapsed;
+            frame = requestAnimationFrame(draw);
+          };
+          frame = requestAnimationFrame(draw);
+          const options = {capture:true, passive:true, signal:lifetime.signal};
+          for (const event of ['keydown','pointerdown','wheel','dragover','drop']) addEventListener(event,discard,options);
+          for (const event of ['animationend','animationcancel']) shell.addEventListener(event,e => {
+            if (e.animationName === 'boot-turn') discard();
+          }, options);
+        };
+        const release = (completed = false) => {
+          if (finished) return;
+          finished = true;
+          // A storage failure can render actionable recovery before the
+          // logo decode settles. Never strand it under the native panel.
+          if (!completed && (covered || !presented)) window.chrome?.webview?.postMessage('startup-shell-ready');
+          uncover();
+          clearTimeout(timeout);
+          blocked.forEach(type => removeEventListener(type, block, true));
+          if (completed && presented && shell.getAttribute('aria-busy') === 'true' &&
+              fold.naturalWidth && face.naturalWidth && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+            turnPage();
+          } else shell.remove();
+          root.inert = false;
+          delete window.__maloStartup;
+          if (completed) window.dispatchEvent(new Event('malo-startup-released'));
+          removeEventListener('error', resourceError, true);
+          removeEventListener('unhandledrejection', rejected);
+          window.chrome?.webview?.removeEventListener?.('message', nativeReady);
+        };
+        const failure = () => {
+          if (finished) return;
+          if (covered) {
+            uncover();
+            window.chrome.webview.postMessage('startup-shell-ready');
+          }
+          clearTimeout(timeout);
+          shell.dataset.stage = 'error'; shell.setAttribute('aria-busy', 'false');
+          label.textContent = text('界面加载失败，请重试。', 'The workspace could not load. Please retry.', '介面載入失敗，請重試。');
+          actions.hidden = retry.hidden = false;
+          dismiss.hidden = host?.host !== true;
+          wait.hidden = stop.hidden = true;
+          mark('error');
+        };
+        // Lazy editor imports handle their own failures. A preload hint can
+        // fail before the host releases a fully usable reading workspace.
+        const startupStyles = new Set(document.querySelectorAll('link[rel~="stylesheet"]'));
+        const resourceError = event => {
+          if (event.target instanceof HTMLScriptElement || startupStyles.has(event.target) || event instanceof ErrorEvent) failure();
+        };
+        const rejected = () => failure();
+        addEventListener('error', resourceError, true);
+        addEventListener('unhandledrejection', rejected);
+        const complete = () => {
+          if (finished || shell.dataset.stage === 'error') return;
+          mark('complete');
+          window.chrome?.webview?.postMessage('startup-complete');
+          release(true);
+        };
+        if (covered) entranceTimer = setTimeout(() => {
+          uncover();
+          if (workspaceReady) complete();
+          else if (presented) window.chrome.webview.postMessage('startup-shell-ready');
+        }, 1085 - elapsed);
+        window.__maloStartup = {
+          stage(stage, customLabel) {
+            if (finished || shell.dataset.stage === 'error') return;
+            if (shell.dataset.stage !== stage) { shell.setAttribute('aria-busy','true'); armTimeout(); }
+            shell.dataset.stage = stage;
+            target = Math.max(target, stage === 'library' ? .68 : .9);
+            if (covered) window.chrome.webview.postMessage(stage === 'library' ? 'startup-library' : 'startup-document');
+            if (presented) fill.style.transform = `scaleX(${target})`;
+            // Hydration also runs with no current document on the first launch.
+            label.textContent = customLabel || (stage === 'library' ? text('正在读取资料库…', 'Loading your library…', '正在讀取資料庫…') : text('正在准备工作区…', 'Preparing your workspace…', '正在準備工作區…'));
+            mark(stage);
+          },
+          complete() {
+            if (finished || workspaceReady) return;
+            workspaceReady = true;
+            if (covered) mark('workspace-ready');
+            else complete();
+          },
+          release
+        };
+        const nativeReady = event => {
+          if (event.data?.type === 'close-request') { release(); return; }
+          if (event.data?.type !== 'startup-native-ready' || host?.host !== true) return;
+          host.pending = false;
+          mark('native-ready'); window.dispatchEvent(new Event('startup-native-ready'));
+        };
+        if (host?.host === true) window.chrome?.webview?.addEventListener?.('message', nativeReady);
+        armTimeout();
+        mark('shell');
+        // Keep the native layer until the matching logo and first HTML frame are ready.
+        // Stage changes can advance the target meanwhile, without jumping backwards at handoff.
+        const present = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (finished) return;
+          presented = true;
+          if (host?.host === true && !covered) window.chrome.webview.postMessage('startup-shell-ready');
+          fill.style.transform = `scaleX(${target})`;
+        }));
+        Promise.allSettled([logo.decode(),fold.decode(),face.decode()]).then(present);
+      })();
+    </script>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

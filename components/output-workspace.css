@@ -1,0 +1,153 @@
+/* Output uses the bounds of the open paper. It leaves the frame, tab geometry
+   and reading scroll containers intact while the native modal owns commands. */
+dialog.task-dialog.export-dialog {
+  --output-well:#edf1ef;--output-control:#fff;--output-edge:#d7dfdc;--output-fill:#f1f4f3;
+  --output-button:#0d725e;--output-button-text:white;--output-dirty:#865722;
+  --output-book:0 0 0 1px #313f3d12,0 1px 3px #10231e14,0 6px 17px #2634310d;
+  --output-rule:var(--border);--op-pad:21px;
+  position:fixed;inset:var(--cap,8px) var(--inset,8px) var(--inset,8px) var(--sidebar,8px);
+  width:auto;height:auto;min-width:0;max-width:none;max-height:none;overflow:hidden;
+  border:0;border-radius:14px;box-shadow:none;outline:0;padding:0;margin:0;
+  background:var(--paper,var(--background));color:var(--foreground);
+  font:400 14px/1.5 var(--malo-ui,"Segoe UI",sans-serif);letter-spacing:0;
+  container:output / inline-size;
+}
+[data-theme=dark] dialog.task-dialog.export-dialog,.theme-dark dialog.task-dialog.export-dialog{
+  --output-well:#202022;--output-control:#2b2b2d;--output-edge:#464647;--output-fill:#252527;
+  --output-dirty:#edbd7d;--output-button:#dfbb86;--output-button-text:#211e19;
+  --output-book:0 1px 3px #1119,0 7px 18px #08090835;
+}
+dialog.task-dialog.export-dialog[open]{display:grid;grid-template-rows:54px minmax(0,1fr)}
+dialog.task-dialog.export-dialog::backdrop{background:transparent}
+.export-dialog :is(button,select,input){font:inherit;color:inherit;min-width:0}
+.export-dialog button{display:inline-flex;justify-content:center;align-items:center;min-height:32px;min-width:32px;gap:7px;padding:0 6px;border-radius:7px}
+.export-dialog button:disabled{opacity:.46}
+.export-dialog button:enabled:hover{background:var(--output-fill)}
+.output-titlebar,.output-pages>header,.output-turn,.output-magnify,.output-actions,.output-field,.export-document,.export-document>strong {display:flex;align-items:center}
+.output-titlebar{gap:12px;margin:0 17px;border-bottom:1px solid var(--output-rule);min-width:0}
+.output-titlebar>button,.output-titlebar>strong{flex:none}
+.output-titlebar>strong {display:flex;gap:15px;align-items:center;font-size:15px;color:var(--heading);font-weight:610}
+.output-titlebar>strong::before{content:"";height:17px;width:1px;margin-left:3px;background:var(--output-edge)}
+.output-range-summary{color:var(--muted-foreground);font-size:13.5px;margin-left:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.output-desk{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) 342px;min-height:0;min-width:0}
+.output-sections,.output-direction{min-width:0;border:none;margin:0;padding:0}
+.output-sections{display:none}
+.output-preview{grid-row:1/3;grid-column:1;overflow:hidden;min-height:0;min-width:0}
+.output-desk>.task-dialog-body.export-parameters{
+  grid-area:1/2;overflow:auto;position:relative;min-height:0;min-width:0;display:block;
+  padding:0 var(--op-pad) 24px;border-left:1px solid var(--output-rule);overscroll-behavior:contain;scrollbar-width:thin;
+}
+.export-dialog .output-group,.export-dialog .export-more{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;border-bottom:1px solid var(--output-rule);padding:22px 0}
+.export-dialog .output-group h3{font:610 15px/1.5 var(--malo-ui,sans-serif);letter-spacing:.01em;color:var(--heading);margin:0}
+.export-dialog .export-document{flex-wrap:wrap;gap:4px;justify-content:space-between;min-width:0;min-height:22px;line-height:1.55}
+.export-dialog .export-document>strong{min-width:0;max-width:100%;font-weight:480;gap:7px;color:var(--heading)}
+.export-dialog .export-document>strong span{min-width:0;overflow-wrap:anywhere}
+.export-dialog .export-document small{width:100%;font-size:13px;overflow-wrap:anywhere;color:var(--muted-foreground)}
+.export-document>.output-dirty{color:var(--output-dirty);font-size:13px;letter-spacing:.01em}
+.export-document>.output-clean,.export-dialog .output-help{color:var(--muted-foreground);font-size:13px;line-height:1.65}
+.export-dialog .output-field{justify-content:space-between;gap:8px;min-height:30px;color:var(--foreground);font-size:14px}
+.export-dialog .output-field>span:first-child{overflow-wrap:anywhere}
+.export-dialog .output-field>:last-child:not(.output-toggle){position:relative;flex:0 0 min(177px,65%);height:36px;min-width:0;display:flex;align-items:center}
+.export-dialog .output-field :is(select,input:not([type]),.output-number),
+.export-dialog .output-pages .output-turn input{
+  width:100%;height:100%;border-radius:7px;border:1px solid var(--output-edge);padding:0 10px;background:var(--paper);color:var(--heading);
+}
+.export-dialog .output-field select{appearance:none;padding-right:27px;text-overflow:ellipsis}
+.export-dialog .output-field select+svg,.output-magnify label>svg{width:15px;height:15px;position:absolute;right:8px;pointer-events:none}
+.export-dialog select option{background:var(--float-surface);color:var(--foreground)}
+.export-dialog .output-number{gap:6px}
+.export-dialog .output-number input{flex:1;width:0;min-width:0;height:100%;background:none;border:0;padding:0}
+.output-direction{border-radius:9px;background:var(--output-fill);padding:3px;gap:2px}
+.export-dialog .output-direction>button{flex:1;min-height:30px;gap:5px;padding:0 4px;color:var(--muted-foreground)}
+.export-dialog :is(.output-direction,.output-sections)>button[aria-pressed=true]{background:var(--output-control);color:var(--primary);font-weight:580;box-shadow:0 1px 4px #0e281720}
+.export-dialog .output-toggle{appearance:none;position:relative;border:0;outline-offset:3px;padding:0;margin:0;min-height:21px;flex:0 0 37px;height:21px;border-radius:20px;background:var(--muted-foreground)}
+.export-dialog .output-toggle:checked{background:var(--output-button)}
+.export-dialog .output-toggle::before{content:"";position:absolute;inset:3px auto auto 3px;width:15px;height:15px;background:var(--output-control);border-radius:50%;transition:transform 120ms var(--malo-page)}
+.export-dialog .output-toggle:checked::before{transform:translateX(16px)}
+.export-dialog .export-more{border:0;padding:17px 0 0}
+.export-dialog .export-more>button{justify-self:start;padding-left:0}
+.export-dialog .export-more>button svg,.export-dialog .output-actions svg,.export-dialog .export-range-note svg{width:16px;height:16px;flex:none}
+.export-dialog .output-details{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-top:14px;line-height:1.6}
+.export-dialog .output-details:empty{margin-top:0}
+.export-dialog .output-details p,.export-dialog .output-group p{margin:0;overflow-wrap:anywhere}
+.export-dialog .output-details button{min-height:32px;font-size:13px}
+.export-dialog .output-refresh{color:var(--primary);justify-self:start}
+.export-dialog .export-result,.export-dialog .export-range-note{display:flex;align-items:flex-start;gap:7px;padding:10px 12px;border-radius:8px;font:400 13px/1.6 var(--malo-ui);background:var(--output-fill);color:var(--foreground);margin:0}
+.export-dialog .export-range-note svg{margin-top:3px}
+.export-dialog .check-setting{display:flex;gap:8px;align-items:center;overflow-wrap:anywhere;font-size:13px}
+.export-dialog .check-setting input:not(:checked){background:var(--malo-disabled)}
+.export-dialog .check-setting input:disabled{opacity:.55;cursor:not-allowed}
+.export-dialog .output-actions{grid-area:2/2;gap:9px;padding:16px var(--op-pad) 15px;position:relative;border-left:1px solid var(--output-rule)}
+.output-actions::before {content:"";position:absolute;inset:0 var(--op-pad) auto;height:1px;background:var(--output-rule)}
+.export-dialog .output-actions>button{font-size:14px;font-weight:520;flex:1;border:1px solid var(--output-edge);min-height:39px;padding:0 6px;border-radius:8px;background:var(--paper);box-shadow:none}
+.export-dialog .output-actions>.output-commit{border:0;background:var(--output-button);color:var(--output-button-text)}
+.export-dialog .output-actions>.output-commit:enabled:hover{background:color-mix(in srgb,var(--output-button),var(--foreground) 10%)}
+.export-dialog .output-pages{height:100%;display:grid;grid-template-rows:49px minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.export-dialog .output-pages>header{padding:0 18px;gap:7px;justify-content:space-between;font-size:14px}
+.export-dialog .output-pages>header>strong{font-weight:600;color:var(--heading)}
+.output-turn,.output-magnify{font-variant-numeric:tabular-nums;gap:7px}
+.export-dialog .output-pages .output-turn input{width:40px;height:29px;padding:2px;text-align:center;background:color-mix(in srgb,var(--output-fill) 58%,var(--paper))}
+.output-turn span{color:var(--muted-foreground);min-width:12px;text-align:center}
+.output-magnify label{display:inline-flex;align-items:center;position:relative}
+.output-magnify label>svg{right:1px}
+.export-dialog .output-magnify select {width:73px;height:36px;appearance:none;border:0;background:none;padding:0 17px 0 2px;text-align:center}
+.output-page-scroll,.export-paper-preview{overflow:auto;overscroll-behavior:contain;background:var(--output-well);scrollbar-width:thin;scrollbar-color:var(--output-edge) transparent}
+.output-page-scroll{scrollbar-gutter:stable both-edges}
+.output-sheets{position:relative;min-width:100%}
+.output-white-sheet,.export-paper-sheet{background:#fff;color:#242d2b;box-shadow:var(--output-book)}
+.output-white-sheet{position:absolute;inset-inline:0;margin-inline:auto;display:grid;place-items:center;overflow:hidden}
+.output-white-sheet img{width:100%;height:100%;object-fit:fill}
+.output-preview-state,.export-paper-preview,.export-word-preview-column{height:100%;display:flex;flex-direction:column}
+.export-paper-preview{justify-content:center;align-items:center;gap:8px;padding:18px}
+.output-illustration{flex:1;width:100%;min-height:0;display:grid;place-items:center;container-type:size}
+.export-dialog .export-paper-sheet{position:relative;max-width:500px;overflow:hidden}
+.export-paper-sheet>div{position:absolute;display:flex;flex-direction:column;gap:.8em;overflow:hidden}
+.export-paper-sheet strong{font-size:1.2em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:none}
+.export-paper-sheet i{background:#e1e6e4;height:.18em;flex:none}
+.export-paper-sheet i:nth-child(4n){margin-bottom:.75em;width:67%}
+.export-paper-sheet small{position:absolute;bottom:2.5%;display:flex;justify-content:space-between;inset-inline:10%;font-size:10px}
+.export-paper-sheet small span{margin-left:auto}
+.output-preview-state,.export-paper-preview>p{color:var(--muted-foreground);font-size:13px;margin:0;text-align:center;justify-content:center}
+.export-word-preview-column>.docx-artifact-preview{flex:1;display:flex;flex-direction:column;min-height:0;background:none;border:0;border-radius:0;box-shadow:none}
+.export-word-preview-column>.docx-artifact-preview iframe{flex:1;min-height:0;height:auto}
+.output-source-copy{height:100%;overflow:auto;padding:clamp(16px,4cqw,42px) clamp(20px,6cqw,80px)}
+.output-source-copy h3{font-size:23px;overflow-wrap:anywhere;margin:0}
+.output-source-copy>p{color:var(--muted-foreground);font-size:13px}
+.output-source-copy pre{font:400 16px/1.8 var(--malo-ui);color:var(--paper-text);overflow-wrap:anywhere;white-space:pre-wrap}
+@container output (width < 826px){
+  .output-desk{grid-template-columns:minmax(0,1fr) 304px;--op-pad:14px}
+  .export-dialog .output-pages>header{padding:0 9px}
+  .export-dialog .output-pages>header>strong{display:none}
+  .export-dialog .output-group{gap:10px;padding:16px 0}
+}
+@container output (width < 695px){
+  .output-desk{grid-template-rows:40px minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+  .output-desk > .output-sections{display:flex;justify-self:center;gap:4px;align-items:center;padding:3px;background:var(--output-fill);margin-top:3px;border-radius:9px}
+  .output-desk > .output-sections button{min-height:30px;padding-inline:24px}
+  .output-desk > .output-preview,.output-desk > .task-dialog-body.export-parameters {grid-area:2/1;border-left:0}
+  .output-desk[data-word-tab=parameters]>.output-preview,.output-desk[data-word-tab=preview]>.export-parameters{display:none}
+  .export-dialog .output-actions{grid-area:3/1;border-left:0;padding-block:10px}
+  .output-titlebar{margin-inline:10px;gap:4px}
+  .output-titlebar>strong{gap:8px}
+  .output-range-summary{font-size:12px}
+}
+@container output (width < 400px){
+  .output-turn,.output-magnify{gap:1px}
+  .output-titlebar>strong{display:none}
+  .export-dialog .output-pages>header{padding-inline:5px}
+  .export-dialog .output-actions>button{padding-inline:2px;gap:3px;font-size:13px}
+}
+@media (height < 540px) {
+  dialog.task-dialog.export-dialog[open]{grid-template-rows:40px minmax(0,1fr)}
+  .export-dialog .output-actions{padding-block:7px}
+  .export-dialog .output-actions button{min-height:33px}
+  .export-dialog .output-group{padding-block:10px;gap:8px}
+  .export-dialog .output-pages{grid-template-rows:39px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.export-dialog .output-toggle::before{transition:none}}
+@media (forced-colors:active){
+  .export-dialog :is(.output-toggle,.check-setting input){appearance:auto}
+  .export-dialog .check-setting input::after{display:none}
+  .export-dialog .output-toggle::before{display:none}
+  .export-dialog button[aria-pressed=true]{outline:2px solid Highlight}
+}

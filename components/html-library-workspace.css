@@ -1,0 +1,22 @@
+.html-library-workspace { display: flex; flex-direction: column; height: 100%; min-width: 0; min-height: 0; }
+.html-library-content { flex: 1; min-width: 0; min-height: 0; }
+.html-library-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 8px; border-top: 1px solid var(--border); color: var(--paper-text); background: var(--background); }
+.html-library-actions p { width: 100%; margin: 4px; overflow-wrap: anywhere; }
+.html-resource-dialog label { display: grid; gap: 6px; margin-block: 12px; overflow-wrap: anywhere; }
+.html-resource-dialog input[type=file] { max-width: 100%; min-width: 0; }
+
+.malo-paper .html-library-workspace { flex: 1; height: auto; color: var(--paper-text); }
+.malo-paper .html-library-actions { padding: 4px 13px; border-block: 1px solid var(--border) 0; background: var(--paper); }
+.malo-paper .html-library-workspace .html-reader { background: var(--paper); }
+.malo-paper .html-library-workspace .html-reader-notice {
+  margin: 6px 13px; padding: 4px 8px; border: 0; color: var(--muted-foreground);
+  font: 400 13px/1.55 var(--malo-ui); background: var(--paper); overflow-wrap: anywhere;
+}
+.malo-paper .html-library-workspace .html-reader-notice[open] { background: var(--muted); }
+.malo-paper .html-library-content > p[role=alert] { max-height: 100%; padding: 12px 24px; overflow: auto; }
+.malo-paper .html-library-content > p[role=alert] button { display: flex; margin-top: 8px; }
+.malo-paper .html-library-workspace .html-reader-body {
+  padding: clamp(16px, 3.2vw, 44px) clamp(20px, 6vw, 64px) 44px;
+  max-width: min(100%, calc(var(--content-width, 740px) + 2 * clamp(20px, 6vw, 64px)));
+  letter-spacing: .012em;
+}

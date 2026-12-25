@@ -1,0 +1,19 @@
+.annotation-collection { display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere; }
+.annotation-collection p { margin: 0; }
+.annotation-collection label { display: flex; flex-direction: column; gap: 4px; }
+.annotation-collection .annotation-select { flex-direction: row; align-items: center; }
+.annotation-collection :is(input[type=search],input:not([type]),select) {
+  width: 100%; min-width: 0; padding: 7px 8px; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--background); color: var(--foreground); font: inherit;
+}
+.annotation-collection option { background: var(--background); color: var(--foreground); }
+.annotation-collection-documents { list-style: none; margin: 0; padding: 0; }
+.annotation-collection-documents li { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.annotation-collection-documents span { min-width: 0; overflow-wrap: anywhere; }
+.annotation-collection .annotation-card h3 { font-size: 14px; margin: 0; }
+.annotation-collection blockquote { margin: 7px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.annotation-collection-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0; background: var(--background); }
+/* Pin only the output row. Two sticky rows at the same inset overlap after scrolling. */
+.annotation-collection-actions + .annotation-collection-actions { position: sticky; top: 0; z-index: 1; }
+.annotation-collection output { font-size: 12px; line-height: 1.5; }
+.annotation-collection-notice { flex-basis: 100%; }

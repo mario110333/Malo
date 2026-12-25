@@ -1,0 +1,30 @@
+.structured-ai-scope {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.structured-ai-scope small {
+  color: var(--muted-foreground);
+}
+.structured-ai-scope label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+}
+
+.visual-inline-math,.reader-math-object { display:inline-block; position:relative; vertical-align:baseline; max-width:100% }
+.visual-inline-math > button { display:inline-flex; margin:0 2px; vertical-align:middle }
+
+@media (hover:hover) and (pointer:fine) {
+  .markdown-body :is(.reader-tool,[data-reader-tool="special-editor"]) { opacity:0; pointer-events:none }
+  .markdown-body :is(.reader-math-object,.visual-inline-math) > .reader-tool {position:absolute; bottom:100%; left:0; margin:0; z-index:2; background:var(--card); box-shadow:0 2px 5px var(--border)}
+  .markdown-body .math-block .reader-math-object > .reader-tool {bottom:auto; top:0; left:auto; right:0}
+  .markdown-body .visual-inline-math > [data-reader-tool="special-editor"] {left:32px; white-space:nowrap}
+  .markdown-body :is(pre,.table-wrap,.mermaid-block,.math-block,.preserved-markdown,.reader-math-object,.visual-inline-math):is(:hover,:focus-within) > :is(.reader-tool,[data-reader-tool="special-editor"]),
+  .markdown-body :is(.katex,.katex-display,.math-error):hover + .reader-object-menu,
+  .markdown-body .preserved-markdown :is(p,li):hover > .reader-object-menu,
+  .markdown-body .reader-tool:is(:hover,:focus-visible),
+  .markdown-body [data-reader-tool="special-editor"]:focus-visible { opacity:1; pointer-events:auto }
+}

@@ -1,0 +1,40 @@
+/* 04-02. Keep the switch on the right. A narrow row moves the two controls
+   into this same menu. Cascades still use the native popover focus chain. */
+.reader-shell .malo-tools .malo-link-mode .action-menu-popup[popover] {
+  padding:5px;width:195px;min-width:0;max-width:calc(100vw - 16px);
+  max-height:calc(100vh - 16px);border-radius:13px;
+  text-align:left;white-space:normal;color:var(--heading);letter-spacing:0;
+  font:400 14.2px/1.44 var(--malo-ui);
+}
+.reader-shell .malo-tools .malo-link-mode[data-compact=true]>.action-menu>.action-menu-popup {width:226px;}
+.reader-shell .malo-tools .malo-link-mode .action-menu-popup:lang(en) {width:244px;}
+.reader-shell .malo-tools .malo-link-mode .menu-command {
+  padding:6px 10px;min-height:35px;gap:9px;font:inherit;color:inherit;
+}
+.reader-shell .malo-tools .malo-link-mode .menu-command-label {gap:9px;overflow-wrap:anywhere;}
+.reader-shell .malo-tools .malo-link-mode .menu-command-label::before {display:none;}
+.reader-shell .malo-tools .malo-link-mode .exit-compare .menu-command-label::before {
+  content:"";display:block;width:16px;flex:none;
+}
+.reader-shell .malo-tools .malo-link-mode .menu-command-check {
+  order:-1;width:16px;flex:none;color:var(--primary);font-size:15px;
+}
+.reader-shell .malo-tools .malo-link-mode .menu-command-label>small {
+  margin-left:auto;color:var(--muted-foreground);font-size:13px;white-space:nowrap;
+}
+.malo-link-mode .menu-command-label>small+.cascading-menu-arrow {margin-left:0;}
+.malo-link-mode .menu-command-label>.malo-art {width:16px;flex:none;}
+.reader-shell .malo-link-mode .action-menu-popup hr {
+  border:none;background:var(--border);height:1px;margin:5px 10px;
+}
+.reader-shell .malo-tools .malo-link-mode .menu-command[aria-checked=true],
+.reader-shell .malo-tools .malo-link-mode .action-menu>button[aria-expanded=true] {
+  color:var(--primary);background:var(--accent);
+}
+.reader-shell .malo-tools .malo-link-mode .menu-command:is(:focus-visible,:hover):not([aria-disabled=true]) {
+  background:var(--secondary);
+}
+.reader-shell .malo-tools .malo-link-mode .menu-command[aria-disabled=true] {color:var(--muted-foreground);}
+@media (forced-colors:active) {
+  .malo-link-mode .menu-command[aria-checked=true] {outline:1px solid Highlight;}
+}

@@ -1,0 +1,10 @@
+.epub-reader-navigation { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--border); color: var(--paper-text); background: var(--background); font-size: 13px; }
+.epub-reader-navigation select { flex: 1; min-width: 0; max-width: 100%; padding: 4px 6px; border: 1px solid var(--border); border-radius: var(--radius-control, 8px); font: inherit; color: inherit; background: var(--background); }
+.epub-reader-navigation select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.malo-paper .epub-reader-navigation { background: var(--paper); font-size: 14px; gap: 4px; }
+.malo-paper .epub-reader-navigation select { background: var(--paper); height: 32px; border-radius: 7px; }
+.malo-paper .epub-reader-navigation > button { display: grid; place-items: center; color: var(--foreground); min-width: 32px; min-height: 32px; }
+.malo-paper .epub-reader-navigation > button:disabled { opacity: .4; }
+.malo-paper .epub-reader .html-reader-notice[role=alert] { overflow: auto; }
+.malo-paper .epub-reader .html-reader-notice[role=alert] button { color: var(--primary); text-decoration: underline; padding: 6px; }

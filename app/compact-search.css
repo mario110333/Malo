@@ -1,0 +1,758 @@
+/* Unified search: inline on wide toolbars, anchored below narrow toolbars. */
+.cm-workspace-find {
+  background: var(--find-hit);
+  border-radius: 3px;
+}
+/* A match can wrap a syntax token, or share its span with a link. */
+.reader-shell .malo-paper .cm-editor .cm-content .cm-workspace-find,
+.reader-shell .malo-paper .cm-editor .cm-content .cm-workspace-find * {
+  color: var(--selection-foreground);
+}
+.cm-workspace-find-current {
+  background: var(--find-current);
+}
+.editor-command-container[hidden] {
+  display: none;
+}
+.library-content-search .task-dialog-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.library-content-search .task-dialog-head h2 svg {
+  width: 18px;
+  height: 18px;
+}
+.compact-find {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 520px;
+  width: 520px;
+  min-width: 0;
+  height: 32px;
+  gap: 2px;
+  color: var(--muted-foreground);
+}
+.compact-find[data-expanded='false'],
+.compact-find[data-floating='true'] {
+  width: 32px;
+  flex: 0 0 32px;
+}
+.compact-find-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  gap: 2px;
+}
+.compact-find[data-expanded='false']:has(.find-return),
+.compact-find[data-floating='true']:has(.find-return) {
+  width: auto;
+  flex: 0 0 auto;
+}
+.compact-find-content[hidden],
+.reader-shell .compact-find button[hidden] {
+  display: none;
+}
+.find-object-coverage {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 39;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 6px 10px;
+  border: 1px solid var(--float-border);
+  border-radius: 8px;
+  background: var(--float-surface);
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.compact-find[data-floating='true'] .compact-find-content {
+  position: fixed;
+  left: var(--find-float-left, 12px);
+  top: var(--find-float-top, 95px);
+  width: var(--find-float-width, min(520px, calc(100vw - 24px)));
+  height: auto;
+  min-height: 48px;
+  max-height: var(--find-float-height, calc(100dvh - 110px));
+  padding: 7px;
+  border: 1px solid var(--float-border);
+  border-radius: 11px;
+  background: var(--float-surface);
+  box-shadow: var(--float-shadow);
+  z-index: 40;
+}
+.compact-find-field,
+.library-find-field {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--glass);
+}
+.compact-find-field {
+  gap: 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.compact-find-query {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--glass);
+}
+.compact-find-query:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+.reader-shell .compact-find button,
+.reader-shell .library-find-row > .find-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 7px;
+  gap: 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.reader-shell .compact-find .find-scope {
+  min-width: 74px;
+  padding: 0 10px;
+  color: var(--primary);
+}
+.compact-find .find-scope svg {
+  width: 12px;
+  height: 12px;
+}
+.compact-find-field input,
+.library-find-field input {
+  flex: 1 1 auto;
+  min-width: 40px;
+  width: 0;
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--foreground);
+  outline: none;
+  font-size: 13px;
+}
+.library-find-field:focus-within {
+  border-color: var(--primary);
+}
+.compact-find-field input {
+  border-left: 0;
+}
+.compact-find-field input:focus-visible,
+.library-find-field input:focus-visible {
+  outline: none;
+}
+.reader-shell .compact-find-query .find-clear {
+  height: 28px;
+  min-height: 28px;
+  margin-right: 1px;
+}
+.reader-shell .compact-find .find-count {
+  min-width: 53px;
+  font-variant-numeric: tabular-nums;
+}
+.reader-shell .compact-find .find-count[data-dual='true'] {
+  min-width: 84px;
+}
+.reader-shell .compact-find .find-icon,
+.reader-shell .library-find-row > .find-icon {
+  width: 32px;
+  min-width: 32px;
+  padding: 0;
+}
+.compact-find .find-icon svg,
+.library-find-row > .find-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.6;
+}
+.reader-shell .compact-find .find-replace-entry {
+  padding-inline: 8px;
+}
+.reader-shell .compact-find button[aria-expanded='true'],
+.reader-shell .library-find-row > .find-icon[aria-expanded='true'],
+.reader-shell .compact-find button[data-active='true'] {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.compact-find button:disabled {
+  opacity: 0.4;
+}
+.compact-find .find-status {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  max-width: min(415px, calc(100vw - 24px));
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--float-surface);
+  box-shadow: var(--float-shadow);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.7;
+  z-index: 40;
+}
+.floating-panel.find-menu {
+  border-color: var(--border);
+  border-radius: 11px;
+  background: var(--float-surface);
+  font-size: 13px;
+}
+.find-menu .floating-panel-content {
+  padding: 6px;
+}
+.find-menu .floating-panel-head-compact {
+  display: none;
+}
+.reader-shell .find-menu .floating-panel-content button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 12px;
+  gap: 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+.reader-shell .find-menu .floating-panel-content button:hover,
+.reader-shell .find-menu .floating-panel-content button[aria-current='true'] {
+  background: var(--accent);
+}
+.find-option-tick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+}
+.find-option-tick svg {
+  width: 15px;
+  height: 15px;
+}
+.find-menu-label {
+  padding: 7px 9px 9px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.find-menu hr {
+  height: 1px;
+  margin: 5px 7px;
+  border: 0;
+  background: var(--border);
+}
+.find-menu small {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.find-context-results .floating-panel-content {
+  padding: 9px;
+}
+.find-result-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px 7px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.reader-shell .find-context-results .floating-panel-content button {
+  display: grid;
+  height: auto;
+  min-height: 57px;
+  padding: 10px 11px;
+  gap: 3px;
+  white-space: normal;
+  line-height: 1.7;
+}
+.find-context-results button > small {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.find-context-results button > span {
+  overflow-wrap: anywhere;
+}
+.find-replace-menu .floating-panel-content {
+  padding: 13px 14px;
+}
+.find-replace-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.find-replace-head strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.find-replace-menu label {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding-left: 11px;
+  gap: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--glass);
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.find-replace-menu label input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 13px;
+}
+.find-replace-menu .replace-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.find-replace-menu .replace-actions > span { margin-right:auto; color:var(--muted-foreground); font-size:12px; }
+.reader-shell .find-replace-menu .replace-actions button {
+  width: auto;
+  min-height: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  font-size: 12px;
+}
+.find-replace-menu output {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.editor-host,
+.compare-source-editor {
+  position: relative;
+}
+.editor-host,
+.compare-source-editor,
+.mode-split > .read-viewport,
+.compare-source-layout > .read-viewport {
+  flex-direction: column;
+}
+/* Keep the label outside the scrollport so the gutter and text move together. */
+.preview-object-head {
+  flex: none;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 30px;
+  padding: 0 16px;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  pointer-events: none;
+}
+.preview-object-head > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.preview-object-head + .reader-scroll {
+  padding-top: calc(10px + var(--anchor-space, 0px));
+}
+.library-content-search.task-dialog {
+  width: min(850px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 110px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--float-surface);
+}
+.library-content-search .task-dialog-head {
+  display: flex;
+  align-items: center;
+  padding: 19px 24px 0;
+  margin-bottom: 17px;
+  gap: 12px;
+}
+.library-content-search .task-dialog-head h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.library-content-search .task-dialog-body {
+  padding: 0 24px 14px;
+  overflow: auto;
+}
+.library-content-search .task-dialog-actions {
+  display: none;
+}
+.library-find-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.library-find-row > output {
+  flex: none;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.library-find-field {
+  height: 38px;
+}
+.library-find-field > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: 12px;
+  color: var(--muted-foreground);
+}
+.library-find-field input {
+  height: 36px;
+  border-left: 0;
+}
+.library-find-object {
+  height: 36px;
+  padding: 0 10px;
+  border-left: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 12px;
+}
+.library-find-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0 17px;
+  color: var(--muted-foreground);
+}
+.library-find-filters select,
+.library-find-filters button {
+  min-width: 0;
+  max-width: 200px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--glass);
+  font-size: 12px;
+}
+.library-find-filters > output {
+  margin-left: auto;
+  font-size: 12px;
+}
+.library-find-results section {
+  padding: 16px 1px 17px;
+  border-top: 1px solid var(--border);
+}
+.library-find-results h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.library-find-results h3 > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+}
+.library-find-results h3 small {
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--primary);
+  background: var(--accent);
+  font-size: 11px;
+}
+.library-result-path {
+  margin: 5px 0 13px 23px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.library-find-results section > button {
+  display: flex;
+  align-items: baseline;
+  width: calc(100% - 23px);
+  min-height: 30px;
+  margin: 0 0 9px 23px;
+  padding: 0;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.library-find-results section > button small {
+  flex: none;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.library-find-results section > button span {
+  overflow-wrap: anywhere;
+}
+.library-find-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+@container malo-window (max-width: 720px) {
+  .reader-shell .compact-find .find-scope {
+    min-width: 44px;
+    padding: 0 6px;
+    gap: 3px;
+  }
+  .compact-find-field input {
+    min-width: 16px;
+    padding: 0 7px;
+  }
+  .reader-shell .compact-find .find-count {
+    min-width: 36px;
+    padding: 0 4px;
+  }
+  .reader-shell .compact-find .find-icon {
+    min-width: 30px;
+    width: 30px;
+  }
+  .reader-shell .compact-find .find-replace-entry {
+    padding-inline: 5px;
+  }
+  .library-content-search.task-dialog {
+    max-height: calc(100dvh - 24px);
+  }
+  .library-content-search .task-dialog-head {
+    padding: 16px 16px 0;
+  }
+  .library-content-search .task-dialog-body {
+    padding-inline: 16px;
+  }
+  .library-find-results section > button {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .library-find-bottom {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .compact-find *,
+  .find-menu * {
+    transition: none;
+  }
+}
+@container malo-window (max-width: 420px) {
+  .compact-find[data-floating='true'] .compact-find-content {
+    flex-wrap: wrap;
+    overflow: auto;
+  }
+  .compact-find[data-floating='true'] .compact-find-field {
+    flex-basis: 100%;
+  }
+  .compact-find[data-floating='true'] .find-count {
+    margin-right: auto;
+  }
+}
+@media (forced-colors: active) {
+  .compact-find-query,
+  .library-find-field,
+  .find-menu {
+    border-color: CanvasText;
+  }
+  .find-option-tick {
+    color: CanvasText;
+  }
+}
+.compare-source-editor .cm-scroller {
+  padding-top: 10px;
+}
+.find-snippet mark {
+  color: var(--selection-foreground);
+  background: var(--find-hit);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.find-snippet { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.find-context-results button[aria-current='true'] .find-snippet mark {
+  background: var(--find-current);
+}
+.library-find-results .library-result-items > button {
+  display: flex;
+  width: calc(100% - 23px);
+  align-items: baseline;
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 9px 23px;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.library-result-items > button small {
+  flex: none;
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.library-result-items > button .find-snippet {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.library-result-items > button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+@container malo-window (max-width: 720px) {
+  .library-find-results .library-result-items > button {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+.reader-shell .find-load-more {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  justify-content: center;
+}
+.library-read-status,
+.library-read-failure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 8px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.library-read-status button {
+  margin-left: auto;
+}
+.reader-shell .compact-find .find-status button svg {
+  width: 14px;
+  height: 14px;
+}
+.reader-shell .compact-find[hidden] {
+  display: none;
+}
+.library-content-search.task-dialog {
+  height: min(642px, calc(100dvh - 110px));
+  top: max(47px, min(17dvh, calc(100dvh - min(642px, 100dvh - 110px) - 24px)));
+  bottom: auto;
+  display: none;
+  margin: 0 auto;
+}
+.library-content-search.task-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.library-content-search::backdrop {
+  background: #00000030;
+}
+.library-content-search .task-dialog-head {
+  flex: none;
+}
+.library-content-search .task-dialog-head .library-find-return {
+  width: auto;
+  height: 32px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.library-content-search .task-dialog-head h2 {
+  min-width: 0;
+}
+.library-content-search .task-dialog-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.library-find-row,
+.library-find-filters,
+.library-find-bottom {
+  flex: none;
+}
+.library-find-results {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.library-find-results h3 {
+  justify-content: flex-start;
+}
+.library-find-results h3 > span {
+  margin-left: auto;
+}
+.library-find-results h3 > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.reader-shell .library-find-object {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex: none;
+}

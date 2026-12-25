@@ -1,0 +1,26 @@
+.settings-ai-session[hidden] {
+  display: none;
+}
+
+.settings-ai-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  margin: 0 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--muted);
+}
+
+.settings-ai-tabs button[aria-pressed='true'] {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 1px 3px var(--border);
+}
+
+.ai-settings-close .task-dialog-body p {
+  margin: 0;
+}

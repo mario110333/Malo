@@ -1,0 +1,5 @@
+.plain-version-history .task-dialog-body { display: flex; flex-direction: column; gap: 14px; }
+.plain-version-history .setting-help { margin: 0; }
+.plain-history-select { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.plain-history-select select { max-width: 100%; min-width: 0; }
+.plain-history-source { color: var(--muted-foreground); font-size: 12px; overflow-wrap: anywhere; }

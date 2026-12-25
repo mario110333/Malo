@@ -1,0 +1,167 @@
+.ai-tool-settings {
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+  max-width: 42rem;
+  min-width: 0;
+}
+
+.ai-tool-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@container (min-width: 520px) {
+  .ai-tool-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ai-tool-list li {
+  min-width: 0;
+}
+
+.ai-tool-list .ai-tool-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 52px;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: start;
+  white-space: normal;
+}
+
+.settings-page .ai-tool-list .ai-tool-row:focus-visible {
+  outline-offset: -2px;
+}
+
+.ai-tool-row-copy {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ai-tool-card-icon {
+  color: var(--muted-foreground);
+}
+
+.ai-tool-row-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.ai-tool-row small,
+.ai-tool-feedback {
+  color: var(--muted-foreground);
+}
+
+.ai-tool-draft-label {
+  flex: none;
+}
+
+.ai-tool-group-head,
+.ai-tool-actions,
+.ai-tool-undo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.ai-tool-group-head {
+  margin-bottom: 8px;
+}
+
+.ai-tool-group-head h4,
+.settings-page .general-settings .ai-tool-group-head h4 {
+  margin: 0;
+}
+
+.ai-tool-undo {
+  margin: 0 0 8px;
+  padding: 4px 8px 4px 10px;
+  border-radius: 6px;
+  background: var(--muted);
+}
+
+.ai-tool-undo output {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ai-tool-detail-head button {
+  margin-inline-start: -6px;
+}
+
+.ai-tool-detail-head h4,
+.settings-page .general-settings .ai-tool-detail-head h4 {
+  margin: 8px 0 0;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.ai-tool-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ai-tool-field :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  box-sizing: border-box;
+  scroll-margin-block: 76px 45px;
+}
+
+.ai-tool-field textarea {
+  min-height: 7em;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.ai-tool-field textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.ai-tool-field p {
+  margin: 0;
+}
+
+.ai-tool-settings [role='alert'] {
+  color: var(--destructive);
+}
+
+.ai-tool-actions {
+  justify-content: flex-end;
+}
+
+.settings-page .ai-tool-actions {
+  position: sticky;
+  bottom: 0;
+  border-block-start: 1px solid var(--border);
+  padding-block: 7px;
+  background: var(--float-surface, var(--card));
+}

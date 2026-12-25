@@ -1,0 +1,12 @@
+.file-comparison-diff-nav { display: flex; flex: none; align-items: center; flex-wrap: wrap; gap: 8px; }
+.file-comparison-diff-nav output { min-width: 5em; color: var(--muted-foreground); font-size: 12px; text-align: center; }
+.file-comparison-diff-limit { margin: 0; color: var(--muted-foreground); font-size: 12px; }
+.file-comparison .comparison-difference { color: var(--danger); background: var(--danger-surface); }
+.file-comparison .comparison-difference[data-side=disk] { color: var(--success); background: color-mix(in srgb, var(--success) 14%, var(--secondary)); }
+.file-comparison .comparison-difference[data-empty] { display: inline-block; min-width: .5em; height: 1em; border-bottom: 2px solid currentColor; }
+.file-comparison .comparison-difference[data-active] { outline: 2px solid var(--primary); outline-offset: 1px; }
+.comparison-reader.file-text-comparison { display: flex; flex-direction: column; flex: none; gap: 6px; min-width: 0; }
+.file-comparison .file-text-comparison .comparison-columns { gap: 0; }
+.file-comparison .file-text-comparison .compare-pane { padding: 0 12px; background: var(--paper); }
+.file-comparison .file-text-comparison .document-header { position: static; margin: 0; min-height: 36px; }
+.file-comparison .file-text-comparison :is(.comparison-lines, textarea) { margin-block-start: 0; }

@@ -1,0 +1,154 @@
+/* Multilingual reading families, independent of interface locale. */
+.reader-shell.font-sans .markdown-body {
+  --reading-western: 'Noto Sans Variable';
+  --reading-cjk: 'Noto Sans SC Variable';
+  --reading-fallback:
+    'Noto Sans JP Variable', 'Noto Sans KR Variable', 'Noto Sans TC Variable',
+    'Noto Sans Arabic Variable', 'Noto Sans Hebrew Variable',
+    'Noto Sans Devanagari Variable', 'Noto Sans Thai Variable';
+  font-family:
+    var(--reading-cjk), var(--reading-western), var(--reading-fallback),
+    sans-serif;
+}
+/* The approved reading sample uses the locally installed regular SC face.
+   Keep our offline variable face for every user-selected weight, including
+   machines where the OS only provides regular and bold. */
+.reader-shell.font-sans[data-reading-weight="400"] .markdown-body {
+  --reading-cjk:'Noto Sans SC','Noto Sans SC Variable';
+}
+.reader-shell.font-sans .markdown-body [lang='ja'] {
+  font-family:
+    'Noto Sans Variable', 'Noto Sans JP Variable', 'Noto Sans JP Variable',
+    'Noto Sans KR Variable', 'Noto Sans TC Variable',
+    'Noto Sans Arabic Variable', 'Noto Sans Hebrew Variable',
+    'Noto Sans Devanagari Variable', 'Noto Sans Thai Variable',
+    'Noto Sans SC Variable', sans-serif;
+}
+.reader-shell.font-sans .markdown-body [lang='ko'] {
+  font-family:
+    'Noto Sans Variable', 'Noto Sans KR Variable', 'Noto Sans JP Variable',
+    'Noto Sans KR Variable', 'Noto Sans TC Variable',
+    'Noto Sans Arabic Variable', 'Noto Sans Hebrew Variable',
+    'Noto Sans Devanagari Variable', 'Noto Sans Thai Variable',
+    'Noto Sans SC Variable', sans-serif;
+}
+.reader-shell.font-sans .markdown-body [lang='zh-Hant'] {
+  font-family:
+    'Noto Sans Variable', 'Noto Sans TC Variable', 'Noto Sans JP Variable',
+    'Noto Sans KR Variable', 'Noto Sans TC Variable',
+    'Noto Sans Arabic Variable', 'Noto Sans Hebrew Variable',
+    'Noto Sans Devanagari Variable', 'Noto Sans Thai Variable',
+    'Noto Sans SC Variable', sans-serif;
+}
+.reader-shell.font-serif .markdown-body {
+  --reading-western: 'Noto Serif Variable';
+  --reading-cjk: 'Noto Serif SC Variable';
+  --reading-fallback:
+    'Noto Serif JP Variable', 'Noto Serif KR Variable',
+    'Noto Serif TC Variable', 'Noto Naskh Arabic Variable',
+    'Noto Serif Hebrew Variable', 'Noto Serif Devanagari Variable',
+    'Noto Serif Thai Variable';
+  font-family:
+    var(--reading-western), var(--reading-cjk), var(--reading-fallback), serif;
+}
+.reader-shell.font-serif .markdown-body [lang='ja'] {
+  font-family:
+    'Noto Serif Variable', 'Noto Serif JP Variable', 'Noto Serif JP Variable',
+    'Noto Serif KR Variable', 'Noto Serif TC Variable',
+    'Noto Naskh Arabic Variable', 'Noto Serif Hebrew Variable',
+    'Noto Serif Devanagari Variable', 'Noto Serif Thai Variable',
+    'Noto Serif SC Variable', serif;
+}
+.reader-shell.font-serif .markdown-body [lang='ko'] {
+  font-family:
+    'Noto Serif Variable', 'Noto Serif KR Variable', 'Noto Serif JP Variable',
+    'Noto Serif KR Variable', 'Noto Serif TC Variable',
+    'Noto Naskh Arabic Variable', 'Noto Serif Hebrew Variable',
+    'Noto Serif Devanagari Variable', 'Noto Serif Thai Variable',
+    'Noto Serif SC Variable', serif;
+}
+.reader-shell.font-serif .markdown-body [lang='zh-Hant'] {
+  font-family:
+    'Noto Serif Variable', 'Noto Serif TC Variable', 'Noto Serif JP Variable',
+    'Noto Serif KR Variable', 'Noto Serif TC Variable',
+    'Noto Naskh Arabic Variable', 'Noto Serif Hebrew Variable',
+    'Noto Serif Devanagari Variable', 'Noto Serif Thai Variable',
+    'Noto Serif SC Variable', serif;
+}
+.reader-shell.font-kai .markdown-body {
+  font-family:
+    KaiTi, STKaiti, 'Kaiti SC', 'Noto Serif Variable', 'Noto Serif SC Variable',
+    'Noto Serif JP Variable', 'Noto Serif KR Variable',
+    'Noto Naskh Arabic Variable', 'Noto Serif Hebrew Variable',
+    'Noto Serif Devanagari Variable', 'Noto Serif Thai Variable', serif;
+}
+.reader-shell.font-fangsong .markdown-body {
+  font-family:
+    FangSong, STFangsong, 'Noto Serif Variable', 'Noto Serif SC Variable',
+    'Noto Serif JP Variable', 'Noto Serif KR Variable',
+    'Noto Naskh Arabic Variable', 'Noto Serif Hebrew Variable',
+    'Noto Serif Devanagari Variable', 'Noto Serif Thai Variable', serif;
+}
+.reader-shell.font-smiley .markdown-body {
+  font-family:
+    'Smiley Sans', 'Noto Sans Variable', 'Noto Sans SC Variable',
+    'Noto Sans JP Variable', 'Noto Sans KR Variable',
+    'Noto Sans Arabic Variable', 'Noto Sans Hebrew Variable',
+    'Noto Sans Devanagari Variable', 'Noto Sans Thai Variable', sans-serif;
+}
+.reader-shell.font-kai .markdown-body strong,
+.reader-shell.font-fangsong .markdown-body strong {
+  font-weight: 400;
+  color: var(--primary);
+}
+.markdown-body [dir='auto'] {
+  text-align: start;
+}
+
+.reader-shell.font-sans .markdown-body [lang='ar'] {
+  font-family:
+    'Noto Sans Arabic Variable', var(--reading-western), var(--reading-cjk),
+    var(--reading-fallback), sans-serif;
+}
+
+.reader-shell.font-sans .markdown-body [lang='he'] {
+  font-family:
+    'Noto Sans Hebrew Variable', var(--reading-western), var(--reading-cjk),
+    var(--reading-fallback), sans-serif;
+}
+
+.reader-shell.font-sans .markdown-body [lang='hi'] {
+  font-family:
+    'Noto Sans Devanagari Variable', var(--reading-western), var(--reading-cjk),
+    var(--reading-fallback), sans-serif;
+}
+
+.reader-shell.font-sans .markdown-body [lang='th'] {
+  font-family:
+    'Noto Sans Thai Variable', var(--reading-western), var(--reading-cjk),
+    var(--reading-fallback), sans-serif;
+}
+
+.reader-shell.font-serif .markdown-body [lang='ar'] {
+  font-family:
+    'Noto Naskh Arabic Variable', var(--reading-western), var(--reading-cjk),
+    var(--reading-fallback), serif;
+}
+
+.reader-shell.font-serif .markdown-body [lang='he'] {
+  font-family:
+    'Noto Serif Hebrew Variable', var(--reading-western), var(--reading-cjk),
+    var(--reading-fallback), serif;
+}
+
+.reader-shell.font-serif .markdown-body [lang='hi'] {
+  font-family:
+    'Noto Serif Devanagari Variable', var(--reading-western),
+    var(--reading-cjk), var(--reading-fallback), serif;
+}
+
+.reader-shell.font-serif .markdown-body [lang='th'] {
+  font-family:
+    'Noto Serif Thai Variable', var(--reading-western), var(--reading-cjk),
+    var(--reading-fallback), serif;
+}

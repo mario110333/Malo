@@ -1,0 +1,58 @@
+/* Keep read/edit geometry aligned without removing editor caret helpers. */
+.visual-document .ProseMirror :is(p, h1, h2, h3, h4, h5, h6) >
+  :is(img:not(.ProseMirror-separator), a:has(> img)) + img.ProseMirror-separator {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.visual-document .ProseMirror :is(p, h1, h2, h3, h4, h5, h6) >
+  :is(img:not(.ProseMirror-separator), a:has(> img)) + img.ProseMirror-separator + br.ProseMirror-trailingBreak,
+.visual-document .ProseMirror :is(p, h1, h2, h3, h4, h5, h6) >
+  :is(img:not(.ProseMirror-separator), a:has(> img)) + br.ProseMirror-trailingBreak {
+  display: none;
+}
+.visual-document .ProseMirror pre {
+  white-space: pre;
+}
+.visual-document .preserved-markdown {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  white-space: normal;
+}
+.visual-document .preserved-markdown > div {
+  display: contents;
+}
+.visual-document .preserved-markdown > button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+}
+.visual-document .preserved-markdown:hover > button,
+.visual-document .preserved-markdown:focus-within > button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Keep the complete editable tree. Only offscreen block layout is deferred by
+   the browser, as in the existing long-document reading surface. Focus,
+   selection, scrolling and explicit geometry reads reveal the requested block. */
+.large-visual-document .ProseMirror > :is(p, ul, ol, blockquote, pre, .preserved-markdown, .visual-table-block) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+
+@media print {
+  .large-visual-document .ProseMirror > :is(p, ul, ol, blockquote, pre, .preserved-markdown, .visual-table-block) {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+}
+

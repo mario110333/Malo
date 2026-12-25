@@ -1,0 +1,74 @@
+.reader-shell .malo-outline-panel {font:400 15px/1.48 var(--malo-ui);border-radius:14px;}
+.reader-shell .malo-outline-panel .floating-panel-head {
+  display:flex;align-items:center;padding:9px 10px 9px 18px;gap:4px;
+  border:none;flex:none;min-height:58px;
+}
+.reader-shell .malo-outline-panel h2>span[aria-hidden] {display:flex;align-items:center;gap:10px;color:var(--heading);}
+.reader-shell .malo-outline-panel h2 .malo-icon {color:var(--primary);}
+@media (hover:hover) {
+  .malo-outline-panel:not(:hover,:focus-within,:has(:popover-open)) .malo-chapter-menu {opacity:0;}
+}
+.reader-shell .malo-outline-panel .floating-panel-head>div:first-child {min-width:0;flex:1;}
+.reader-shell .malo-outline-panel .floating-panel-head h2 {
+  font-size:16px;letter-spacing:0;font-weight:550;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.reader-shell .malo-outline-panel .floating-panel-head .malo-chapter-menu {flex:none;}
+.reader-shell .malo-outline-panel .floating-panel-head .malo-chapter-menu>button {padding:0;gap:0;}
+.reader-shell .malo-outline-panel :is(.floating-panel-content,.context-content,[data-slot=tabs]) {
+  min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;padding:0;gap:0;
+}
+.reader-shell .malo-outline-panel .context-content[hidden] {display:none;}
+.reader-shell .malo-outline-panel .malo-outline {
+  display:flex;flex-direction:column;gap:10px;min-height:0;padding:0 9px 9px;font-size:14px;
+}
+.malo-outline > label {flex:none;margin-inline:4px;display:flex;gap:7px;align-items:center;
+  padding:0 10px;background:var(--paper);border:1px solid var(--border);border-radius:7px;color:var(--muted-foreground);}
+.malo-outline > label:focus-within {box-shadow:0 0 0 2px var(--focus);}
+.reader-shell .malo-outline>label>input[type=search] {
+  display:block;min-width:0;flex:1;padding:0;background:transparent;border:0;border-radius:0;
+  font-size:14px;min-height:31px;color:var(--foreground);box-shadow:none;outline:none;
+}
+.reader-shell .malo-outline .toc-list {
+  display:block;flex:1 1 auto;padding:0;overflow:auto;max-height:none;
+  min-height:min(38px,8vh);overscroll-behavior:contain;scrollbar-width:thin;
+}
+.reader-shell .malo-outline .toc-list>output {display:block;font-size:14px;color:var(--muted-foreground);padding:8px;}
+.reader-shell .malo-outline-row {
+  display:flex;align-items:center;gap:2px;min-width:0;min-height:36px;
+  color:var(--heading);border-radius:7px;
+}
+.reader-shell .malo-outline-row:hover {background:var(--secondary);}
+.reader-shell .malo-outline-row[data-current=true] {background:var(--accent);color:var(--accent-foreground);font-weight:550;}
+.reader-shell .malo-outline .malo-outline-row>button {
+  display:flex;align-items:center;flex:1;min-width:0;gap:8px;justify-content:flex-start;text-align:start;color:inherit;padding:5px;
+  background:none;font:inherit;border:0;white-space:normal;overflow-wrap:anywhere;min-height:36px;
+}
+.reader-shell .malo-outline-row>button>small {color:var(--muted-foreground);flex:none;min-width:22px;font:500 12.5px/1.48 var(--malo-ui);font-variant-numeric:tabular-nums;}
+.reader-shell .malo-outline-row[data-current=true]:not(:hover,:focus-within,:has(output,:popover-open))>button:first-child::after {
+  content:"✓";position:absolute;right:12px;color:var(--primary);font-size:16px;
+}
+.reader-shell .malo-outline-row {position:relative;}
+.reader-shell .malo-outline-row[data-current=true] :is(small,button) {color:var(--primary);}
+.reader-shell .malo-outline-row>output {padding-right:8px;font-size:14px;color:var(--primary);}
+.reader-shell .malo-outline-row .malo-heading-menu {margin-right:4px;flex:none;}
+.reader-shell .malo-outline-row .malo-heading-menu>button {opacity:0;padding:0;gap:0;}
+.reader-shell .malo-outline-row:is(:hover,:focus-within,:has(:popover-open)) .malo-heading-menu>button {opacity:1;}
+.malo-outline-row:has(output) .malo-heading-menu {display:none;}
+.malo-outline .action-menu-popup {font-weight:400;}
+.reader-shell .compare-floating-panel.malo-outline-panel .floating-panel-head {height:48px;min-height:48px;padding-block:7px;box-sizing:border-box;}
+.reader-shell .compare-floating-panel.malo-outline-panel h2>span[aria-hidden] {
+  display:block;overflow:hidden;text-overflow:ellipsis;
+}
+.reader-shell .compare-floating-panel .malo-outline {padding-bottom:10px;font-size:15px;gap:8px;}
+.compare-floating-panel .malo-outline>label {background:color-mix(in srgb,var(--secondary) 62%,var(--paper));border-color:transparent;}
+.malo-outline>label>input::placeholder {color:var(--muted-foreground);opacity:1;}
+.reader-shell .compare-floating-panel .malo-outline-row {min-height:39px;container:outline-row / inline-size;}
+.reader-shell .compare-floating-panel .malo-outline-row>button.malo-copy-heading {
+  min-height:30px;flex:none;gap:4px;color:var(--primary);font-size:13.8px;font-weight:450;
+  opacity:0;padding:3px 5px;white-space:nowrap;
+}
+.reader-shell .compare-floating-panel .malo-outline-row:is(:hover,:focus-within)>button.malo-copy-heading {opacity:1;}
+.reader-shell .compare-floating-panel .malo-outline-row>button.malo-copy-heading:hover {background:var(--paper);}
+@container outline-row (width < 206px) {
+  .reader-shell .compare-floating-panel .malo-outline-row>button.malo-copy-heading {display:none;}
+}

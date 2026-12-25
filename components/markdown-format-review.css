@@ -1,0 +1,43 @@
+.format-diagnostic-notice small { max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.format-diagnostic-notice.document-resource-notice { flex-wrap: wrap; }
+.format-diagnostic-notice.document-resource-notice > span { flex: 1 1 148px; }
+.format-diagnostic-notice.document-resource-notice > div { max-width: 100%; }
+.format-review-dialog { width: min(860px, calc(100vw - 32px)); }
+.format-review-identity { display: block; font-size: 12px; font-weight: 400; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.format-review-coverage { color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
+.format-review-controls, .format-review-options, .format-review-item-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.format-review-controls { justify-content: space-between; }
+details.format-review-coverage { margin: 6px 0 10px; }
+.format-review-item { padding: 12px 0; border-top: 1px solid var(--border); }
+.format-review-item p { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.format-review-item-head small { color: var(--muted-foreground); }
+.format-review-item-head button { margin-left: auto; }
+.format-review-options label { display: flex; align-items: center; gap: 7px; font-size: 13px; min-height: 34px; margin-right: auto; cursor: pointer; }
+.format-review-options label:has(:disabled) { color: var(--muted-foreground); cursor: default; }
+.format-review-item[data-selected=true] :is(.format-review-options label, .format-review-item-head strong) { color: var(--primary); }
+.format-review-item input { width: 15px; height: 15px; accent-color: var(--primary); }
+.format-review-style { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.format-review-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.format-review-dialog .format-review-choices button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--primary); color: var(--primary); background-color: color-mix(in srgb,var(--primary) 15%,var(--background)); }
+.format-review-choices button[aria-pressed]::before { content: ''; width: 11px; height: 6px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg) translateY(-1px); visibility: hidden; }
+.format-review-choices button[aria-pressed=true]::before { visibility: visible; }
+.format-review-diff { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 10px 0; }
+.format-review-diff > div { min-width: 0; }
+.format-review-diff small { color: var(--muted-foreground); }
+.format-review-diff > div:only-child { grid-column: 1/-1; }
+.format-review-diff pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px; background: var(--secondary); border-radius: 8px; font: 14px/1.7 ui-monospace, monospace; }
+.format-review-diff mark { color: inherit; background: color-mix(in srgb, var(--primary) 24%, transparent); border-radius: 3px; }
+.format-review-diff mark:empty { display: inline-block; height: 1em; vertical-align: -.12em; border-left: 2px solid var(--primary); }
+.format-review-spaces { position: relative; display: inline-block; min-width: 1.05em; max-width: 100%; white-space: pre-wrap; }
+.format-review-spaces::before { position: absolute; inset: 0; text-align: center; content: attr(data-glyph); color: var(--foreground); font-size: 1.35em; line-height: 1.28; font-weight: bold; pointer-events: none; }
+.format-render-preview > div > div { padding: 10px; background: var(--secondary); border-radius: 8px; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.format-review-dialog .task-dialog-actions { flex-wrap: wrap; }
+.format-review-status { flex: 1 1 180px; font-size: 12px; line-height: 1.5; }
+.format-review-status[role=alert] { color: var(--destructive); }
+.format-review-diff textarea { width: 100%; resize: vertical; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--secondary); color: var(--foreground); font: 12px/1.7 ui-monospace, monospace; }
+.format-insert-preview { padding: 10px; overflow-wrap: anywhere; font-size: 14px; line-height: 1.7; }
+@container malo-window (max-width: 600px) {
+  .format-review-diff { grid-template-columns: minmax(0, 1fr); }
+  .format-review-status { flex-basis: 100%; }
+  .format-review-dialog .task-dialog-actions { padding: 10px 14px; gap: 6px; }
+}

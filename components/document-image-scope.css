@@ -1,0 +1,9 @@
+.document-image-scope { margin-block: .45rem; min-width: 0; }
+.document-image-scope summary { cursor: pointer; overflow-wrap: anywhere; }
+.document-image-scope summary > :last-child { margin-inline-start: .65em; color: var(--muted-foreground); }
+.document-image-scope ul { list-style: none; padding: 0; margin: .45rem 0; }
+.document-image-scope li { padding-block: .3rem; border-block-start: 1px solid var(--border); }
+.document-image-controls, .document-image-review { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-block-start: .4rem; }
+.document-image-controls select { max-width: 100%; color: var(--foreground); background: var(--background); border: 1px solid var(--border); border-radius: .3rem; }
+.document-image-review label, .document-image-review textarea { display: block; width: 100%; }
+.document-image-preview { display: block; max-width: 100%; max-height: 13rem; object-fit: contain; margin-block-start: .45rem; }

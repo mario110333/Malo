@@ -1,0 +1,11 @@
+.body-input-buffer { position:fixed; z-index:-1; width:1px; height:20px; padding:0; border:0; opacity:.01; resize:none; }
+.markdown-body[tabindex]:focus-visible { outline:none; }
+.reader-shell .ProseMirror[contenteditable='false'] { caret-color:transparent; }
+.body-input-buffer.is-recovery {
+  width: min(320px, calc(100vw - 24px)); height: 112px;
+  z-index: 60; opacity: 1; pointer-events: auto;
+  padding: 12px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--popover); color: var(--foreground); font: inherit;
+  box-shadow: 0 8px 24px #0003; resize: none;
+}
+.document-drag-image { position:fixed; top:8px; left:8px; z-index:10000; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; pointer-events:none; padding:8px 12px; border:1px solid var(--border); border-radius:8px; background:var(--popover,var(--background)); color:var(--foreground); font-size:13px; }

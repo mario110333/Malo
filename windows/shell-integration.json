@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "product": "Malo",
+  "developer": "malioe",
+  "executable": "Malo.exe",
+  "registeredName": "MaloPreview",
+  "fileTypes": [
+    {
+      "extension": ".md",
+      "progId": "MaloPreview.Markdown"
+    },
+    {
+      "extension": ".markdown",
+      "progId": "MaloPreview.Markdown"
+    },
+    {
+      "extension": ".txt",
+      "progId": "MaloPreview.Text"
+    }
+  ],
+  "entries": [
+    {
+      "Path": "Software\\Classes\\MaloPreview.Markdown",
+      "Name": "",
+      "Kind": "String",
+      "Value": "Malo Markdown document",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Markdown\\DefaultIcon",
+      "Name": "",
+      "Kind": "String",
+      "Value": "\"@APP@\\icons\\md.ico\",0",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Markdown\\shell\\open\\command",
+      "Name": "",
+      "Kind": "String",
+      "Value": "\"@EXE@\" \"%1\"",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Markdown\\Application",
+      "Name": "ApplicationName",
+      "Kind": "String",
+      "Value": "Malo Preview (Markdown)",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Markdown\\Application",
+      "Name": "ApplicationIcon",
+      "Kind": "String",
+      "Value": "\"@APP@\\Malo.ico\",0",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Markdown\\Application",
+      "Name": "ApplicationCompany",
+      "Kind": "String",
+      "Value": "malioe",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Text",
+      "Name": "",
+      "Kind": "String",
+      "Value": "Malo text document",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Text\\DefaultIcon",
+      "Name": "",
+      "Kind": "String",
+      "Value": "\"@APP@\\icons\\txt.ico\",0",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Text\\shell\\open\\command",
+      "Name": "",
+      "Kind": "String",
+      "Value": "\"@EXE@\" \"%1\"",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Text\\Application",
+      "Name": "ApplicationName",
+      "Kind": "String",
+      "Value": "Malo Preview (Text)",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Text\\Application",
+      "Name": "ApplicationIcon",
+      "Kind": "String",
+      "Value": "\"@APP@\\Malo.ico\",0",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\MaloPreview.Text\\Application",
+      "Name": "ApplicationCompany",
+      "Kind": "String",
+      "Value": "malioe",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\.md\\OpenWithProgids",
+      "Name": "MaloPreview.Markdown",
+      "Kind": "None",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\.markdown\\OpenWithProgids",
+      "Name": "MaloPreview.Markdown",
+      "Kind": "None",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\.txt\\OpenWithProgids",
+      "Name": "MaloPreview.Text",
+      "Kind": "None",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Classes\\Applications\\Malo.exe",
+      "Name": "FriendlyAppName",
+      "Kind": "String",
+      "Value": "Malo"
+    },
+    {
+      "Path": "Software\\Classes\\Applications\\Malo.exe\\DefaultIcon",
+      "Name": "",
+      "Kind": "String",
+      "Value": "\"@APP@\\icons\\md.ico\",0"
+    },
+    {
+      "Path": "Software\\Classes\\Applications\\Malo.exe",
+      "Name": "NoOpenWith",
+      "Remove": true
+    },
+    {
+      "Path": "Software\\Classes\\Applications\\Malo.exe\\shell\\open\\command",
+      "Name": "",
+      "Kind": "String",
+      "Value": "\"@EXE@\" \"%1\""
+    },
+    {
+      "Path": "Software\\Classes\\Applications\\Malo.exe\\SupportedTypes",
+      "Name": ".md",
+      "Kind": "String",
+      "Value": ""
+    },
+    {
+      "Path": "Software\\Classes\\Applications\\Malo.exe\\SupportedTypes",
+      "Name": ".markdown",
+      "Kind": "String",
+      "Value": ""
+    },
+    {
+      "Path": "Software\\Classes\\Applications\\Malo.exe\\SupportedTypes",
+      "Name": ".txt",
+      "Kind": "String",
+      "Value": ""
+    },
+    {
+      "Path": "Software\\MaloPreview\\Capabilities",
+      "Name": "ApplicationName",
+      "Kind": "String",
+      "Value": "Malo Preview",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\MaloPreview\\Capabilities",
+      "Name": "ApplicationDescription",
+      "Kind": "String",
+      "Value": "Read and edit Markdown and plain text documents with Malo.",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\MaloPreview\\Capabilities",
+      "Name": "ApplicationIcon",
+      "Kind": "String",
+      "Value": "\"@APP@\\Malo.ico\",0",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\MaloPreview\\Capabilities\\FileAssociations",
+      "Name": ".md",
+      "Kind": "String",
+      "Value": "MaloPreview.Markdown",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\MaloPreview\\Capabilities\\FileAssociations",
+      "Name": ".markdown",
+      "Kind": "String",
+      "Value": "MaloPreview.Markdown",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\MaloPreview\\Capabilities\\FileAssociations",
+      "Name": ".txt",
+      "Kind": "String",
+      "Value": "MaloPreview.Text",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\RegisteredApplications",
+      "Name": "MaloPreview",
+      "Kind": "String",
+      "Value": "Software\\MaloPreview\\Capabilities",
+      "Machine": true
+    },
+    {
+      "Path": "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\Malo.exe",
+      "Name": "",
+      "Kind": "String",
+      "Value": "@EXE@"
+    }
+  ]
+}

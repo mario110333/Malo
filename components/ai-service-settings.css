@@ -1,0 +1,54 @@
+.ai-service-settings { display: grid; gap: 14px; min-width: 0; }
+.ai-service-settings .general-field { display: grid; gap: 5px; }
+.ai-service-settings .general-field :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  padding-inline: 9px;
+  font: inherit;
+}
+.ai-service-settings .setting-help { margin: 0; }
+.ai-service-settings summary { cursor: pointer; }
+.ai-key-link { justify-self: start; color: var(--primary); text-decoration: underline; }
+.ai-service-settings .setting-help > a { color: var(--primary); margin-inline-start: .5em; }
+.settings-page .ai-service-settings .general-field {
+  grid-template-columns: minmax(0,1fr); align-items: start; padding: 0; min-height: 0; gap: 6px;
+}
+.ai-service-field, .ai-connection-check { display: grid; gap: 6px; min-width: 0; }
+.ai-service-settings :is(.general-field, .ai-connection-check) > button { justify-self: start; }
+.ai-service-settings .ai-service-error { color: var(--destructive); }
+.ai-credential-status { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 6px 4px 12px; border:1px solid var(--border); border-radius:6px; color:var(--foreground) }
+.ai-credential-status > span { white-space: nowrap; }
+.local-ai-check {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.local-ai-check:empty {display:none}
+.local-ai-check output {flex-basis:100%;color:var(--muted-foreground)}
+.settings-page .ai-service-settings {max-width:42rem}
+.reader-shell :is(.document-image-controls,.ai-service-settings,.image-ai-dialog) :is(input:not([type=checkbox]),textarea,select) {
+  min-width:0; max-width:100%; font:inherit; color:var(--foreground); background-color:var(--background);
+  border:1px solid var(--border); border-radius:6px; padding:6px 9px;
+}
+.reader-shell :is(.document-image-controls,.ai-service-settings,.image-ai-dialog) :is(input,textarea,select):focus-visible {
+  outline:2px solid var(--primary); outline-offset:2px;
+}
+
+.ai-brand-icon {display:inline-grid;place-items:center;flex:none;background:#fff;color:#171717;border-radius:50%;padding:3px;box-sizing:border-box}
+.ai-brand-icon img {display:block;width:100%;height:100%;object-fit:contain}
+.ai-provider-picker {min-width:0}
+.ai-provider-current,.ai-provider-choices button {
+  display:flex;align-items:center;gap:8px;width:100%;min-width:0;text-align:start;
+  background:var(--background);border:1px solid var(--border);color:var(--foreground);
+  border-radius:8px;padding:7px 9px;font:inherit;cursor:pointer
+}
+.ai-provider-current svg:last-child {margin-inline-start:auto;flex:none}
+.ai-provider-choices {max-height:min(370px,45vh);overflow:auto;overscroll-behavior:contain;
+  margin-top:6px;padding:3px 5px 6px;border-radius:8px;border:1px solid var(--border)}
+.ai-provider-choices section > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(151px,100%),1fr));gap:4px}
+.ai-provider-choices h5 {margin:8px 4px 4px;font-size:12px;color:var(--muted-foreground)}
+.ai-provider-choices button {min-height:40px;padding:5px 6px;font-size:13px;border-color:transparent}
+.ai-provider-choices button > span:nth-child(2) {flex:1;overflow-wrap:anywhere}
+.ai-provider-choices button[aria-pressed=true],.ai-provider-choices button:hover {background:var(--muted)}
+.ai-provider-choices small {display:block;color:var(--muted-foreground)}

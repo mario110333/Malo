@@ -1,0 +1,144 @@
+/* 12-02. The index replaces the file tree. A conversation remains attached
+   to the initiating reader and uses its resolved ranges and reading anchor. */
+.reader-shell {
+  --note-ink:#14725e;--note-quiet:#546663;--note-fill:#f5f8f7;
+  --note-edge:#254a4130;--note-quote:#956031;--note-bg:#fff;
+}
+.reader-shell.theme-dark {
+  --note-ink:#e0bd8e;--note-quiet:#bcbdbd;--note-fill:#ffffff0b;
+  --note-edge:#ffffff24;--note-quote:#e1ba85;--note-bg:#222224;
+}
+.malo-library:has(.malo-notes:not([hidden]))::after {flex:0 0 12px;}
+.reader-shell .malo-library .malo-notes .panel-head>button {order:0;}
+.malo-library .malo-notes {container:note-index / inline-size;flex:1;overflow:auto;scrollbar-width:thin;}
+.malo-library .malo-notes .panel-head {gap:6px;justify-content:flex-start;}
+.malo-library .malo-notes .panel-head strong {margin:0 auto 0 0;font-size:16px;}
+.reader-shell .malo-library .malo-notes .panel-head button:first-of-type {
+  display:flex;width:auto;gap:6px;padding:0 5px;font-size:13px;white-space:nowrap;
+}
+.note-kinds {min-width:0;border:none;display:flex;flex:none;padding:3px;margin:3px 0 14px;background:#1c302c10;border-radius:9px;}
+.theme-dark .note-kinds {background:#14131566;}
+.reader-shell .malo-library .malo-notes :is(.note-kinds button,.notes-list button) {
+  border:0;box-shadow:none;color:inherit;background:transparent;
+}
+.reader-shell .malo-library .note-kinds button {
+  display:flex;align-items:center;justify-content:center;flex:1;gap:8px;min-height:32px;
+  font-size:14px;border-radius:7px;
+}
+.reader-shell .malo-library .note-kinds button[aria-pressed=true] {
+  color:var(--note-ink);background:var(--side-sel);box-shadow:0 1px 4px #0c343321;
+}
+.reader-shell .malo-library .malo-notes .library-search {height:35px;margin-bottom:8px;font-size:14px;}
+.malo-library .notes-filter {
+  display:flex;gap:8px;justify-content:flex-start;font-size:13px;align-items:center;margin-bottom:9px;flex:none;
+}
+.reader-shell .malo-library .malo-notes .notes-filter select {
+  flex:none;
+  field-sizing:content;min-width:0;max-width:45%;color:var(--side-folder);font-weight:500;
+  height:32px;background:transparent;padding-inline:2px;cursor:pointer;border:0;
+}
+.malo-library .notes-filter option {color:var(--foreground);background:var(--card);}
+.malo-library .notes-filter output {margin-inline-start:auto;white-space:nowrap;color:var(--note-quiet);}
+.malo-library .notes-list {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:5em;flex:1;}
+.malo-library .notes-list>div {position:relative;padding:1px;border-radius:10px;margin-bottom:3px;}
+.malo-library .notes-list>div:is(:hover,:focus-within) {background:var(--side-hover);}
+.malo-library .notes-list>div[data-selected] {background:var(--side-sel);box-shadow:0 2px 6px #00000006;}
+.malo-library .notes-list>div[data-selected]::before {
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:30px;border-radius:1.5px;background:var(--note-ink);
+}
+.reader-shell .malo-library .malo-notes .notes-list button.note-row {
+  display:grid;grid-template-columns:1fr;align-items:center;gap:5px;width:100%;height:auto;
+  text-align:left;justify-content:stretch;padding:11px 15px 12px;white-space:normal;overflow-wrap:anywhere;
+  font-size:15px;line-height:1.5;color:var(--side-folder);font-weight:500;
+}
+.malo-library .note-row :is(span,small) {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+.malo-library .note-row small,.malo-library .note-origin {color:var(--note-quiet);font-size:13px;font-weight:400;}
+.malo-library .note-row span.note-origin {display:flex;align-items:center;gap:6px;font-size:12.5px;}
+.malo-library .note-origin svg {width:14px;height:14px;flex:none;}
+.malo-library .note-origin>span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;}
+.malo-library .note-origin time {margin-inline-start:auto;font-variant-numeric:tabular-nums;}
+.malo-library [data-selected] .note-origin {color:var(--note-ink);}
+.malo-library .notes-list textarea {width:100%;min-height:68px;border-radius:7px;background:var(--card);padding:6px;}
+.reader-shell .malo-library .malo-notes .notes-list button:not(.note-row) {color:var(--note-ink);font-size:13px;padding-inline:12px;}
+@container note-index (max-width:238px) {
+  .malo-library .malo-notes .panel-head strong {font-size:14px;letter-spacing:0;}
+  .malo-notes .panel-head button>span {display:none;}
+  .malo-library .malo-notes .notes-filter {gap:2px;}
+  .malo-library .malo-notes .notes-filter select {font-size:12px;}
+  .malo-library .malo-notes .notes-filter output {font-size:11px;}
+}
+
+.reader-shell .malo-paper .reading-stage :is(.mode-read,.mode-visual,.compare-body:not(.source-active)) .reader-scroll[data-thread] {
+  padding-right:350px;padding-left:max(60px,7.75cqw);
+}
+.reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll[data-thread] {
+  padding-right:330px;padding-left:63px;
+}
+.reader-shell[data-view=single] .malo-paper .reader-scroll[data-thread] .markdown-body h1:not(:first-child) {font-size:1.36em;line-height:1.4;letter-spacing:-.017em;font-weight:600;margin:1.92em 0 .46em;}
+.reader-shell[data-view=single] .malo-paper .reader-scroll[data-thread] .markdown-body p {margin:.72em 0;}
+.reader-shell[data-view=single] .malo-paper .reader-scroll[data-thread] .markdown-body h2 {margin:1.18em 0 .45em;}
+.reader-shell .reader-scroll[data-thread]>.malo-annotation-pin {width:28px;height:28px;}
+.reader-shell::highlight(malo-current-thread) {background:#f1bd5952;text-decoration:none;}
+.reader-shell.theme-dark::highlight(malo-current-thread) {background:#e2ab4b4f;}
+.reader-shell .reader-scroll[data-thread]>.malo-annotation-pin {color:var(--note-quote);}
+.reader-shell dialog.floating-panel.malo-thread {
+  background:var(--note-bg);border:0;border-radius:14px;
+  box-shadow:0 0 0 1px #142b2a1c,0 4px 16px #0516150e,0 16px 44px #06161220;
+  padding:0;overflow:hidden;font:14.5px/1.75 var(--malo-ui);color:var(--foreground);
+}
+.malo-thread .floating-panel-head {position:absolute;z-index:1;right:9px;top:11px;padding:0;gap:0;}
+.malo-thread .floating-panel-head>div {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}
+.malo-thread .floating-panel-head>button {height:32px;width:28px;}
+.reader-shell .floating-panel.malo-thread :is(.floating-panel-content,.context-content,[data-slot=tabs]) {
+  padding:0;margin:0;gap:0;height:auto;min-height:0;
+}
+.reader-shell .floating-panel.malo-thread .floating-panel-content {overflow:auto;}
+.reader-shell .floating-panel.malo-thread .thread-card {
+  padding:12px 17px 16px;white-space:normal;overflow-wrap:anywhere;font:14.5px/1.75 var(--malo-ui);
+}
+.thread-card:focus {outline:none;}
+.reader-shell .thread-card header {
+  display:flex;align-items:center;gap:3px;min-height:30px;margin:0 21px 10px 0;
+}
+.thread-card header strong {display:flex;align-items:center;gap:7px;color:var(--heading);font-size:15px;margin-right:auto;}
+.reader-shell .thread-card button {
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;min-width:28px;
+  font:13px/1.4 var(--malo-ui);color:var(--note-ink);padding:3px 5px;border-radius:6px;
+}
+.reader-shell .thread-card header button[aria-expanded] {color:var(--note-quiet);}
+.reader-shell .thread-card button svg {width:15px;height:15px;}
+.reader-shell .thread-card button:hover:not(:disabled) {background:var(--note-fill);}
+.thread-actions {display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;}
+.reader-shell .thread-card button.thread-quote {
+  width:100%;display:block;min-height:0;color:var(--note-quiet);font-size:14px;line-height:1.6;
+  text-align:left;border-radius:0;border-left:2px solid #e8bf7c;padding:0 0 0 10px;
+  margin:4px 0 18px;white-space:pre-wrap;overflow:auto;max-height:8em;overflow-wrap:anywhere;
+}
+.thread-card small {font-size:12.6px;line-height:1.6;color:var(--note-quiet);}
+.reader-shell .thread-card p {font:inherit;white-space:pre-wrap;margin:3px 0 0;padding:0;}
+.thread-card .thread-reply {margin-top:14px;padding-top:13px;border-top:1px solid var(--note-edge);}
+.thread-compose {position:relative;margin-top:15px;}
+.reader-shell .thread-card textarea {
+  width:100%;height:69px;min-height:69px;display:block;padding:8px 40px 8px 10px;resize:none;overflow:auto;
+  font:inherit;border-radius:9px;background:var(--note-fill);border:1px solid var(--note-edge);
+}
+.reader-shell .thread-card .thread-compose button {
+  position:absolute;bottom:8px;right:8px;background:var(--note-ink);color:var(--note-bg);border-radius:7px;
+  padding:0;width:30px;height:30px;
+}
+.reader-shell .thread-card .thread-compose button:disabled {background:var(--note-edge);color:var(--note-quiet);opacity:.72;}
+@media (forced-colors:active) {
+  .reader-shell .note-kinds [aria-pressed=true],.malo-library .notes-list>div[data-selected] {outline:2px solid Highlight;outline-offset:-2px;}
+  .reader-shell::highlight(malo-current-thread) {text-decoration:underline double;}
+}
+.reader-shell .reader-scroll {--comment-line:#99640e;--note-selection:#c8e5f9;}
+.reader-shell.theme-dark .reader-scroll {--comment-line:#e8ba65;--note-selection:#244c68;}
+.reader-shell .reader-scroll [data-selection-on-comment] {
+  --selection-background:var(--note-selection);--selection-foreground:var(--heading);
+}
+@media (forced-colors:active) {
+  .reader-shell .reader-scroll [data-selection-on-comment] {--selection-background:Highlight;--selection-foreground:HighlightText;}
+}

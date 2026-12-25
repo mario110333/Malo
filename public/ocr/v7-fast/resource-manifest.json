@@ -1,0 +1,587 @@
+{
+  "preparedAt": "2026-10-06T18:17:07.505Z",
+  "packages": [
+    {
+      "name": "bmp-js",
+      "version": "0.1.0",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz",
+      "bytes": 43502,
+      "sha256": "2fcd95c52df269b230ee622cbae00ed1d576b6bbc15af7042ce7ca7600efdd89",
+      "registryIntegrity": "sha512-vHdS19CnY3hwiNdkaqk93DvjVLfbEcI8mys4UjuWrlX1haDmroo8o4xCzh4wD6DGV6HxRCyauwhHRqMTfERtjw=="
+    },
+    {
+      "name": "idb-keyval",
+      "version": "6.3.0",
+      "license": "Apache-2.0",
+      "url": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz",
+      "bytes": 8152,
+      "sha256": "ad954ae198923389ec250e730ba776d4eccc4d4c9acf6fd5a7114c0c80c43112",
+      "registryIntegrity": "sha512-um+2dgAWmYsu615EXpWVwSmapJhON0G43t3Ka/EVaohzPQXSMqKEqeDK/oIW3Ow+BXaF2PvSc+oBTFp793A5Ow=="
+    },
+    {
+      "name": "is-url",
+      "version": "1.2.4",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz",
+      "bytes": 2466,
+      "sha256": "405c35f4f482de299df33c8d0169f454f77e92be69cd8a6521c64977bf2398f9",
+      "registryIntegrity": "sha512-ITvGim8FhRiYe4IQ5uHSkj7pVaPDrCTkNd3yq3cV7iZAcJdHTUMPMEHcqSOy9xZ9qFenQCvi+2wjH9a1nXqHww=="
+    },
+    {
+      "name": "node-fetch",
+      "version": "2.7.0",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz",
+      "bytes": 44644,
+      "sha256": "a70348669b01db602faf140e984e61b01c4380f9b4bf5e460b7960902412832b",
+      "registryIntegrity": "sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A=="
+    },
+    {
+      "name": "opencollective-postinstall",
+      "version": "2.0.3",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz",
+      "bytes": 1947,
+      "sha256": "865d0227a25d1f944edfc4fa7d32eebd8ebdbd70c1ac2f64363e5bb16dd1bf35",
+      "registryIntegrity": "sha512-8AV/sCtuzUeTo8gQK5qDZzARrulB3egtLzFgteqB2tcT4Mw7B8Kt7JcDHmltjz6FOAHsvTevk70gZEbhM4ZS9Q=="
+    },
+    {
+      "name": "regenerator-runtime",
+      "version": "0.13.11",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz",
+      "bytes": 8520,
+      "sha256": "96a0a849ceb83d2cd717d775dc60ddb7c2384564f76a75d0d1e6849af04c2b8c",
+      "registryIntegrity": "sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg=="
+    },
+    {
+      "name": "tesseract.js",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz",
+      "bytes": 616435,
+      "sha256": "9a93bf51c3387f945d10a24bf8b3a4bf2e45c7c7161b8242aafbaf9d3c4b606a",
+      "registryIntegrity": "sha512-exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA=="
+    },
+    {
+      "name": "tesseract.js-core",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "url": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz",
+      "bytes": 16935308,
+      "sha256": "ba584355515eaff877552022853c0e71f2cb70466e759d1d6940484929718ee0",
+      "registryIntegrity": "sha512-WnNH518NzmbSq9zgTPeoF8c+xmilS8rFIl1YKbk/ptuuc7p6cLNELNuPAzcmsYw450ca6bLa8j3t0VAtq435Vw=="
+    },
+    {
+      "name": "tr46",
+      "version": "0.0.3",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz",
+      "bytes": 64681,
+      "sha256": "164ae1eb32cea353551bbc7f9358dcaae4ffabbe65ec37a92ca464a9570a2a0a",
+      "registryIntegrity": "sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw=="
+    },
+    {
+      "name": "wasm-feature-detect",
+      "version": "1.9.0",
+      "license": "Apache-2.0",
+      "url": "https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.9.0.tgz",
+      "bytes": 8247,
+      "sha256": "c56c60a94f74cde3fd08abc609fc9ef97683b501acd40c2bc7eaf5ad2632c5b3",
+      "registryIntegrity": "sha512-zonE+xlIIYtxPy++L24ow0hAD8CICb4+FgPyROd3buyXIqsJvUEDkBgfCCoXOd1Hu3DUr0GOfnPIdcGV+YpNaA=="
+    },
+    {
+      "name": "webidl-conversions",
+      "version": "3.0.1",
+      "license": "BSD-2-Clause",
+      "url": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz",
+      "bytes": 4727,
+      "sha256": "e4dfc34b40947c2cf0038cd95fa6de21f4dac93224a7ad8e169205f5c2e22da8",
+      "registryIntegrity": "sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ=="
+    },
+    {
+      "name": "whatwg-url",
+      "version": "5.0.0",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz",
+      "bytes": 11073,
+      "sha256": "b09dc471f573a876eeac3902b8c1da62af5cdbbca2c6fba4a06f119f89cb7ed3",
+      "registryIntegrity": "sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw=="
+    },
+    {
+      "name": "zlibjs",
+      "version": "0.3.1",
+      "license": "MIT",
+      "url": "https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz",
+      "bytes": 1119325,
+      "sha256": "f0f47a703ce0ec4f254c1ae5da122cb02cc8048088d8064eb793a1c60d78521b",
+      "registryIntegrity": "sha512-+J9RrgTKOmlxFSDHo0pI1xM6BLVUv+o0ZT9ANtCxGkjIVCCUdx9alUF8Gm+dGLKbkkkidWIHFDZHDMpfITt4+w=="
+    }
+  ],
+  "resources": [
+    {
+      "path": "archives/bmp-js-0.1.0.tgz",
+      "bytes": 43502,
+      "sha256": "2fcd95c52df269b230ee622cbae00ed1d576b6bbc15af7042ce7ca7600efdd89",
+      "url": "https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz",
+      "kind": "npm-tarball",
+      "package": "bmp-js",
+      "version": "0.1.0",
+      "license": "MIT",
+      "registryIntegrity": "sha512-vHdS19CnY3hwiNdkaqk93DvjVLfbEcI8mys4UjuWrlX1haDmroo8o4xCzh4wD6DGV6HxRCyauwhHRqMTfERtjw=="
+    },
+    {
+      "path": "licenses/bmp-js/LICENSE",
+      "bytes": 1077,
+      "sha256": "9f165f5bd2b462122cacb8c6dc32028be1abb4d8ad0322e9a332f30b2ebdb833",
+      "kind": "code-license",
+      "package": "bmp-js",
+      "version": "0.1.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz"
+    },
+    {
+      "path": "archives/idb-keyval-6.3.0.tgz",
+      "bytes": 8152,
+      "sha256": "ad954ae198923389ec250e730ba776d4eccc4d4c9acf6fd5a7114c0c80c43112",
+      "url": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz",
+      "kind": "npm-tarball",
+      "package": "idb-keyval",
+      "version": "6.3.0",
+      "license": "Apache-2.0",
+      "registryIntegrity": "sha512-um+2dgAWmYsu615EXpWVwSmapJhON0G43t3Ka/EVaohzPQXSMqKEqeDK/oIW3Ow+BXaF2PvSc+oBTFp793A5Ow=="
+    },
+    {
+      "path": "archives/is-url-1.2.4.tgz",
+      "bytes": 2466,
+      "sha256": "405c35f4f482de299df33c8d0169f454f77e92be69cd8a6521c64977bf2398f9",
+      "url": "https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz",
+      "kind": "npm-tarball",
+      "package": "is-url",
+      "version": "1.2.4",
+      "license": "MIT",
+      "registryIntegrity": "sha512-ITvGim8FhRiYe4IQ5uHSkj7pVaPDrCTkNd3yq3cV7iZAcJdHTUMPMEHcqSOy9xZ9qFenQCvi+2wjH9a1nXqHww=="
+    },
+    {
+      "path": "licenses/is-url/LICENSE-MIT",
+      "bytes": 1036,
+      "sha256": "80957b522b0ea4ce24290953d74d818220c804d1f42cad02b8d7da1c12ce1fc1",
+      "kind": "code-license",
+      "package": "is-url",
+      "version": "1.2.4",
+      "sourcePackageUrl": "https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz"
+    },
+    {
+      "path": "archives/node-fetch-2.7.0.tgz",
+      "bytes": 44644,
+      "sha256": "a70348669b01db602faf140e984e61b01c4380f9b4bf5e460b7960902412832b",
+      "url": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz",
+      "kind": "npm-tarball",
+      "package": "node-fetch",
+      "version": "2.7.0",
+      "license": "MIT",
+      "registryIntegrity": "sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A=="
+    },
+    {
+      "path": "licenses/node-fetch/LICENSE.md",
+      "bytes": 1079,
+      "sha256": "84eaa985e1ef71b8c630e8aba73404c219ff425c6fdb45c62e998b58d4fbdc8e",
+      "kind": "code-license",
+      "package": "node-fetch",
+      "version": "2.7.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz"
+    },
+    {
+      "path": "archives/opencollective-postinstall-2.0.3.tgz",
+      "bytes": 1947,
+      "sha256": "865d0227a25d1f944edfc4fa7d32eebd8ebdbd70c1ac2f64363e5bb16dd1bf35",
+      "url": "https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz",
+      "kind": "npm-tarball",
+      "package": "opencollective-postinstall",
+      "version": "2.0.3",
+      "license": "MIT",
+      "registryIntegrity": "sha512-8AV/sCtuzUeTo8gQK5qDZzARrulB3egtLzFgteqB2tcT4Mw7B8Kt7JcDHmltjz6FOAHsvTevk70gZEbhM4ZS9Q=="
+    },
+    {
+      "path": "licenses/opencollective-postinstall/LICENSE",
+      "bytes": 1072,
+      "sha256": "86641df2e1c0c0e655d7eb9962a28e850e80c97c62a29500f2f93ab142c3c8f2",
+      "kind": "code-license",
+      "package": "opencollective-postinstall",
+      "version": "2.0.3",
+      "sourcePackageUrl": "https://registry.npmjs.org/opencollective-postinstall/-/opencollective-postinstall-2.0.3.tgz"
+    },
+    {
+      "path": "archives/regenerator-runtime-0.13.11.tgz",
+      "bytes": 8520,
+      "sha256": "96a0a849ceb83d2cd717d775dc60ddb7c2384564f76a75d0d1e6849af04c2b8c",
+      "url": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz",
+      "kind": "npm-tarball",
+      "package": "regenerator-runtime",
+      "version": "0.13.11",
+      "license": "MIT",
+      "registryIntegrity": "sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg=="
+    },
+    {
+      "path": "licenses/regenerator-runtime/LICENSE",
+      "bytes": 1080,
+      "sha256": "51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd",
+      "kind": "code-license",
+      "package": "regenerator-runtime",
+      "version": "0.13.11",
+      "sourcePackageUrl": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz"
+    },
+    {
+      "path": "archives/tesseract.js-7.0.0.tgz",
+      "bytes": 616435,
+      "sha256": "9a93bf51c3387f945d10a24bf8b3a4bf2e45c7c7161b8242aafbaf9d3c4b606a",
+      "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz",
+      "kind": "npm-tarball",
+      "package": "tesseract.js",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "registryIntegrity": "sha512-exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA=="
+    },
+    {
+      "path": "licenses/tesseract.js/LICENSE.md",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "kind": "code-license",
+      "package": "tesseract.js",
+      "version": "7.0.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz"
+    },
+    {
+      "path": "archives/tesseract.js-core-7.0.0.tgz",
+      "bytes": 16935308,
+      "sha256": "ba584355515eaff877552022853c0e71f2cb70466e759d1d6940484929718ee0",
+      "url": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz",
+      "kind": "npm-tarball",
+      "package": "tesseract.js-core",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "registryIntegrity": "sha512-WnNH518NzmbSq9zgTPeoF8c+xmilS8rFIl1YKbk/ptuuc7p6cLNELNuPAzcmsYw450ca6bLa8j3t0VAtq435Vw=="
+    },
+    {
+      "path": "licenses/tesseract.js-core/LICENSE",
+      "bytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "kind": "code-license",
+      "package": "tesseract.js-core",
+      "version": "7.0.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz"
+    },
+    {
+      "path": "archives/tr46-0.0.3.tgz",
+      "bytes": 64681,
+      "sha256": "164ae1eb32cea353551bbc7f9358dcaae4ffabbe65ec37a92ca464a9570a2a0a",
+      "url": "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz",
+      "kind": "npm-tarball",
+      "package": "tr46",
+      "version": "0.0.3",
+      "license": "MIT",
+      "registryIntegrity": "sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw=="
+    },
+    {
+      "path": "archives/wasm-feature-detect-1.9.0.tgz",
+      "bytes": 8247,
+      "sha256": "c56c60a94f74cde3fd08abc609fc9ef97683b501acd40c2bc7eaf5ad2632c5b3",
+      "url": "https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.9.0.tgz",
+      "kind": "npm-tarball",
+      "package": "wasm-feature-detect",
+      "version": "1.9.0",
+      "license": "Apache-2.0",
+      "registryIntegrity": "sha512-zonE+xlIIYtxPy++L24ow0hAD8CICb4+FgPyROd3buyXIqsJvUEDkBgfCCoXOd1Hu3DUr0GOfnPIdcGV+YpNaA=="
+    },
+    {
+      "path": "licenses/wasm-feature-detect/LICENSE",
+      "bytes": 11341,
+      "sha256": "bcf29b4fd3ec2cb5f9d40a0866da446f6da62170d2ccedf4aeca9cf9406dd20c",
+      "kind": "code-license",
+      "package": "wasm-feature-detect",
+      "version": "1.9.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.9.0.tgz"
+    },
+    {
+      "path": "archives/webidl-conversions-3.0.1.tgz",
+      "bytes": 4727,
+      "sha256": "e4dfc34b40947c2cf0038cd95fa6de21f4dac93224a7ad8e169205f5c2e22da8",
+      "url": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz",
+      "kind": "npm-tarball",
+      "package": "webidl-conversions",
+      "version": "3.0.1",
+      "license": "BSD-2-Clause",
+      "registryIntegrity": "sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ=="
+    },
+    {
+      "path": "licenses/webidl-conversions/LICENSE.md",
+      "bytes": 1323,
+      "sha256": "a889cc4dbee2ae172c179856b25d75b0b7a5a136e1b97109b9b590b2ff1a879c",
+      "kind": "code-license",
+      "package": "webidl-conversions",
+      "version": "3.0.1",
+      "sourcePackageUrl": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz"
+    },
+    {
+      "path": "archives/whatwg-url-5.0.0.tgz",
+      "bytes": 11073,
+      "sha256": "b09dc471f573a876eeac3902b8c1da62af5cdbbca2c6fba4a06f119f89cb7ed3",
+      "url": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz",
+      "kind": "npm-tarball",
+      "package": "whatwg-url",
+      "version": "5.0.0",
+      "license": "MIT",
+      "registryIntegrity": "sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw=="
+    },
+    {
+      "path": "licenses/whatwg-url/LICENSE.txt",
+      "bytes": 1088,
+      "sha256": "6b7a1792144374d84dc5ed3655b8bbe2754d06f4f1f64a9fb8b9de2d6f448b85",
+      "kind": "code-license",
+      "package": "whatwg-url",
+      "version": "5.0.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz"
+    },
+    {
+      "path": "archives/zlibjs-0.3.1.tgz",
+      "bytes": 1119325,
+      "sha256": "f0f47a703ce0ec4f254c1ae5da122cb02cc8048088d8064eb793a1c60d78521b",
+      "url": "https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz",
+      "kind": "npm-tarball",
+      "package": "zlibjs",
+      "version": "0.3.1",
+      "license": "MIT",
+      "registryIntegrity": "sha512-+J9RrgTKOmlxFSDHo0pI1xM6BLVUv+o0ZT9ANtCxGkjIVCCUdx9alUF8Gm+dGLKbkkkidWIHFDZHDMpfITt4+w=="
+    },
+    {
+      "path": "licenses/zlibjs/LICENSE",
+      "bytes": 1222,
+      "sha256": "131afe3f7bdce1698beb292fb8de1a968de01bce876122a60ef5db230471c866",
+      "kind": "code-license",
+      "package": "zlibjs",
+      "version": "0.3.1",
+      "sourcePackageUrl": "https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz"
+    },
+    {
+      "path": "runtime/js/tesseract.min.js",
+      "bytes": 62961,
+      "sha256": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e",
+      "kind": "browser-code",
+      "package": "tesseract.js",
+      "version": "7.0.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz"
+    },
+    {
+      "path": "runtime/js/worker.min.js",
+      "bytes": 111307,
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+      "kind": "browser-code",
+      "package": "tesseract.js",
+      "version": "7.0.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz"
+    },
+    {
+      "path": "runtime/core/tesseract-core-lstm.wasm.js",
+      "bytes": 3896484,
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+      "kind": "browser-core-with-embedded-wasm",
+      "package": "tesseract.js-core",
+      "version": "7.0.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz"
+    },
+    {
+      "path": "runtime/core/tesseract-core-simd-lstm.wasm.js",
+      "bytes": 3899472,
+      "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+      "kind": "browser-core-with-embedded-wasm",
+      "package": "tesseract.js-core",
+      "version": "7.0.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz"
+    },
+    {
+      "path": "runtime/core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "bytes": 3905767,
+      "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+      "kind": "browser-core-with-embedded-wasm",
+      "package": "tesseract.js-core",
+      "version": "7.0.0",
+      "sourcePackageUrl": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz"
+    },
+    {
+      "path": "sources/tessdata-fast-commit.json",
+      "bytes": 4358,
+      "sha256": "8b63053ad3bdd7b131b45c8364d6c289ece15972678dab4392ee11c76dd42706",
+      "url": "https://api.github.com/repos/tesseract-ocr/tessdata_fast/commits/main",
+      "kind": "source-version"
+    },
+    {
+      "path": "runtime/lang/eng.traineddata",
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+      "kind": "language-model",
+      "repository": "tesseract-ocr/tessdata_fast",
+      "version": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "language": "eng",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "runtime/lang/chi_sim.traineddata",
+      "bytes": 2469156,
+      "sha256": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/chi_sim.traineddata",
+      "kind": "language-model",
+      "repository": "tesseract-ocr/tessdata_fast",
+      "version": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "language": "chi_sim",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "licenses/tessdata_fast/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE",
+      "kind": "model-license-and-attribution",
+      "version": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "licenses/tessdata_fast/README.md",
+      "bytes": 4353,
+      "sha256": "22fee9835bff02fb7013aa9786a2144ae3d4c219083089375985a62808e7215e",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/README.md",
+      "kind": "model-license-and-attribution",
+      "version": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "sources/naptha--tesseract.js-commit.json",
+      "bytes": 10456,
+      "sha256": "034f6d0b368e675c5beb38dc4e5567c822431f51a912c1069986111e60f185d7",
+      "url": "https://api.github.com/repos/naptha/tesseract.js/commits/master",
+      "kind": "source-version"
+    },
+    {
+      "path": "sources/naptha--tesseract.js/README.md",
+      "bytes": 11163,
+      "sha256": "ad7f6a92126e6995d8ce85f08b5010862e01d5938fb8539b7ed0711b687cda4b",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js/a1ca80d9e31c34512d0ded75ff8821ddcf3f2f91/README.md",
+      "kind": "official-source",
+      "repository": "naptha/tesseract.js",
+      "version": "a1ca80d9e31c34512d0ded75ff8821ddcf3f2f91",
+      "optional": false
+    },
+    {
+      "path": "sources/naptha--tesseract.js/docs/api.md",
+      "bytes": 14875,
+      "sha256": "43866f35c16fb2172ce2cd00d467ebb82f74e782a8da1e18234daf1d9bb278f3",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js/a1ca80d9e31c34512d0ded75ff8821ddcf3f2f91/docs/api.md",
+      "kind": "official-source",
+      "repository": "naptha/tesseract.js",
+      "version": "a1ca80d9e31c34512d0ded75ff8821ddcf3f2f91",
+      "optional": false
+    },
+    {
+      "path": "sources/naptha--tesseract.js/docs/local-installation.md",
+      "bytes": 2511,
+      "sha256": "6db027a844b206f42e844508cff6b5d576dccdb12b5ed67a3587d4fa010652da",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js/a1ca80d9e31c34512d0ded75ff8821ddcf3f2f91/docs/local-installation.md",
+      "kind": "official-source",
+      "repository": "naptha/tesseract.js",
+      "version": "a1ca80d9e31c34512d0ded75ff8821ddcf3f2f91",
+      "optional": false
+    },
+    {
+      "path": "sources/RapidAI--RapidOCR-commit.json",
+      "bytes": 9239,
+      "sha256": "7638120de991d8c479a6c0899d76e0e5a06b595a58367bd93b4df07319e59483",
+      "url": "https://api.github.com/repos/RapidAI/RapidOCR/commits/main",
+      "kind": "source-version"
+    },
+    {
+      "path": "sources/RapidAI--RapidOCR/README.md",
+      "bytes": 11938,
+      "sha256": "7bc89a454369b04f055731f1a66266de1ba1c6627af372884f37e4bccb84e90b",
+      "url": "https://raw.githubusercontent.com/RapidAI/RapidOCR/f65c7da00e72c19c258245e8e0e5f33af14488be/README.md",
+      "kind": "official-source",
+      "repository": "RapidAI/RapidOCR",
+      "version": "f65c7da00e72c19c258245e8e0e5f33af14488be",
+      "optional": false
+    },
+    {
+      "path": "sources/RapidAI--RapidOCR/LICENSE",
+      "bytes": 11422,
+      "sha256": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+      "url": "https://raw.githubusercontent.com/RapidAI/RapidOCR/f65c7da00e72c19c258245e8e0e5f33af14488be/LICENSE",
+      "kind": "official-source",
+      "repository": "RapidAI/RapidOCR",
+      "version": "f65c7da00e72c19c258245e8e0e5f33af14488be",
+      "optional": false
+    },
+    {
+      "path": "sources/RapidAI--RapidOCR/MODEL_LICENSES.md",
+      "url": "https://raw.githubusercontent.com/RapidAI/RapidOCR/f65c7da00e72c19c258245e8e0e5f33af14488be/MODEL_LICENSES.md",
+      "status": 404,
+      "available": false,
+      "kind": "official-source",
+      "repository": "RapidAI/RapidOCR",
+      "version": "f65c7da00e72c19c258245e8e0e5f33af14488be",
+      "optional": true
+    },
+    {
+      "path": "samples/samples.json",
+      "bytes": 2431,
+      "sha256": "98ed610246e4071e10ddcbad4bededc3930218414aa4b7502bb404f067f0a12f",
+      "kind": "synthetic-input",
+      "originalPath": "output/2026-10-07-offline-ocr-sample/samples.json"
+    },
+    {
+      "path": "samples/english.png",
+      "bytes": 18321,
+      "sha256": "bb318278d4af0cf9eb82a2be90ee2370b02133ba50189da6886ef52b8b6167f9",
+      "kind": "synthetic-input",
+      "originalPath": "output/2026-10-07-offline-ocr-sample/english.png"
+    },
+    {
+      "path": "samples/simplified.png",
+      "bytes": 19750,
+      "sha256": "c037742cdb88a231400d893a1997a6147d67d20afaa8d15558d4cbcebf720a25",
+      "kind": "synthetic-input",
+      "originalPath": "output/2026-10-07-offline-ocr-sample/simplified.png"
+    },
+    {
+      "path": "samples/mixed.png",
+      "bytes": 19426,
+      "sha256": "ab309834e69e1f66635e60870dacd51af7ee111ab442fb0f9fa87a29489a6087",
+      "kind": "synthetic-input",
+      "originalPath": "output/2026-10-07-offline-ocr-sample/mixed.png"
+    },
+    {
+      "path": "samples/blank.png",
+      "bytes": 4553,
+      "sha256": "7608e4469926b50f964fc71a9bd3bc2fc836bac69032fec45af260b7e581bad4",
+      "kind": "synthetic-input",
+      "originalPath": "output/2026-10-07-offline-ocr-sample/blank.png"
+    },
+    {
+      "path": "samples/invalid.png",
+      "bytes": 5,
+      "sha256": "74f81fe167d99b4cb41d6d0ccda82278caee9f3e2f25d5e5a3936ff3dcec60d0",
+      "kind": "synthetic-input",
+      "originalPath": "output/2026-10-07-offline-ocr-sample/invalid.png"
+    }
+  ],
+  "sources": [
+    {
+      "repository": "naptha/tesseract.js",
+      "commit": "a1ca80d9e31c34512d0ded75ff8821ddcf3f2f91"
+    },
+    {
+      "repository": "RapidAI/RapidOCR",
+      "commit": "f65c7da00e72c19c258245e8e0e5f33af14488be"
+    }
+  ],
+  "modelCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+  "runtimeBytes": 18458235,
+  "archiveBytes": 18869027
+}

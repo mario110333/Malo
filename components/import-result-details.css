@@ -1,0 +1,10 @@
+.import-result-details section { margin-top: 18px; }
+.import-result-details h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: 13px; }
+.import-result-details h3 span, .import-result-details small { color: var(--muted-foreground); font-size: 12px; font-weight: 400; }
+.import-result-details ul { list-style: none; margin: 0; padding: 0; }
+.import-result-details li { padding: 10px 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.import-result-details li strong { font-size: 13px; }
+.import-result-details li > small { margin-left: 8px; }
+.import-result-details p { margin: 5px 0; font-size: 12px; white-space: normal; }
+.import-result-path { color: var(--muted-foreground); overflow-wrap: anywhere; }
+.import-result-details button { margin-top: 6px; }

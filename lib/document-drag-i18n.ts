@@ -1,0 +1,15 @@
+export const documentDragMessages = {
+  '读取所选资料失败，原阅读现场保持不变。': ['Selected documents could not be read. Your reading context is retained.', '讀取所選資料失敗，原閱讀現場保持不變。'],
+  '拖拽来源已失效，请重新拖动。': ['The drag source is no longer valid. Start a new drag.', '拖曳來源已失效，請重新拖曳。'],
+  '拖拽来源或目标已变化，请重试。': ['The source or destination changed. Try again.', '拖曳來源或目標已變更，請重試。'],
+  '库内位置已变化，请重新检查后操作。': ['The library location changed. Review it before continuing.', '庫內位置已變更，請重新檢查後操作。'],
+  '原文件夹已变化，无法安全整理或撤销。': ['The original folder changed. Organizing or undoing is unavailable.', '原資料夾已變更，無法安全整理或復原。'],
+  '当前操作尚未完成，请结束输入或关闭对话框后重试。': ['Finish the current input or close the dialog, then try again.', '目前操作尚未完成，請結束輸入或關閉對話框後重試。'],
+  '整理未保存，原库内位置保持不变。': ['The move was not saved. Original library locations are retained.', '整理未儲存，原庫內位置保持不變。'],
+  '保存或输入需要处理，原阅读现场保持不变。': ['Resolve the save or input issue first. Your reading context is retained.', '儲存或輸入需要處理，原閱讀現場保持不變。'],
+  '此处不能放置资料，请选择阅读区或资料库文件夹。': ['Drop documents in a reading area or a library folder.', '此處不能放置資料，請選擇閱讀區或資料庫資料夾。'],
+  '松开打开两篇对照': ['Drop to compare two documents', '放開以開啟兩篇對照'],
+  '左栏 · {n} 项': ['Left pane · {n}', '左欄 · {n} 項'],
+  '右栏 · {n} 项': ['Right pane · {n}', '右欄 · {n} 項'],
+  '阅读区 · {n} 项': ['Reading area · {n}', '閱讀區 · {n} 項'],
+} as const;

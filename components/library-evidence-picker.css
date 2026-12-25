@@ -1,0 +1,31 @@
+.malo-evidence-picker .floating-panel-content {
+  display:flex; flex-direction:column; overflow:hidden; min-height:0; padding:0 18px 15px;
+}
+.malo-evidence-sources {display:grid;grid-template-columns:minmax(160px,36%) minmax(0,1fr);min-height:0;gap:16px;height:min(50vh,468px)}
+.malo-evidence-sources section {min-height:0; min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.malo-evidence-sources section:first-child {display:flex;flex-direction:column;gap:9px;padding-right:14px;border-right:1px solid var(--border)}
+.malo-evidence-sources section:first-child>div {min-height:0;overflow:auto;flex:1}
+.malo-evidence-sources label {display:flex;align-items:center;gap:8px;min-width:0;min-height:34px}
+.malo-evidence-sources label span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.malo-evidence-sources label input[type=checkbox]{flex:none;width:16px;height:16px;accent-color:var(--primary)}
+.malo-evidence-sources input:not([type=checkbox]) {min-height:33px;min-width:0;border-radius:7px;border:1px solid var(--border);padding:0 7px;background:var(--paper);color:inherit}
+.malo-evidence-sources fieldset {min-width:0;border:0;padding:6px 0 16px;margin:0}
+.malo-evidence-sources fieldset>div {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.malo-evidence-sources legend {font-size:15px;font-weight:550;overflow-wrap:anywhere}
+.malo-evidence-sources fieldset input {width:76px}
+.malo-evidence-sources fieldset button {margin-left:auto;min-height:32px;min-width:32px}
+.malo-evidence-sources blockquote{margin:8px 0 0;background:var(--hover);padding:8px 12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.68}
+.malo-evidence-picker footer {display:flex;align-items:center;gap:10px;padding-top:12px;flex-wrap:wrap;max-height:35%;overflow:auto}
+.malo-evidence-picker small {color:var(--muted-foreground);margin-right:auto;font-size:13px}
+.malo-evidence-picker output {color:var(--destructive)}
+@media(max-width:670px){
+  .malo-evidence-sources{grid-template-columns:auto;grid-template-rows:40% 1fr;height:66vh}
+  .malo-evidence-sources section:first-child{border:0;padding:0}
+  .malo-evidence-sources section:first-child>small{display:none}
+}
+@media(max-height:470px){
+ .malo-evidence-picker .floating-panel-content{overflow:auto}
+ .malo-evidence-sources{min-height:168px;overflow:auto;grid-template-rows:none;height:auto;display:flex;flex-direction:column;gap:6px}
+ .malo-evidence-sources section{min-height:100px;overflow:visible}
+ .malo-evidence-picker footer {max-height:unset;flex:none}
+}

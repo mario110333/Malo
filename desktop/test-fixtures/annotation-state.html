@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8"><title>Annotation state tests</title></head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { mountAnnotationStateAudit } from '@/tests/support/annotation-state-audit';
+      mountAnnotationStateAudit(new URLSearchParams(location.search).has('collection'));
+    </script>
+  </body>
+</html>

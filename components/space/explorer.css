@@ -1,0 +1,662 @@
+.ms-world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --ms-out: cubic-bezier(0.2, 0.74, 0.22, 1);
+  font-family: var(--font-sans, 'Microsoft YaHei UI'), 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  -webkit-app-region: no-drag;
+  color-scheme: dark;
+  --glass: #112c30e8;
+  --sub: #acc6c5;
+  --hair: #d0ede528;
+  --sheen: #ddfff514;
+  --focus: #a9e5d2;
+  color: #eef9f6;
+  background: radial-gradient(ellipse at 52% 46%, #153739, #0a1b20 75%);
+  isolation: isolate;
+  user-select: none;
+  font-size: 14px;
+  contain: layout paint;
+}
+.ms-world canvas {
+  display: block;
+  touch-action: none;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+.ms-world :is(.ms-sky-top, .ms-sky-bottom) {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 clamp(15px, 2.4vw, 42px);
+  pointer-events: none;
+  z-index: 2;
+}
+.ms-world :is(.ms-sky-top, .ms-sky-bottom) > * {
+  pointer-events: auto;
+}
+.ms-world .ms-sky-top {
+  top: 0;
+  height: 84px;
+  padding-bottom: 6px;
+  background: linear-gradient(#05101469, transparent);
+}
+.ms-world .ms-sky-bottom {
+  bottom: 0;
+  height: 82px;
+  padding-top: 5px;
+  background: linear-gradient(transparent, #04111570);
+}
+.ms-world button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font: inherit;
+  transition:
+    color 0.14s,
+    background-color 0.14s;
+  font-size: 14px;
+  color: #deebe9;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.ms-world button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.ms-world button:disabled {
+  cursor: default;
+}
+.ms-world button svg,
+.ms-world .ms-find svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+.ms-world button:not(:disabled):hover {
+  color: #fff;
+  background-color: #d0f7ef19;
+}
+.ms-world .ms-round,
+.ms-world .ms-tool,
+.ms-world .ms-files-btn,
+.ms-world .ms-mode,
+.ms-world .ms-nav {
+  background: #112b30e0;
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+  box-shadow:
+    0 6px 18px #020c0e18,
+    inset 0 0.5px 0 #edffff0d;
+}
+.ms-world :is(.ms-round, .ms-tool, .ms-files-btn) {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+}
+.ms-world .ms-round {
+  width: 38px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.ms-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: min(calc(50vw - 168px), 445px);
+}
+.ms-title b {
+  font-size: 17px;
+  font-weight: 570;
+  letter-spacing: 0.012em;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ms-title small,
+.ms-world small {
+  font-size: 12.5px;
+  font-weight: 420;
+  color: var(--sub);
+  line-height: 1.55;
+}
+.ms-title small {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ms-top-tools {
+  margin-left: auto;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.ms-mode {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.ms-mode button {
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.ms-world .ms-mode button[aria-pressed='true'] {
+  background: #c7ebdd;
+  color: #103e38;
+  box-shadow: 0 1px 8px #0002;
+  font-weight: 600;
+}
+.ms-world button.ms-files-btn[aria-pressed='true'],
+.ms-world .ms-top-tools button[aria-pressed='true'] {
+  color: #bcf4de;
+  background: #224845;
+}
+.ms-world .ms-key {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: var(--sub);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ms-key .ms-hint-group,
+.ms-world:has(canvas[data-groups]:not([data-groups='0']))
+  .ms-key
+  > :is(.ms-hint-file, i:last-of-type) {
+  display: none;
+}
+.ms-world:has(canvas[data-groups]:not([data-groups='0']))
+  .ms-key
+  .ms-hint-group {
+  display: inline;
+}
+@media (max-width: 1100px) {
+  .ms-world .ms-key .ms-hint-pan {
+    display: none;
+  }
+}
+.ms-key i {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 100%;
+  background: #9acec0ab;
+  margin: 0 13px;
+  vertical-align: middle;
+}
+.ms-files-btn em {
+  font-size: 13px;
+  color: #b9e4d6;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.ms-nav {
+  margin-left: auto;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+}
+.ms-nav button {
+  width: 38px;
+  height: 33px;
+  padding: 0;
+  border-radius: 22px;
+}
+.ms-world .ms-hud {
+  position: absolute;
+  top: 74px;
+  right: clamp(14px, 2.3vw, 40px);
+  bottom: auto;
+  max-height: calc(100% - 154px);
+  width: min(303px, 33%);
+  z-index: 3;
+  background: linear-gradient(145deg, #1c3c4099, transparent 42%), #10292efa;
+  border: 1px solid #b6ddd635;
+  box-shadow:
+    0 16px 55px #02080e36,
+    inset 0 1px 0 #ddfffb09;
+  border-radius: 19px;
+  display: flex;
+  flex-direction: column;
+  padding: 13px 9px 12px;
+  transform-origin: right top;
+}
+.ms-hud-top,
+.ms-find {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px 8px 10px;
+  gap: 8px;
+}
+.ms-hud-top small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ms-hud-top strong {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  font-weight: 560;
+  color: #b9d7d0;
+}
+.ms-hud-top button {
+  width: 29px;
+  height: 29px;
+}
+.ms-find {
+  margin: 0 6px 9px;
+  padding: 7px 10px;
+  background: #07171ba3;
+  border: 1px solid #c6ebe02e;
+  border-radius: 10px;
+  color: #ccddd9;
+}
+.ms-find:focus-within {
+  border-color: #acdcca99;
+}
+.ms-search-row {
+  display: flex;
+  align-items: start;
+  gap: 4px;
+}
+.ms-search-row .ms-find {
+  flex: 1;
+  min-width: 0;
+}
+.ms-world button.ms-ai-find {
+  flex: none;
+  font-size: 12px;
+  gap: 4px;
+  padding: 8px 6px;
+  color: var(--focus);
+}
+.ms-find input {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  background: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  user-select: text;
+}
+.ms-world .ms-find input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.ms-world .ms-find:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px #99e1d221;
+}
+.ms-find input::placeholder {
+  color: #95ada8;
+}
+.ms-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #badfdf47 transparent;
+  padding: 0 7px 4px;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+.ms-world button.ms-read {
+  background: #c6ebdb;
+  color: #173e37;
+  justify-content: flex-start;
+  border-radius: 10px;
+  padding: 9px 12px;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 590;
+}
+.ms-world button.ms-read:hover {
+  background: #ddfff1;
+}
+.ms-world .ms-file button:first-child {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 9px 5px;
+  min-width: 0;
+  align-items: center;
+  font-size: 14px;
+}
+.ms-file button span {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ms-file button small,
+.ms-file button b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 450;
+}
+.ms-file {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 57px;
+}
+.ms-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ms-file button.ms-square {
+  height: 33px;
+  width: 32px;
+  flex: none;
+  color: var(--sub);
+}
+.ms-file button i {
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: #89c8b5;
+}
+.ms-file button i[data-kind='error'] {
+  background: none;
+  border: 1px solid #e9b68f;
+}
+.ms-help p {
+  font-size: 14px;
+  color: #dce9e6;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+.ms-help h3 {
+  border-top: 1px solid var(--hair);
+  padding: 12px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ms-help .ms-update {
+  padding: 12px;
+  width: 100%;
+  font-size: 14px;
+}
+.ms-help small {
+  display: block;
+  margin-bottom: 8px;
+}
+.ms-world .ms-caution {
+  position: absolute;
+  left: 50%;
+  bottom: 75px;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: #bdd8d1;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 5px;
+  justify-content: center;
+  text-align: center;
+  width: max-content;
+  max-width: 92%;
+  pointer-events: none;
+}
+.ms-caution button,
+.ms-caution > span {
+  pointer-events: auto;
+  font-size: 13px;
+  border-radius: 18px;
+  padding: 6px 12px;
+  background: #0d2327e8;
+  border: 1px solid var(--hair);
+  color: #e2dfc7;
+}
+.ms-caution button:hover {
+  background: #1f413e;
+}
+.ms-building {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.ms-building strong {
+  font-size: 20px;
+  font-weight: 510;
+  letter-spacing: 0.05em;
+}
+.ms-building span {
+  color: var(--sub);
+  font-size: 14px;
+}
+.ms-sign {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.ms-sign i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c1eada;
+  animation: ms-phase 0.95s ease-in-out infinite alternate;
+}
+.ms-sign i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+.ms-sign i:nth-child(3) {
+  animation-delay: 0.44s;
+}
+@keyframes ms-phase {
+  from {
+    opacity: 0.24;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 890px) {
+  .ms-title {
+    max-width: calc(50vw - 156px);
+  }
+  .ms-top-tools button span,
+  .ms-key {
+    display: none;
+  }
+  .ms-sky-top .ms-tool {
+    padding: 0;
+    width: 38px;
+  }
+  .ms-world .ms-hud {
+    width: min(300px, 46vw);
+  }
+}
+@media (max-width: 660px), (max-height: 546px) {
+  .ms-world .ms-sky-top,
+  .ms-world .ms-sky-bottom {
+    height: 57px;
+    padding: 0 12px;
+    gap: 7px;
+  }
+  .ms-title {
+    max-width: calc(100vw - 281px);
+  }
+  .ms-title b {
+    font-size: 14px;
+  }
+  .ms-title small {
+    font-size: 11.5px;
+  }
+  .ms-world .ms-hud {
+    top: 54px;
+    max-height: calc(100% - 111px);
+    right: 11px;
+    width: min(300px, 68vw);
+    padding: 7px;
+    border-radius: 13px;
+  }
+  .ms-world .ms-mode {
+    position: static;
+    transform: none;
+    margin-left: auto;
+    padding: 3px;
+  }
+  .ms-mode button {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+  .ms-world .ms-key,
+  .ms-top-tools button span {
+    display: none;
+  }
+  .ms-world .ms-caution {
+    bottom: 56px;
+  }
+  .ms-world :is(.ms-round, .ms-tool) {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  .ms-world .ms-top-tools {
+    margin-left: 0;
+    gap: 5px;
+  }
+  .ms-world .ms-files-btn {
+    height: 34px;
+    padding: 0 10px;
+  }
+}
+.ms-world .ms-evidence {
+  position: absolute;
+  z-index: 6;
+  width: min(344px, calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  padding: 8px;
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  color: inherit;
+  background: #10292efc;
+  box-shadow:
+    0 12px 38px #020a0c52,
+    inset 0 1px #ddfffb0c;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ms-evidence-head,
+.ms-evidence-nav {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+.ms-evidence-head {
+  min-height: 28px;
+  flex-wrap: wrap;
+  padding: 0 7px;
+  font-variant-numeric: tabular-nums;
+}
+.ms-evidence-head b {
+  margin-right: auto;
+  font-weight: 500;
+}
+.ms-world .ms-evidence-head button {
+  padding: 6px 4px;
+  font-size: 12px;
+}
+.ms-evidence-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  align-items: start;
+}
+.ms-evidence-line + .ms-evidence-line {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--hair);
+}
+.ms-world .ms-evidence-open {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 7px;
+  color: inherit;
+}
+.ms-world .ms-evidence-open :is(b, small) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.ms-world .ms-evidence-open b {
+  font-weight: 580;
+  color: var(--focus);
+}
+.ms-world .ms-evidence-open mark {
+  background: #b1e6d626;
+  color: #d0f5e6;
+  border-radius: 3px;
+}
+.ms-world .ms-evidence-open span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+.ms-world .ms-place {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+@media (hover: hover) {
+  .ms-world .ms-evidence-line:not(:hover, :focus-within) .ms-place {
+    opacity: 0.55;
+  }
+}
+.ms-world .ms-side-read {
+  padding: 8px 5px;
+  color: var(--sub);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-world button,
+  .ms-world canvas,
+  .ms-world .ms-sign i {
+    animation: none;
+    transition: none;
+  }
+}

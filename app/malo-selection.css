@@ -1,0 +1,137 @@
+.reader-shell .selection-bubble[popover]:popover-open {
+  display:flex; gap:1px; align-items:center; flex-wrap:nowrap;
+  padding:4px; border-radius:11px; overflow:visible; background:var(--float-surface);
+  font:400 14px/1.4 var(--font-ui, 'Segoe UI Variable Text','Noto Sans SC Variable','Microsoft YaHei UI',sans-serif);
+}
+.reader-shell .selection-bubble :is(button,.action-menu>button) {
+  display:inline-flex; align-items:center; justify-content:center; border:none;
+  background:transparent; color:var(--foreground); border-radius:7px;
+  gap:6px; min-height:32px; min-width:32px; white-space:nowrap; padding:0 9px; font:inherit;
+}
+.reader-shell .selection-bubble button:is(:hover,[aria-expanded=true]) {background:var(--secondary);}
+.reader-shell .selection-bubble .action-menu>button[data-icon-only=true] {gap:0;}
+.reader-shell .selection-bubble:has(.highlight-split)>button:has([data-symbol=selectionAI])::before {
+  content:""; height:15px; width:1px; background:var(--float-border); position:absolute; left:-2px;
+}
+.reader-shell .selection-bubble>button:has([data-symbol=selectionAI]) {position:relative;color:var(--primary);margin-inline-start:3px;}
+.reader-shell .selection-bubble .highlight-split {border:0;align-items:center;gap:0;}
+.reader-shell .selection-bubble .highlight-split>button {padding-inline-end:1px;}
+.reader-shell .selection-bubble .highlight-split>.annotation-color-picker {border:0;}
+.reader-shell .selection-bubble .annotation-color-picker>button {font-size:0;gap:0;min-width:20px;padding-inline:3px;}
+.reader-shell .selection-bubble .annotation-color-picker>button svg {width:13px;height:13px;}
+.selection-pen {position:relative;display:grid;}
+.selection-pen i {height:2px;position:absolute;inset:auto 0 -3px;border-radius:3px;outline:1px solid color-mix(in srgb,var(--foreground) 12%,transparent);}
+.highlight-label {display:grid;place-items:center;}
+.highlight-label>span {grid-area:1/1;}
+.highlight-label>span[aria-hidden] {visibility:hidden;}
+.reader-shell .selection-bubble[data-compact]>button,.reader-shell .selection-bubble[data-compact] .highlight-split>button {
+  font-size:0;gap:0;padding-inline:5px;
+}
+.selection-bubble[data-compact] .highlight-label {display:none;}
+.reader-shell .selection-bubble[data-compact] .selection-more>button {padding-inline:4px;}
+.reader-shell .selection-bubble[popover][data-tight]:popover-open {flex-wrap:wrap;justify-content:center;}
+.reader-shell .selection-bubble.selection-fallback[popover]:popover-open {
+  width:17em; flex-wrap:wrap; justify-content:center;
+}
+.selection-fallback > output {
+  flex-basis:100%; min-width:0; padding-block:2px; text-align:center; text-wrap:balance;
+  overflow-wrap:anywhere; user-select:none; color:var(--muted-foreground);
+}
+.selection-fallback:not([data-tight]) > output > :last-child,
+.selection-fallback[data-tight] > output > :first-child {display:none;}
+.reader-shell .selection-fallback[data-tight][popover]:popover-open {
+  min-width:66px; padding:2px; gap:0;
+}
+.selection-fallback[data-tight] > output {padding-block:0;line-height:1.25;}
+.reader-shell .selection-bubble[data-tight] button {min-width:28px;min-height:28px;padding-inline:4px;}
+.reader-shell .selection-more .action-menu-popup[popover] {width:162px;max-width:calc(100vw - 16px);padding:5px;border-radius:12px;}
+.reader-shell .selection-more .action-menu-popup button {
+  width:100%; padding:0 9px; min-height:35px; gap:10px; font-size:14px;justify-content:flex-start;
+}
+.selection-more .menu-command-label {display:inline-flex;align-items:center;gap:10px;}
+.selection-more .menu-command-check {margin-inline-start:auto;}
+.selection-more .action-menu-popup .action-menu>button>svg:last-child {margin-inline-start:auto;transform:rotate(90deg);}
+.selection-more .action-menu-popup .action-menu:has([data-side=right])>button>svg:last-child {transform:rotate(-90deg);}
+.selection-more :is([aria-pressed=true],[aria-pressed=mixed]) :is([data-symbol=bold],[data-symbol=italic]) {border-bottom:2px solid var(--primary);}
+.selection-more [aria-pressed=mixed] :is([data-symbol=bold],[data-symbol=italic]) {border-bottom-style:dashed;}
+.reader-shell .annotation-color-menu[popover] {max-height:min(380px,calc(100vh - 18px));overflow-y:auto;overscroll-behavior:contain;}
+.reader-shell .selection-bubble .annotation-color-menu button {width:100%;justify-content:flex-start;gap:9px;font-size:14px;}
+.reader-shell .annotation-color-menu button svg[data-symbol=saved] {margin-inline-start:auto;color:var(--primary);}
+.reader-shell .selection-bubble .annotation-color-menu .annotation-menu-actions {display:grid;}
+.reader-shell:has(.comment-composer[open],.settings-window[open]) .selection-bubble {visibility:hidden;}
+.reader-shell .comment-composer::backdrop {background:transparent;}
+.reader-shell .task-dialog:is(.comment-composer,.comment-guard) {
+  padding:14px 16px;border-radius:14px;width:min(332px,calc(100vw - 16px));max-height:calc(100vh - 16px);
+  background:var(--float-surface);box-shadow:var(--float-shadow);border:1px solid var(--float-border);
+}
+.reader-shell .comment-composer[data-side] {position:fixed;margin:0;bottom:auto;right:auto;transform:none;}
+.reader-shell .comment-composer .task-dialog-head {padding:0;min-height:30px;margin:-4px -7px 10px 0;border:none;}
+.reader-shell .comment-composer h2 {display:flex;align-items:center;gap:8px;font-size:16px;font-weight:570;}
+.reader-shell .comment-composer h2 svg {color:var(--primary);}
+.reader-shell .task-dialog:is(.comment-composer,.comment-guard) .task-dialog-body {padding:0;margin:0;}
+.reader-shell .comment-composer blockquote {
+  margin:0 0 12px; border-left:2px solid var(--primary); padding-left:10px;
+  font-size:14px; color:var(--muted-foreground); max-height:4.5em; overflow:auto;overflow-wrap:anywhere;
+}
+.reader-shell .comment-composer textarea {min-height:0;height:80px;background:var(--paper);font-size:14.5px;line-height:1.67;resize:none;padding:8px 10px;}
+.reader-shell .task-dialog:is(.comment-composer,.comment-guard) .task-dialog-actions {padding:0;border:none;gap:7px;margin-top:14px;}
+.reader-shell .task-dialog .hold-comment {margin-inline-end:auto;color:var(--primary);}
+.reader-shell .task-dialog.comment-guard {width:min(354px,calc(100vw - 16px));border-radius:18px;padding:22px 23px;}
+.reader-shell .comment-guard .task-dialog-head {border:none;padding:0;margin-bottom:10px;}
+.reader-shell .comment-guard h2 {font-weight:610;font-size:18px;}
+.malo-notes .note-sources {max-height:28%;overflow:auto;overscroll-behavior:contain;}
+.malo-notes .note-sources label {display:block;padding:5px;overflow-wrap:anywhere;}
+.malo-notes .note-sources small {display:block;color:var(--muted-foreground);padding-left:20px;}
+
+
+.reader-shell .reader-scroll.with-annotation-pins {position:relative;}
+.reader-shell .reader-scroll>.malo-annotation-pin {
+  position:absolute; display:inline-grid;place-items:center; z-index:1;
+  width:24px;height:24px; border-radius:6px; padding:0; color:var(--primary);
+}
+.reader-shell .reader-scroll>.malo-annotation-pin:hover {background:var(--secondary);}
+.reader-shell .reader-scroll>.malo-annotation-pin[data-resolved=true] {color:var(--muted-foreground);}
+.reader-shell .annotation-card[data-current] {outline:1px solid var(--primary);outline-offset:-1px;}
+.reader-shell .annotation-relink {display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+.reader-shell .annotation-relink button {color:var(--primary);font-size:13px;}
+.reader-shell .annotation-relink .annotation-candidate {display:block;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:5px;}
+.reader-shell .comment-guard .task-dialog-body {overflow-wrap:anywhere;}
+.reader-shell :is(.comment-guard,.annotation-relink) mark {background:var(--secondary);color:var(--primary);}
+
+/* 01-06 D. Keep the quoted item, side effects and safe keyboard target together. */
+.reader-shell .task-dialog.comment-guard.delete-annotation[open] {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
+  background:var(--paper);width:min(504px,calc(100vw - 20px));padding:18px 21px 20px;gap:2px 15px;
+  align-items:center;border-radius:14px;overflow:auto;color:var(--heading);
+}
+.reader-shell .task-dialog.delete-annotation .task-dialog-head,
+.reader-shell .task-dialog.delete-annotation .task-dialog-body {display:contents;}
+.reader-shell .task-dialog.delete-annotation h2 {
+  grid-area:2/1;align-self:flex-start;line-height:1.45;font-weight:570;font-size:16px;
+}
+.reader-shell .delete-annotation .annotation-excerpt {
+  grid-area:1/1/2/-1;display:flex;align-items:center;gap:9px;font:400 14px/1.6 var(--malo-ui);
+  padding:0 0 12px;margin:0 0 13px;border-bottom:1px solid var(--border);color:var(--foreground);
+}
+.delete-annotation .annotation-excerpt .malo-icon {color:var(--primary);flex:none;}
+.delete-annotation .annotation-excerpt span {
+  overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+.reader-shell .delete-annotation .task-dialog-body>:is(p,small) {
+  grid-column:1;font:400 12.8px/1.55 var(--malo-ui);overflow-wrap:anywhere;
+  color:var(--muted-foreground);margin:0;white-space:normal;
+}
+.reader-shell .task-dialog.comment-guard.delete-annotation .task-dialog-actions {
+  grid-area:2/2/5/3;display:flex;flex-wrap:wrap;margin:0;gap:12px;
+}
+.reader-shell .comment-guard .task-dialog-actions .keep-comment:focus {outline:2px solid var(--focus);outline-offset:2px;}
+.reader-shell .delete-annotation .task-dialog-actions button {
+  min-height:34px;padding:6px 12px;font:500 14px/1.45 var(--malo-ui);border-radius:7px;
+}
+.reader-shell .delete-annotation .task-dialog-actions .confirm-delete {color:var(--paper);background:var(--danger);}
+.reader-shell .delete-annotation .task-dialog-actions .confirm-delete:hover {filter:brightness(1.09);}
+@media (max-width:479px) {
+  .reader-shell .task-dialog.comment-guard.delete-annotation[open] {display:flex;align-items:stretch;padding:15px 18px;gap:4px;}
+  .reader-shell .task-dialog.comment-guard.delete-annotation .annotation-excerpt {order:-1;}
+  .reader-shell .task-dialog.comment-guard.delete-annotation .task-dialog-actions {margin:10px 0 0;}
+}

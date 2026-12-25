@@ -1,0 +1,334 @@
+/* The frame, rail and title share the same fixed material. Only the desk and
+   its selected tab paint paper. No bitmap content in the reading area. */
+:root {
+  --malo-ui: "Segoe UI Variable Text","Segoe UI","MiSans","Noto Sans SC","Noto Sans SC Variable","PingFang SC","Microsoft YaHei UI",sans-serif;
+  --malo-page: cubic-bezier(.21,.55,.24,1);
+  --malo-text: cubic-bezier(.2,.62,.23,1);
+  --malo-layer: cubic-bezier(.2,.72,.2,1);
+  --malo-edge: cubic-bezier(.23,1,.32,1);
+}
+main.reader-shell[data-theme] {
+  --inset: 13.25px;
+  --cap: 58.75px;
+  --tab-h: 45.5px;
+  --tools-h: 52.41px;
+  --foot-h: 56px;
+  --frame-gap: 16.41px;
+  --rail-w: 64px;
+  --sidebar: var(--resizing-library, var(--library-width));
+  --sys-w: 138px;
+  --hit: 32px;
+  --ui-size: 15.048px;
+  --nav-w: 79px;
+  position:relative;
+  display:grid;
+  isolation:isolate;
+  grid-template-columns:var(--sidebar) minmax(0,1fr);
+  grid-template-rows:var(--cap) minmax(0,1fr);
+  width:100%;
+  height:100dvh;
+  overflow:hidden;
+  margin:0;
+  padding:0 var(--inset) var(--inset) 0;
+  background:var(--frame);
+  box-shadow:inset 0 0 0 1px #213b3912;
+  border:0;
+  border-radius:14px;
+  color:var(--foreground);
+  font:400 var(--ui-size)/1.48 var(--malo-ui);
+  letter-spacing:0;
+  gap:0;
+  container-type:normal;
+}
+main.reader-shell[data-native=false] { --sys-w: 0px; }
+main.reader-shell[data-collapsed=true] { --sidebar:var(--rail-w); }
+main.reader-shell[data-theme]::before {
+  content:""; position:absolute;inset:0;z-index:-1;
+  opacity:.05;pointer-events:none;background-image:var(--frame-grain);
+  background-size:var(--grain-size) var(--grain-size);
+  mix-blend-mode:multiply;
+}
+main.reader-shell[data-theme=dark]::before { mix-blend-mode:screen; filter:contrast(.69); }
+main.reader-shell[data-theme=dark] { box-shadow:inset 0 0 0 1px #eeeeee0f; }
+/* Windows already clips and outlines the outside of the window. Carry the
+   grain right to that outline instead of exposing a second rounded rim. */
+main.reader-shell[data-native=true][data-theme] {border-radius:0;box-shadow:none;}
+main.reader-shell[data-sizing-library] { user-select:none; cursor:col-resize; }
+.reader-shell .malo-paper {
+  grid-area:2/2;
+  display:grid;
+  grid-template-rows:var(--tools-h) minmax(0,1fr);
+  min-width:0;min-height:0;
+  position:relative;
+  background:var(--paper);
+  border-radius:14px;
+  box-shadow:var(--sheet-shadow);
+  transition:box-shadow 180ms var(--malo-edge);
+  overflow:clip;
+  container:desk / inline-size;
+}
+.reader-shell .malo-paper > .workspace {
+  display:flex; align-items:stretch; min-height:0;min-width:0;
+  width:100%;height:100%; padding:0; margin:0; border:0; border-radius:0;
+  background:none;box-shadow:none;overflow:hidden;
+}
+.reader-shell .malo-paper .workspace>.reading-stage {
+  display:flex;flex-direction:column;flex:1;
+  position:relative;min-width:0;min-height:0;
+  border:0;border-radius:0;box-shadow:none;margin:0;padding:0;overflow:hidden;
+  background:var(--paper);
+}
+.reader-shell .malo-paper .comparison-reader {
+  flex:1; width:100%; min-height:0;min-width:0; height:100%; display:flex;
+  margin:0; padding:0; border:0; border-radius:0; background:none;
+}
+/* Keep display in globals.css so compact previews can switch to a single pane. */
+.reader-shell .malo-paper .comparison-reader>.comparison-columns {
+  flex:1; min-height:0;min-width:0; padding:0; margin:0;
+  grid-template-rows:minmax(0,1fr); gap:0; background:none;
+}
+.reader-shell .malo-paper .comparison-columns>.compare-pane {
+  flex-direction:column; min-width:0;min-height:0;
+  position:relative; overflow:hidden; padding:0; margin:0;
+  border:0;border-radius:0; background:none; box-shadow:none;
+  container:reading-pane / inline-size;
+}
+.malo-paper .compare-body, .malo-paper .document-panels {
+  min-height:0; min-width:0; flex:1; margin:0; border:0; border-radius:0;
+}
+.malo-paper .pane-replacement {
+  position:absolute; z-index:5; bottom:calc(var(--foot-h) + 12px);left:50%;
+  transform:translateX(-50%);max-width:96%; padding:3px 8px; border-radius:9px;
+  display:flex;align-items:center;white-space:nowrap; background:var(--float-surface);
+  box-shadow:var(--float-shadow); color:var(--foreground);
+}
+.malo-paper .pane-replacement output { overflow:hidden; text-overflow:ellipsis; }
+.reader-shell .malo-icon, .malo-icon {
+  flex:none; display:inline-block; vertical-align:middle; pointer-events:none;
+  width:attr(width px, 16px); height:attr(height px, 16px); color:inherit;
+}
+.malo-art { position:relative;display:inline-flex;align-items:center;flex:none;vertical-align:middle;pointer-events:none; }
+.malo-art > svg { width:100%;height:100%; }
+.malo-art > .malo-dark-art, :root:has(.reader-shell.theme-dark) .malo-art>.malo-light-art { display:none; }
+:root:has(.reader-shell.theme-dark) .malo-art>.malo-dark-art { display:block; }
+.malo-unsaved { display:inline-block; width:6.5px; height:6.5px; border-radius:50%; background:var(--dirty); flex:none; }
+.reader-shell :is(.malo-titlebar,.malo-tools,.malo-library,.malo-edges,.chapter-rail) button:not(.menu-command) {
+  display:inline-flex; align-items:center; justify-content:center; gap:.42em;
+  padding:0 .48em; min-height:var(--hit);min-width:var(--hit);
+  background:transparent; color:inherit; font:inherit; white-space:nowrap;
+  border:0; border-radius:7px; box-shadow:none; letter-spacing:inherit;
+  cursor:default;user-select:none;
+  transition:background-color 100ms var(--malo-edge),color 100ms var(--malo-edge),box-shadow 100ms var(--malo-edge);
+}
+.reader-shell :is(.malo-titlebar,.malo-tools,.malo-library,.malo-edges,.chapter-rail) button:hover:not(:disabled,[aria-disabled=true],[role=tab]) {
+  background:var(--secondary);
+}
+.reader-shell :is(.malo-titlebar,.malo-tools,.malo-library,.malo-edges,.chapter-rail) button:active:not(:disabled,[aria-disabled=true],[role=tab]) {
+  background:var(--pressed);
+}
+.reader-shell :is(.malo-titlebar,.malo-tools,.malo-library,.malo-edges,.chapter-rail) button:is(:disabled,[aria-disabled=true]) {
+  color:var(--malo-disabled); opacity:1; cursor:default;
+}
+.reader-shell[data-input=keyboard] :is(button,[role=separator],[role=treeitem],a,input,select):focus-visible {
+  outline:2px solid var(--focus);outline-offset:-2px;
+}
+.reader-shell [hidden] { display:none !important; }
+.reader-shell .malo-titlebar {
+  grid-area:1/1/2/-1; display:grid;
+  grid-template-columns:subgrid;
+  position:relative; z-index:4; height:var(--cap); min-width:0;
+  align-items:stretch; user-select:none; color:var(--foreground);
+}
+.reader-shell header.malo-titlebar:focus {outline:none;}
+.malo-brand,.malo-access,.malo-tab-group,.malo-tab-strip,.malo-tab {
+  display:flex; align-items:center; min-width:0;
+}
+.malo-titlebar .malo-brand { height:var(--cap); padding-inline:var(--frame-gap); }
+.reader-shell .malo-brand .action-menu > button {
+  padding-inline:4px; gap:.38em; font:635 1.51em/1.48 var(--malo-ui);
+  letter-spacing:-.04em; height:1.9em; color:var(--heading);
+}
+.reader-shell .malo-brand .action-menu .action-menu-label {
+  display:flex;align-items:center;color:var(--heading);font:inherit;flex:none;overflow:visible;
+  --sea:#3d7975;
+}
+.reader-shell[data-theme=dark] .malo-brand .action-menu .action-menu-label {--sea:#91c9c0;}
+.reader-shell .malo-brand .action-menu .action-menu-label .malo-wordmark {
+  width:48.6px;height:auto;aspect-ratio:310 / 136;flex:none;display:block;stroke:none;
+  pointer-events:none;color:inherit;transform:none;
+}
+.malo-brand img {width:1.26em;height:1.26em;border-radius:27%;}
+.reader-shell .malo-brand .library-toggle { padding:0; width:var(--hit); color:var(--muted-foreground); }
+.reader-shell[data-collapsed=true]:not([data-overlay=true]) .malo-brand { padding:0;justify-content:center; }
+.reader-shell[data-collapsed=true]:not([data-overlay=true]) .malo-brand :is(.action-menu-label, .action-menu>button>svg,.malo-grab) { display:none; }
+.malo-titlebar .window-controls {
+  position:absolute; top:0;right:calc(-1 * var(--inset));display:flex;
+  margin:0; padding:0 var(--resize-edge,0px) 0 0; width:var(--sys-w); height:var(--cap); border:none;
+  align-items:flex-start; gap:0;
+  -webkit-app-region:no-drag; app-region:no-drag;
+}
+.reader-shell .malo-titlebar .window-controls button {
+  width:calc(var(--sys-w)/3); min-width:28px; align-self:flex-end;
+  height:calc(100% - var(--resize-edge,0px)); padding:0 0 var(--resize-edge,0px);
+  border-radius:0; background:none; transition:none;
+}
+.reader-shell .malo-titlebar .window-controls button:last-child {
+  width:calc(var(--sys-w)/3 - var(--resize-edge,0px)); padding-left:var(--resize-edge,0px);
+}
+.reader-shell .malo-titlebar .window-controls button:last-child:hover:not(:disabled) {
+  background:#c74141; color:white;
+}
+.malo-titlebar .malo-grab { flex:1; align-self:stretch; min-width:0; }
+.malo-titlebar > .malo-grab,.malo-brand > .malo-grab {margin-top:var(--resize-edge,0px);}
+.malo-titlebar > .malo-grab { margin-right:max(0px,calc(var(--sys-w) - var(--inset))); }
+body:not(:has(#startup-shell,dialog:modal,:popover-open,.ms-overlay[open])) .reader-shell:not([data-overlay=true]) .malo-titlebar:has(.window-controls):not([data-fullscreen]) .malo-grab {
+  -webkit-app-region:drag; app-region:drag;
+}
+/* Only the outer ring participates in resizing. Its empty centre must not
+   cancel the caption's native drag region or cover the document. */
+.malo-resize-grips {
+  position:fixed; inset:0; z-index:9; pointer-events:none;
+  display:grid;grid-template:var(--resize-edge) 1fr var(--resize-edge) / var(--resize-edge) 1fr var(--resize-edge);
+}
+.malo-resize-grips > span {
+  pointer-events:auto; touch-action:none;
+  -webkit-app-region:no-drag; app-region:no-drag;
+}
+.malo-resize-grips > :nth-child(5) {grid-column:3;}
+.malo-resize-grips:not([data-resizable]),
+body:has(#startup-shell,dialog:modal,:popover-open,.ms-overlay[open]) .malo-resize-grips {display:none;}
+.malo-caption { display:grid; grid-template-columns:var(--columns); align-items:end; position:relative; min-width:0; }
+.malo-caption .title-grab {position:absolute;left:0;top:var(--resize-edge,0px);bottom:var(--tab-h);right:max(0px,calc(var(--sys-w) - var(--inset)));}
+.malo-access {
+  z-index:3;position:absolute; left:0; bottom:0; height:var(--tab-h); width:var(--nav-w);
+  gap:1px; justify-content:flex-start; color:var(--muted-foreground);
+}
+.reader-shell .malo-access>button,.reader-shell .malo-access>.action-menu>button {
+  width:var(--hit);padding:0;gap:0;
+}
+@media (width >= 650px) {
+  .malo-access .access-log {position:absolute;inset:0 auto 0 0;width:0;height:100%;overflow:hidden;}
+  .malo-access .access-log>button {height:100%;visibility:hidden;}
+}
+.malo-tab-group { height:var(--tab-h); align-items:center; padding-inline:var(--nav-w) 8px; position:relative; }
+.malo-tab-group[data-side=right] {padding-left:11px;}
+.malo-tab-group:not([data-side=left]) { padding-right:max(0px,calc(var(--sys-w) - var(--inset))); }
+.malo-tab-group[data-side=right]::before {content:"";position:absolute;left:0;top:14%;height:56%;width:1px;background:color-mix(in srgb,var(--muted-foreground) 28%,transparent);}
+.malo-tab-strip { flex:0 1 auto; height:100%; font-size:14.75px; letter-spacing:-.005em; }
+.malo-tab { flex:none;position:relative; height:100%; color:var(--muted-foreground); border-radius:11px 11px 0 0; }
+.malo-tab[data-current=true] { color:var(--heading);font-weight:550; }
+.malo-tab[data-current=true][data-joined=false]::after {
+  content:""; position:absolute;left:9px;right:32px;bottom:2px; height:2px;pointer-events:none;
+  border-radius:2px; background:color-mix(in srgb,var(--primary) 78%,transparent);
+}
+.malo-tab[data-joined=true] {background:var(--paper);box-shadow:0 -3px 7px #253d3910; z-index:1;}
+.malo-tab[data-joined=true]::before,.malo-tab[data-joined=true]::after {
+  content:""; position:absolute; bottom:-.4px; width:11px;height:11px;pointer-events:none;
+}
+.malo-tab[data-joined=true]::before { left:-10.7px; background:radial-gradient(circle at 0 0,transparent 10px,var(--paper) 10.8px); }
+.malo-tab[data-joined=true]::after { right:-10.7px; background:radial-gradient(circle at 100% 0,transparent 10px,var(--paper) 10.8px); }
+.malo-tab[data-joined=true]>.malo-tab-switch::after { content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--paper);pointer-events:none; }
+.malo-tab[data-insert=true] {box-shadow:inset 2px 0 var(--primary);}
+.reader-shell .malo-titlebar .malo-tab .malo-tab-switch {
+  height:100%; min-width:0;flex:1; padding:0 2px 0 9px; gap:5px;justify-content:flex-start;
+  color:inherit; border-radius:10px 10px 0 0;
+}
+.malo-tab .malo-tab-switch>span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.reader-shell .malo-titlebar .malo-tab-close {
+  width:var(--hit);height:var(--hit);padding:0;visibility:hidden;
+}
+.reader-shell .malo-tab:is(:hover,:focus-within,[data-joined=true])>.malo-tab-close {visibility:visible;}
+.malo-tab-strip[data-tight=true] .malo-tab {--hit:28px;}
+.reader-shell .malo-titlebar .malo-tab .malo-tab-close {padding:0;}
+.reader-shell .malo-titlebar .malo-tab[data-high=true] {z-index:2;}
+.reader-shell .malo-titlebar .malo-tab[data-high=true] .malo-tab-close {
+  top:calc(var(--tab-h) - var(--cap));
+  -webkit-app-region:no-drag;app-region:no-drag;
+}
+.reader-shell .malo-titlebar .malo-tab[data-high=true][data-current=true][data-joined=false]::after {right:6px;left:6px;}
+.malo-tab-group[data-side=single] .malo-tab-strip {margin-left:0;}
+.malo-tab>.malo-tab-switch:hover {color:var(--heading);}
+/* Reserve the full 28 px above the line box when this row has
+   raised close buttons. The text line stays fixed across hover/focus. */
+@media (width >= 650px) {
+  .reader-shell .malo-titlebar .malo-tab-strip[data-raised=true][data-tight=true] .malo-tab .malo-tab-switch {
+    padding-block-start:max(0px,calc(56px + 1.5em + var(--tab-h) - 2 * var(--cap)));
+  }
+  .malo-tab-strip[data-raised=true] .malo-tab:not([data-high=true]) .malo-tab-close {
+    margin-block-start:max(0px,calc(56px + 1.5em + var(--tab-h) - 2 * var(--cap)));
+  }
+}
+.malo-titlebar .malo-access,.malo-titlebar .window-controls {align-items:center;}
+.reader-shell .malo-tab-strip[data-tight=true] .malo-tab .malo-tab-switch{padding:0 2px 0 4px;}
+.malo-tab-group .malo-tab[data-high=true]>.malo-tab-close {position:absolute;right:0;top:calc(var(--tab-h) - var(--cap));z-index:3;}
+.malo-tab[data-high=true][data-joined=true]>.malo-tab-close:not(:focus-visible) {visibility:hidden;}
+.reader-shell .malo-tab[data-high=true]:is(:hover,:focus-within)>.malo-tab-close {visibility:visible;background:var(--float-surface);box-shadow:0 1px 5px #0002;}
+.reader-shell .malo-tab-group>.malo-all-tabs { flex:none;position:relative; width:var(--hit); height:var(--hit); margin:0; }
+.reader-shell .malo-tab-group>.malo-all-tabs>button {width:100%;height:100%;padding:0;gap:0; color:var(--muted-foreground);}
+.malo-all-tabs.has-dirty::after {content:"";position:absolute;right:3px;top:4px;width:5px;height:5px;border-radius:50%;background:var(--dirty);pointer-events:none;}
+.malo-titlebar .action-menu-popup {font:400 var(--ui-size)/1.48 var(--malo-ui);width:min(366px,calc(100vw - 16px));}
+.malo-titlebar .menu-command-label {white-space:normal;overflow-wrap:anywhere;}
+.malo-titlebar .menu-command-label small {display:block;color:var(--muted-foreground);font-size:.88em;white-space:normal;overflow-wrap:anywhere;}
+.malo-brand .action-menu-popup {max-width:270px;}
+@media (width >= 1320px) {
+  .reader-shell[data-native=true] .malo-titlebar:has(.malo-caption[data-many=true]) {--sys-w:102px;}
+  .malo-caption[data-narrow-left=true] {--nav-w:63px;}
+  .malo-caption[data-narrow-left=true] :is(.malo-access,.malo-tab-group[data-side=left]) {--hit:28px;}
+  .malo-caption[data-narrow-left=true] .malo-tab-group[data-side=left] {padding-right:0;}
+  .reader-shell .malo-titlebar .malo-tab-strip[data-tight=true] .malo-tab .malo-tab-switch {padding-left:6px;}
+}
+.reader-shell .malo-titlebar .malo-tab-strip[data-packed=true] .malo-tab .malo-tab-switch {padding-inline:3px 0;gap:2px;}
+/* The medium frame leaves the same 100 px above the writing surface in
+   menus, selection, preferences, source and original-page work. */
+@media (width < 1320px) {
+  main.reader-shell[data-theme] {
+    --rail-w:56px; --cap:54px; --tab-h:40px; --tools-h:49px; --foot-h:52px;
+    --frame-gap:11px; --inset:10px; --ui-size:14px; --nav-w:63px; --hit:28px;
+  }
+  main.reader-shell[data-native=true] { --sys-w:96px; }
+  .reader-shell .malo-brand .action-menu .action-menu-label .malo-wordmark {width:42.91px;}
+  .malo-titlebar .malo-brand img {width:29px;height:29px;}
+  .malo-tab-group[data-side=right] {padding-left:5px;}
+  .malo-tab-strip {line-height:1.3;}
+  .malo-tab-group[data-side=left] {padding-right:0;}
+}
+@media (980px <= width < 1320px), (820px <= width < 980px) and (height < 650px) {
+  main.reader-shell[data-theme] {--cap:53px; --tools-h:47px;}
+  main.reader-shell[data-theme][data-view=single] {--foot-h:62px;}
+  main.reader-shell[data-native=true] {--sys-w:114px;}
+  main.reader-shell[data-native=true][data-view=compare] {--sys-w:96px;}
+  main.reader-shell[data-theme][data-view=compare] {--foot-h:62px;}
+  .reader-shell[data-collapsed=false] .malo-brand {padding-inline:14px;}
+  .reader-shell[data-collapsed=false] .malo-brand .action-menu > button {font-size:20px;}
+  .reader-shell[data-collapsed=false] .malo-brand img {width:25px;height:25px;}
+}
+@media (width < 820px) {
+  main.reader-shell[data-theme] { --cap:49px; --tab-h:39px; --tools-h:45px; --foot-h:48px; }
+}
+@media (650px <= width < 820px) {
+  main.reader-shell[data-native=true][data-view=compare] {--sys-w:114px;}
+}
+@media (width < 650px) {
+  main.reader-shell[data-theme] {
+    --rail-w:52px; --cap:80px; --tab-h:38px; --tools-h:44px; --foot-h:49px;
+    --frame-gap:8px; --inset:8px; --ui-size:13.5px; --nav-w:0px;
+  }
+  .malo-titlebar .malo-brand, .malo-titlebar .window-controls, .malo-access {height:42px;}
+  .malo-titlebar .malo-brand img {width:25px;height:25px;}
+  .malo-access {width:auto;top:0;bottom:auto;gap:4px;}
+   .malo-access .access-log {position:static; height:auto; width:auto; overflow:visible;background:none;}
+  .malo-caption .title-grab {left:100px;}
+  .malo-tab-group:not([data-side=left]) {padding-right:0;}
+  .malo-tab-group[data-side=left] {padding-left:1px;}
+  .reader-shell .malo-titlebar .malo-tab-strip[data-tight=true] .malo-tab[data-high=true] .malo-tab-switch {padding:0 2px 0 4px; gap:2px;}
+  .reader-shell .malo-titlebar .malo-tab-strip[data-tight=true] .malo-tab[data-high=true] .malo-tab-switch span {text-overflow:clip;}
+  .malo-tab-group .malo-tab[data-high=true]>.malo-tab-close { display:none; }
+}
+@media (forced-colors:active) {
+  main.reader-shell[data-theme]::before {display:none;}
+  .malo-tab[data-joined=true]{outline:2px solid Highlight;outline-offset:-2px;}
+  .malo-unsaved {background:ButtonText;forced-color-adjust:none;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .reader-shell *,.reader-shell *::after,.reader-shell *::before {animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important;}
+}

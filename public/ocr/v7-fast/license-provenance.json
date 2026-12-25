@@ -1,0 +1,152 @@
+{
+  "checkedAt": "2026-10-06T18:25:25.878Z",
+  "coreTag": "v7.0.0",
+  "submoduleSource": "https://github.com/naptha/tesseract.js-core/tree/v7.0.0/third_party",
+  "records": [
+    {
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/v7.0.0/.gitmodules",
+      "path": "sources/core-v7-gitmodules.txt",
+      "status": 200,
+      "kind": "build-source",
+      "bytes": 985,
+      "sha256": "dd9ed52c9d60c2aeecc606fdeeea8a65509a28a850229ee5e884a3856c74fa01"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mirrorer/giflib/fa37672085ce4b3d62c51627ab3c8cf2dda8009a/COPYING",
+      "path": "licenses/core-upstream/giflib/COPYING",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 1088,
+      "sha256": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DanBloomberg/leptonica/4af068b56a9674da915debea4ed7e1b9885b17e8/leptonica-license.txt",
+      "path": "licenses/core-upstream/leptonica/leptonica-license.txt",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 1521,
+      "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/LuaDist/libjpeg/6c0fcb8ddee365e7abc4d332662b06900612e923/README",
+      "path": "licenses/core-upstream/libjpeg/README",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 19110,
+      "sha256": "c791da525733040e622ed257c7b096b8f5191b332604ead0c6bc2b54cbd8e0d1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pnggroup/libpng/a37d4836519517bdce6cb9d956092321eca3e73b/LICENSE",
+      "path": "licenses/core-upstream/libpng/LICENSE",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 5345,
+      "sha256": "33ba4e187d8b0c8d7ab2bc2e522bb095219e03089e9aa0122b4fb9eb2b7de82b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/COPYING",
+      "path": "licenses/core-upstream/libwebp/COPYING",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 1496,
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/JuliaMath/openlibm/ae2d91698508701c83cab83714d42a1146dccf85/LICENSE.md",
+      "path": "licenses/core-upstream/openlibm/LICENSE.md",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 5857,
+      "sha256": "b1843fbf5b03f519a5f0a44fce751bdd1022ae7148614923f9d6293e17a18b17"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Balearica/tesseract/2a9c1c49c360462733c386d2a44fcd22c4e21411/LICENSE",
+      "path": "licenses/core-upstream/tesseract/LICENSE",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/madler/zlib/21767c654d31d2dccdde4330529775c6c5fd5389/README",
+      "path": "licenses/core-upstream/zlib/README",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 5368,
+      "sha256": "fc2c3368901700f0acdeb1d8afeaca5923296768ec6824ecdf627aac396001fd"
+    },
+    {
+      "url": "https://gitlab.com/libtiff/libtiff/-/raw/b51bb15/COPYRIGHT",
+      "path": "licenses/core-upstream/libtiff/COPYRIGHT",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 1146,
+      "sha256": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js/v7.0.0/package-lock.json",
+      "path": "sources/tesseract-v7-build-lock.json",
+      "status": 200,
+      "kind": "build-source",
+      "bytes": 684766,
+      "sha256": "afa73532ad3bc38038a7aac1b8cfbf0e0383f28d3726375028da53d26a088ed0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/jakearchibald/idb-keyval/v6.3.0/LICENCE",
+      "path": "licenses/idb-keyval/LICENCE",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 555,
+      "sha256": "20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/jakearchibald/idb-keyval/v6.2.1/LICENCE",
+      "path": "licenses/browser-bundle/idb-keyval-6.2.1/LICENCE",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 555,
+      "sha256": "20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565"
+    },
+    {
+      "url": "https://registry.npmjs.org/tr46/0.0.3",
+      "path": "sources/tr46-0.0.3-registry.json",
+      "status": 200,
+      "kind": "npm-source-version",
+      "bytes": 1364,
+      "sha256": "c20d82a358f998dd564519689765373451149661ebfca1040450f0fdf180878f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Sebmaster/tr46.js/a8009f9ce80ff5dbe71dd71e203afe4e4c878d28/LICENSE.md",
+      "path": "licenses/tr46/LICENSE.md",
+      "status": 404,
+      "kind": "upstream-license",
+      "bytes": 14,
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed"
+    },
+    {
+      "url": "https://github.com/beatgammit/base64-js/blob/v1.5.1/LICENSE",
+      "path": "licenses/browser-bundle/base64-js-1.5.1/LICENSE",
+      "checkedAt": "2026-12-17",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 1081,
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/feross/buffer/v6.0.3/LICENSE",
+      "path": "licenses/browser-bundle/buffer-6.0.3/LICENSE",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 1106,
+      "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/feross/ieee754/v1.2.1/LICENSE",
+      "path": "licenses/browser-bundle/ieee754-1.2.1/LICENSE",
+      "status": 200,
+      "kind": "upstream-license",
+      "bytes": 1465,
+      "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+    }
+  ]
+}

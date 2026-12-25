@@ -1,0 +1,94 @@
+/* 14-01. Explicit actions are large targets. Escape and the focused footer
+   leave the working copy intact, the scrim never chooses a destination. */
+.task-dialog:is(.malo-close-tab,.unsaved-dialog) {
+  --guard-accent:#126c60;--guard-muted:#51615e;--guard-danger:#ac4436;
+  --guard-soft:#f3f6f5;--guard-hint:#eef6f4;--guard-note:#fff3ef;--guard-line:#202d301a;
+  width:min(420px,calc(100vw - 28px));border-radius:18px;
+  font-family:var(--malo-ui);box-shadow:0 4px 16px #05161512,0 20px 72px #06161224;
+}
+[data-theme=dark] .task-dialog:is(.malo-close-tab,.unsaved-dialog) {
+  --guard-accent:#edc184;--guard-muted:#bdbcba;--guard-danger:#f5a599;
+  --guard-soft:#333335;--guard-hint:#433a30;--guard-note:#48322f;--guard-line:#faffff1c;
+}
+.task-dialog:is(.malo-close-tab,.unsaved-dialog)::backdrop {background:#18292742;}
+[data-theme=dark] .task-dialog:is(.malo-close-tab,.unsaved-dialog)::backdrop {background:#06070788;}
+.task-dialog:is(.malo-close-tab,.unsaved-dialog) .task-dialog-head {padding:22px 23px 0;border:0;}
+.task-dialog:is(.malo-close-tab,.unsaved-dialog) h2 {font-size:19px;line-height:1.5;font-weight:600;letter-spacing:-.015em;color:var(--heading);margin:0;}
+.task-dialog:is(.malo-close-tab,.unsaved-dialog) .task-dialog-body {padding:0 23px;min-height:0;overflow:auto;}
+.malo-draft-origin {display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--guard-muted);margin:9px 0 16px;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere;}
+.malo-draft-origin span {font-weight:510;color:var(--heading);max-width:100%;}
+.malo-draft-origin small {font-size:13px;max-width:100%;}
+.malo-draft-origin small::before {content:'·';margin-right:7px;}
+.malo-draft-choices {border-block:1px solid var(--guard-line);padding:6px 0;}
+.task-dialog .malo-draft-choices button {
+  display:grid;grid-template-columns:23px minmax(0,1fr) 16px;text-align:left;align-items:center;gap:10px;
+  width:calc(100% + 16px);margin:0 -8px;padding:10px;border-radius:10px;color:var(--heading);
+  border:0;height:auto;background:none;white-space:normal;
+}
+.task-dialog .malo-draft-choices button+button {margin-top:2px;}
+.malo-draft-choices button>svg:first-child {align-self:start;margin-top:3px;}
+.malo-draft-choices button>svg:last-child {color:var(--guard-muted);width:15px;height:15px;}
+.malo-draft-choices button span {display:grid;gap:3px;}
+.malo-draft-choices button b {font-weight:570;font-size:15px;line-height:1.45;}
+.malo-draft-choices button small {color:var(--guard-muted);font-weight:400;font-size:13.5px;line-height:1.55;white-space:normal;}
+.task-dialog .malo-draft-choices button[data-action=save] {color:var(--guard-accent);}
+.task-dialog .malo-draft-choices button[data-action=discard] {color:var(--guard-danger);}
+.task-dialog .malo-draft-choices button:disabled {color:var(--guard-muted);cursor:default;opacity:.76;}
+.task-dialog .malo-draft-choices button:hover:not(:disabled) {background:var(--guard-hint);}
+.task-dialog .malo-draft-choices button[data-action=discard]:hover:not(:disabled) {background:var(--guard-note);}
+.task-dialog.malo-close-tab .task-dialog-actions {padding:14px 23px 17px;border-top:0;}
+.task-dialog.malo-close-tab [data-return] {min-height:34px;height:auto;font-weight:500;font-size:14px;background:var(--guard-soft);padding:0 16px;}
+.task-dialog.malo-close-tab [data-return]:hover {background:var(--guard-hint);color:var(--guard-accent);}
+.task-dialog:is(.malo-close-tab,.unsaved-dialog) [role=alert] {color:var(--guard-danger);padding:9px 11px;background:var(--guard-note);border-radius:9px;overflow-wrap:anywhere;}
+.task-dialog.malo-window-close {width:min(620px,calc(100vw - 28px));}
+.task-dialog.malo-window-close.file-list-only {width:min(468px,calc(100vw - 28px));border-radius:13px;}
+.task-dialog.malo-window-close.file-list-only .task-dialog-head {padding:19px 20px 0;margin:0;}
+.task-dialog.malo-window-close.file-list-only .task-dialog-body {padding-inline:20px;}
+.task-dialog.malo-window-close.file-list-only .task-dialog-actions {border:none;padding:0 20px 19px;gap:9px;}
+.malo-window-close.file-list-only .unsaved-files li {padding:10px 0;gap:10px;border-bottom:1px solid var(--guard-line);}
+.malo-window-close.file-list-only .unsaved-files+ p {margin:8px 0 1px;}
+.malo-window-close.file-list-only .unsaved-files strong .malo-unsaved {margin-inline-start:8px;vertical-align:middle;}
+.malo-window-close.file-list-only .unsaved-files>li>:is(svg,.malo-art) {color:var(--guard-muted);flex:none;}
+.malo-window-close.file-list-only .task-dialog-body select {background:var(--guard-soft);border-color:transparent;border-radius:7px;min-height:35px;}
+.malo-window-close .task-dialog-head {padding-bottom:12px;}
+.malo-window-close .task-dialog-actions {padding:14px 22px 17px;flex-wrap:wrap;}
+.malo-window-close .task-dialog-actions button {white-space:normal;height:auto;font:500 14px/1.4 var(--malo-ui);}
+.malo-window-close .task-dialog-body {overflow-wrap:anywhere;}
+.malo-window-close :is(.unsaved-files,ul) {max-height:none;overflow:visible;list-style:none;padding:0;margin:0;}
+.malo-window-close section {padding:12px 0;color:var(--heading);border-bottom:1px solid var(--guard-line);}
+.malo-window-close section:last-child {border-bottom:none;}
+.malo-window-close h3 {font-size:14.5px;font-weight:580;margin:0 0 4px;color:var(--guard-accent);}
+.malo-window-close section ul li {padding:10px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;}
+.malo-window-close section ul li>div {flex:1 1 170px;min-width:0;}
+.malo-window-close section ul li[data-current=true] {background:var(--guard-hint);padding-inline:9px;border-radius:8px;}
+.malo-window-close section strong {font-size:14.5px;font-weight:560;display:block;}
+.malo-window-close section :is(p,small,label) {color:var(--guard-muted);font-size:13.5px;line-height:1.55;}
+.malo-window-close section small {display:block;}
+.malo-window-close section label {display:flex;gap:6px;align-items:center;}
+.malo-window-close section :is(.malo-discard-hint,.discard-action) {color:var(--guard-danger);}
+.malo-window-close .task-dialog-body select {padding:5px 9px;min-block-size:32px;font-size:14px;max-width:100%;}
+.malo-window-close .close-save-progress {font-size:14px;padding:12px 0;}
+@media(max-height:480px) {
+  .task-dialog:is(.malo-close-tab,.unsaved-dialog) .task-dialog-head {padding:10px 18px 0;}
+  .task-dialog:is(.malo-close-tab,.unsaved-dialog) .task-dialog-actions {padding:9px 16px;}
+  .malo-draft-origin {margin:6px 0;}
+  .task-dialog .malo-draft-choices button {padding:7px;}
+}
+.reader-shell .file-comparison {font:400 14.5px/1.5 var(--malo-ui);border-radius:18px;}
+.reader-shell .file-comparison .comparison-head h2 {font:600 21px/1.35 var(--malo-ui);}
+.reader-shell .file-comparison .comparison-context {font-size:14px;gap:9px;}
+.reader-shell .file-comparison .file-text-comparison .document-header {font:560 14px/1.35 var(--malo-ui);}
+.reader-shell .file-comparison :is(.comparison-note,.comparison-note strong,.file-comparison-diff-nav output,.file-comparison-diff-limit,.setting-help) {font-size:13.3px;}
+.reader-shell .file-comparison .comparison-view-status {justify-content:flex-end;}
+.reader-shell .malo-paper .external-file-notice {
+  min-width:0;min-height:0;gap:9px;overflow:auto;max-height:32%;padding:8px 15px;
+  color:var(--foreground);background:var(--muted);border-radius:10px;
+}
+.reader-shell .malo-paper .external-file-message {min-width:0;flex:1 1 180px;font:400 13px/1.5 var(--malo-ui);}
+.reader-shell .malo-paper .external-file-actions {flex-wrap:wrap;gap:5px;}
+.reader-shell .malo-paper .external-file-actions button:not(.menu-command) {height:auto;min-height:30px;white-space:normal;font-size:13px;}
+@container reading-pane (width < 270px) {
+  .reader-shell .malo-paper .external-file-notice {padding:5px;gap:4px;}
+  .reader-shell .malo-paper .external-file-actions button:not(.menu-command) {font-size:12px;max-width:100%;overflow-wrap:anywhere;}
+}
+

@@ -1,0 +1,51 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows build and checks
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Exercise the project's declared minimum Node.js version.
+          node-version: '22.13.1'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: '11.25.0'
+          run_install: false
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check types
+        run: pnpm exec tsc --noEmit
+      - name: Lint
+        run: pnpm lint
+      - name: Check architecture
+        run: pnpm check:architecture
+      - name: Verify governance tools and native file contracts
+        run: pnpm test:governance
+      - name: Verify Node.js resolution in Windows PowerShell
+        shell: powershell
+        run: ./windows/test-build-node.ps1
+      - name: Check Windows registration ownership
+        shell: powershell
+        run: ./windows/test-uninstall-ownership.ps1
+      - name: Build Windows app
+        run: pnpm build:windows
+      - name: Check preview identity and isolation
+        shell: powershell
+        run: ./windows/test-preview.ps1
+      - name: Collect browser tests
+        run: pnpm exec playwright test --list

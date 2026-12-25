@@ -1,0 +1,13 @@
+.annotation-list-tools { display:flex; flex-wrap:wrap; gap:3px; margin-bottom:8px; }
+.annotation-filters { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px; margin-bottom:10px; }
+.annotation-filters input { grid-column:1/-1; }
+.annotation-filters :is(input,select) { min-width:0; width:100%; padding:7px 8px; border:1px solid var(--border); border-radius:var(--tool-radius,6px); background:var(--background); color:var(--foreground); font:inherit; font-size:12px; }
+.annotation-filters option { background:var(--background); color:var(--foreground); }
+.annotation-filters small { grid-column:1/-1; }
+.annotation-filters small,.annotation-excerpt-actions small,.annotation-draft-hint { color:var(--muted-foreground); font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
+.annotation-excerpt-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:7px; margin-bottom:10px; }
+.annotation-excerpt-actions small { width:100%; }
+.annotation-excerpt-actions label,.annotation-select { display:flex; align-items:center; gap:6px; min-width:0; font-size:11px; color:var(--muted-foreground); }
+.annotation-panel input[type=checkbox] { flex:none; accent-color:var(--primary); }
+.annotation-panel :is(input,select):focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.annotation-draft-hint { display:block; margin-top:5px; }

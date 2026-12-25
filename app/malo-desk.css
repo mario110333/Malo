@@ -1,0 +1,392 @@
+/* One row of editing commands. Both activation states use identical columns. */
+.reader-shell .malo-paper .malo-tools {
+  display:flex; align-items:center; flex-wrap:nowrap; min-width:0; min-height:0;
+  height:var(--tools-h); margin:0 var(--frame-gap);padding:0;
+  border:0; border-bottom:1px solid var(--border); background:none; gap:.3em;
+  font:inherit; font-size:var(--ui-size); color:var(--foreground);
+  white-space:nowrap; overflow:visible; z-index:2;
+}
+.reader-shell .malo-paper .malo-tools :is(.document-quick-access,.workspace-editor-slot,.editor-command-container,.editor-command-row,.visual-tools-slot,.editor-format-tools,.editing-view-tools,.comparison-tools-slot,.malo-link-mode,.malo-pair,.malo-relation) {
+  display:flex; align-items:center; justify-content:flex-start; gap:.31em;
+  flex:none; flex-flow:row nowrap; padding:0; margin:0; width:auto;
+  background:none; box-shadow:none; border:0; color:inherit;
+  font:inherit; height:auto; min-height:0; min-width:0; overflow:visible;
+}
+.reader-shell .malo-paper .malo-tools .workspace-editor-slot[hidden],
+.reader-shell .malo-paper .malo-tools .workspace-editor-slot .editor-command-container[hidden],
+.reader-shell .malo-paper .malo-tools .workspace-editor-slot[data-format-visible=false] .visual-tools-slot,
+.reader-shell .malo-paper .malo-tools .workspace-editor-slot .editor-command-container:not(:has(button)),
+.reader-shell .malo-paper .malo-tools :is(.comparison-tools-slot,.editing-view-tools,.visual-tools-slot,.document-quick-access):empty {display:none;}
+.reader-shell .malo-tools :is(.editor-target-label,.action-menu>button[data-icon-only] .action-menu-label) { display:none; }
+.reader-shell .malo-paper .malo-tools .action-menu {margin:0; flex:none;}
+.reader-shell .malo-tools .action-menu>button,.reader-shell .malo-tools .editor-format-tools>button:not(.menu-command),
+.reader-shell .malo-tools .document-quick-access>button:not(.menu-command),
+.reader-shell .malo-tools .malo-relation>button:not(.menu-command) {
+  display:inline-flex; align-items:center; gap:.46em;
+  flex:none; padding:0 .55em; margin:0; min-height:max(var(--hit),2.32em);
+  line-height:1.4; height:auto; font-size:inherit; font-family:inherit;
+  position:relative;
+}
+.reader-shell .malo-tools .action-menu-label {font:inherit;max-width:none;overflow:visible;display:inline;letter-spacing:-.016em;}
+.reader-shell .malo-paper .malo-tools .action-menu>button[aria-expanded=true]:not(:active,:disabled,[aria-disabled=true]),
+.reader-shell .malo-paper .malo-tools button:is([aria-pressed=true],[aria-pressed=mixed]):has(>svg:is([data-symbol=bold],[data-symbol=italic])):not(:active,:disabled,[aria-disabled=true]) {
+  background:var(--accent);color:var(--primary);
+}
+.reader-shell :is(.malo-tools,.malo-brand) .action-menu>button[aria-expanded=true]>svg:last-child:is([data-symbol=appMenu],[data-symbol=linkMenu]) {
+  transform:rotate(180deg);
+}
+.reader-shell .malo-tools .malo-document-menu>button {padding-left:.42em;font-weight:485;}
+.reader-shell .malo-tools .document-quick-access[data-locked=true]:not(:empty)::before,
+.reader-shell .malo-tools .document-quick-access[data-locked=true]:not(:empty)::after {display:none;}
+.reader-shell .malo-paper .malo-tools .document-quick-access[data-locked=true]>button:not(.menu-command) {
+  background:var(--accent); color:var(--primary);padding-inline:10px;margin-left:5px;font-weight:530;
+}
+.reader-shell .malo-paper .malo-tools .document-quick-access[data-locked=true]>button:not(.menu-command):hover {background:var(--secondary);}
+.malo-tools .document-quick-access:not(:empty)::before, .malo-tools .document-quick-access:not(:empty)::after,
+.malo-tools .insert-menu::before,.malo-relation::after,.malo-relation>button+div::before {
+  content:"";display:block;flex:none;height:1.2em;width:1px;background:var(--divider-mid);margin:0 .46em;
+}
+.reader-shell .malo-tools .malo-document-menu>button {min-width:5.92em;justify-content:flex-start;}
+.reader-shell .malo-tools .document-quick-access>button:not(.menu-command),
+.reader-shell .malo-tools .editor-format-tools>button:not(.menu-command) {min-width:max(var(--hit),2.4em);}
+@container desk (width >= 940px) {
+  .reader-shell .malo-tools .editor-format-tools .character-menu>button {min-width:3.88em;}
+  .reader-shell .malo-tools .editor-format-tools .paragraph-menu>button {min-width:4.5em;}
+  .reader-shell .malo-tools .editor-format-tools .insert-menu>button {min-width:6.2em;}
+}
+.reader-shell .malo-tools .insert-menu {display:flex; gap:.31em;align-items:center;}
+.reader-shell .malo-tools .editor-format-tools .character-menu>button {padding-inline:.28em;}
+.reader-shell .malo-paper .malo-tools .workspace-editor-slot {flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+.reader-shell .malo-paper .malo-tools .malo-pair {
+  margin-left:auto; font-size:.95em; color:var(--muted-foreground);
+  padding:1px .18em;gap:0; border-radius:8px;
+}
+.reader-shell .malo-tools .malo-pair:has(.malo-relation) {background:var(--muted);}
+.reader-shell .malo-tools .malo-pair .malo-relation {gap:0;}
+.malo-relation::after,.malo-relation>button+div::before {margin:0 .18em;}
+.malo-relation .malo-shared {padding:0 .4em; font-size:.9em;}
+.reader-shell .malo-pair .malo-toggle:not(.menu-command) {padding:0 .6em;gap:.46em;}
+.malo-pair .malo-toggle i {
+  width:2.12em;height:1.19em;background:#818d8c;
+  border-radius:999px;position:relative; display:block;
+}
+.malo-pair .malo-toggle i::after {
+  content:"";position:absolute;width:calc(1.19em - 4px);height:calc(1.19em - 4px);
+  left:2px;top:2px;border-radius:50%;background:white;box-shadow:0 1px 2px #12252c28;
+}
+.malo-pair .malo-toggle[aria-checked=true] i {background:var(--primary);}
+.malo-toggle[aria-checked=true] i::after {left:calc(100% - 1.19em + 2px);}
+.theme-dark .malo-toggle[aria-checked=true] i::after {background:#26211c;}
+@media (forced-colors:active) {
+  .malo-pair .malo-toggle i {border:1px solid ButtonText;}
+  .malo-pair .malo-toggle i::after {background:ButtonText;}
+}
+.reader-shell :is(.malo-tools,.selection-toolbar,.selection-annotations) button:has(>svg:is([data-symbol=bold],[data-symbol=italic])) {
+  position:relative;
+}
+.reader-shell button:is([aria-pressed=true],[aria-pressed=mixed]):has(>svg:is([data-symbol=bold],[data-symbol=italic]))::after {
+  content:"";position:absolute;left:calc(50% - 6px);bottom:3px; width:12px; border-bottom:2px solid var(--primary);border-radius:2px;
+}
+.reader-shell button[aria-pressed=mixed]:has(>svg:is([data-symbol=bold],[data-symbol=italic]))::after {
+  border-bottom-style:dashed;
+}
+.reader-shell .malo-document-identity {display:grid; gap:4px; padding:8px 11px 12px; white-space:normal;overflow-wrap:anywhere; border-bottom:1px solid var(--border);}
+.reader-shell .malo-document-identity small {font-size:.9em; color:var(--muted-foreground);}
+.malo-tools .malo-readonly {color:var(--muted-foreground);}
+.reader-shell .malo-tools .malo-pair .malo-relation[data-paused=true] .action-menu-label {display:inline;}
+@container desk (width < 940px) {
+  .reader-shell .malo-tools .malo-document-menu>button {min-width:4.64em;}
+  .reader-shell .malo-tools .document-quick-access>button:not(.menu-command),
+  .reader-shell .malo-tools .editor-format-tools>button:not(.menu-command) {min-width:max(var(--hit),2.16em);}
+  .reader-shell .malo-tools :is(.document-quick-access,.editor-format-tools) > button:not(.menu-command) {padding-inline:.35em;}
+  .malo-tools .document-quick-access:not(:empty)::before, .malo-tools .document-quick-access:not(:empty)::after,.malo-tools .insert-menu::before {margin:0 .18em;}
+}
+@container desk (755px <= width < 940px) {
+  .malo-tools .document-quick-access:not(:empty)::before, .malo-tools .document-quick-access:not(:empty)::after,.malo-tools .insert-menu::before {margin:0 .61em;}
+  .reader-shell .malo-tools .document-quick-access>button:not(.menu-command) {min-width:32px;}
+}
+@container desk (width < 755px) {
+  .reader-shell .malo-paper .malo-tools {font-size:14px;gap:3px;--hit:28px;}
+  .reader-shell .malo-paper .malo-tools :is(.editor-format-tools,.document-quick-access,.visual-tools-slot) {gap:2px;}
+  .reader-shell .malo-tools .action-menu>button {padding-inline:.35em;}
+  .reader-shell .malo-tools .malo-link-mode :is(.action-menu-label,.paused-link-mode) {display:none;}
+  .reader-shell .malo-tools .malo-pair .malo-relation>button, .malo-relation>button+div::before {display:none;}
+}
+@container desk (width < 635px) {
+  .reader-shell .malo-tools .malo-pair .malo-toggle>span,
+  .reader-shell .malo-tools .malo-pair .malo-shared {display:none;}
+  .reader-shell .malo-tools .insert-menu::before,
+  .reader-shell .malo-tools .insert-menu>button>.action-menu-label,
+  .reader-shell .malo-tools .insert-menu>button>svg:last-child {display:none;}
+  .reader-shell .malo-paper .malo-tools {margin-inline:7px;}
+  .reader-shell .malo-paper .malo-tools .malo-pair {font-size:14px;}
+}
+@container desk (width < 545px) {
+  .reader-shell .malo-paper .malo-tools :is(.malo-pair,.editor-format-tools,.document-quick-access) {gap:1px;}
+  .reader-shell .malo-tools .action-menu>button,.reader-shell .malo-tools .insert-menu>button,
+  .reader-shell .malo-tools .malo-pair .malo-toggle:not(.menu-command),
+  .reader-shell .malo-tools .editor-format-tools .character-menu>button {
+    padding-inline:3px; gap:2px; min-height:30px;
+  }
+  .reader-shell .malo-tools .document-quick-access button:not(.menu-command),.reader-shell .malo-tools .editor-format-tools > button:not(.menu-command) {padding:0;}
+  .reader-shell .malo-tools .malo-pair .malo-relation[data-paused=true] .action-menu-label {font-size:13px;}
+  .reader-shell .malo-tools .malo-pair .malo-toggle:not(.menu-command) {padding-inline:5px;}
+  .reader-shell .malo-paper .malo-tools .document-quick-access::before,.reader-shell .malo-paper .malo-tools .document-quick-access::after {margin:0 2px;}
+}
+@container desk (width < 470px) {
+  /* Keep all seven editing commands directly reachable beside the compare switch. */
+  .reader-shell .malo-tools .malo-document-menu>button {min-width:3.5em;}
+  .reader-shell .malo-tools .document-quick-access>button:not(.menu-command),
+  .reader-shell .malo-tools .editor-format-tools>button:not(.menu-command) {min-width:var(--hit);}
+  .reader-shell .malo-paper .malo-tools .document-quick-access::before,
+  .reader-shell .malo-paper .malo-tools .document-quick-access::after {margin:0 1px;}
+  .reader-shell .malo-paper .malo-tools:has(.malo-relation[data-paused=true]) {margin-inline:4px;gap:1px;}
+  .reader-shell .malo-tools:has(.malo-relation[data-paused=true]) .malo-document-menu>button {min-width:3em;font-size:13px;padding-inline:1px;}
+  .reader-shell .malo-tools .malo-pair .malo-relation[data-paused=true] .action-menu>button,
+  .reader-shell .malo-tools .editor-format-tools :is(.paragraph-menu,.character-menu)>button {padding-inline:1px;gap:1px;}
+  .reader-shell .malo-paper .malo-tools:has(.malo-relation[data-paused=true]) .document-quick-access::before,
+  .reader-shell .malo-paper .malo-tools:has(.malo-relation[data-paused=true]) .document-quick-access::after {display:none;}
+  .reader-shell .malo-tools .malo-pair:has(.malo-relation[data-paused=true]) .malo-toggle:not(.menu-command) {padding-inline:2px;}
+}
+@container desk (width < 410px) {
+  .reader-shell .malo-paper .malo-tools .malo-document-menu .action-menu-label {max-width:3em;overflow:hidden;text-overflow:ellipsis;}
+  .reader-shell .malo-tools .malo-document-menu {margin-right:0!important;}
+}
+@container desk (width < 360px) {
+  .reader-shell .malo-paper .malo-tools {gap:1px; margin-inline:4px;}
+  .reader-shell .malo-paper .malo-tools .document-quick-access::before,.reader-shell .malo-paper .malo-tools .document-quick-access::after {display:none;}
+  .reader-shell .malo-paper .malo-tools .workspace-editor-slot {scrollbar-width:thin;}
+}
+
+/* Actual viewport is measured in the pane's own coordinate system. */
+.reader-shell .malo-paper .reading-stage { container:reading-pane / inline-size; }
+.reader-shell .malo-paper .reading-stage .comparison-columns>.compare-pane[data-side] {padding-inline:0;}
+.reader-shell .malo-paper .comparison-reader .comparison-columns>.split-divider[data-appearance=documents] {
+  z-index:4; cursor:col-resize;touch-action:none;width:13px; min-width:13px;justify-self:center; background:none;
+}
+.reader-shell .malo-paper .comparison-reader .comparison-columns>.split-divider[data-appearance=documents]::after {
+  inset:0; width:1px; background:var(--divider-mid);
+}
+.reader-shell .malo-paper .comparison-reader .comparison-columns>.split-divider[data-appearance=documents]:is(:hover,:focus-visible,[data-dragging=true])::after {
+  background:var(--divider-strong);
+}
+/* This offset belongs to the scroller alone. Inheriting it into each
+   formula and table would invalidate the whole document on every drag.
+   Percentage padding uses the same content width as the pane, without a
+   container-unit dependency on each pixel change of the splitter. */
+@property --anchor-space {syntax:"<length>";inherits:false;initial-value:0px;}
+/* Only the scrollport consumes the caret inset. Cascading a resize through
+   every paragraph forces a second full style pass when editing long text. */
+@property --editor-caret-margin {syntax:"<length>";inherits:false;initial-value:72px;}
+.reader-shell .malo-paper .reading-stage :is(.mode-read,.mode-visual,.compare-body:not(.source-active)) .reader-scroll {
+  display:block; background:var(--paper); margin:0; border:0;
+  padding:calc(clamp(28px,3.42%,49px) + var(--anchor-space,0px)) max(52px,6.75%) 28px;
+  min-width:0; min-height:0; scrollbar-width:none; scrollbar-gutter:auto;
+}
+.reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {
+  padding:calc(clamp(24px,6% + .39px,40px) + var(--anchor-space,0px)) calc(max(33px,7% + .455px) - var(--near-right,0px)) 28px calc(max(61px,12.3% + .8px) - var(--near-left,0px));
+}
+.malo-paper .reader-scroll .markdown-body {
+  flex:none; width:100%; box-sizing:border-box; margin:0 auto; padding:0; letter-spacing:.012em;
+  color:var(--paper-text); overflow-wrap:anywhere;
+}
+.malo-paper .reader-scroll .table-wrap {scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.malo-paper .reader-scroll .markdown-body table {font-family:inherit;}
+/* The divider reserves half its pointer width inside each pane. Count that
+   space once, inside the page margin, never in its text measure. */
+.malo-paper .compare-pane[data-side=left] {--near-right:var(--reading-divider-inset);}
+.malo-paper .compare-pane[data-side=right] {--near-left:var(--reading-divider-inset);}
+.reader-shell .malo-paper .reader-scroll .markdown-body :is(h1,h2) {
+  padding:0; border:0; font-family:inherit; letter-spacing:-.017em;
+  color:var(--heading); line-height:1.42; margin:0 0 .44em; font-size:1.78em; font-weight:620;
+  overflow-wrap:anywhere;
+}
+.reader-shell .malo-paper .reader-scroll .markdown-body h2 {
+  margin:1.18em 0 .36em; font-size:1.26em; font-weight:550; letter-spacing:-.005em; color:var(--subheading);
+}
+.reader-shell .malo-paper .reader-scroll .markdown-body :is(h1,h2):first-child { margin-top:0; }
+.reader-shell .malo-paper .reader-scroll .markdown-body :is(h1,h2) :is(a,span) {color:inherit;}
+.reader-shell .malo-paper .reader-scroll .markdown-body p {margin:.3em 0; line-height:inherit;}
+
+.reader-shell .malo-paper .reader-scroll .markdown-body :is(strong,b) {font-weight:550;}
+.reader-shell .malo-paper .reader-scroll .markdown-body a {
+  color:var(--reading-link);text-decoration:underline;
+  text-decoration-color:#68a89b94;text-decoration-thickness:1px;
+  text-underline-offset:.23em;overflow-wrap:anywhere;
+}
+.reader-shell.theme-dark .malo-paper .reader-scroll .markdown-body a {text-decoration-color:color-mix(in srgb,var(--reading-link) 50%,transparent);}
+.malo-paper .markdown-body a[data-link-occurrence][href$=".md"]:not([href^="http"]) {
+  display:inline-block;max-width:100%;white-space:normal;
+}
+.malo-paper .reader-scroll .markdown-body a:hover {text-decoration-color:currentColor;}
+.reader-shell .malo-paper .visual-document:not([data-blank]) .ProseMirror {min-height:0;}
+.reader-shell .malo-paper .reading-end-marker {
+  display:flex; align-items:center; justify-content:center;
+  position:static;gap:12px; font:400 11px/1.55 var(--malo-ui);color:var(--muted-foreground);
+  padding:0; margin:18px auto 0; background:none; border:0;
+}
+.reader-shell .malo-paper .reading-end-marker::before,.reader-shell .malo-paper .reading-end-marker::after {
+  content:"";display:block; width:24px; height:1px; background:var(--border);
+}
+@media (height <= 650px) {
+  @container reading-pane (600px <= width < 900px) {
+    .reader-shell[data-view=single] .malo-paper .reading-end-marker {margin-top:21px;margin-bottom:27px;}
+  }
+}
+/* Compress headings and whitespace, retaining the user's reading size,
+   line spacing, measure and per-view zoom in both renderers. */
+/* A volume can include several first-level sections. Keep a clear break
+   between the previous text and a chapter heading in a wide reading area. */
+@container reading-pane (width >= 1200px) {
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body h1:not(:first-child) {
+    font-size:1.46em;margin:1.9em 0 .48em;
+  }
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body h2 {font-size:1.25em;margin:1.06em 0 .5em;}
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body p {margin:.48em 0;}
+}
+@container reading-pane (width < 1000px) {
+  .reader-shell[data-view=single] .malo-paper .reading-stage :is(.mode-read,.mode-visual) .reader-scroll {padding:calc(22px + var(--anchor-space,0px)) clamp(52px,8.8%,73px) 20px;}
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body {letter-spacing:.008em;}
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body h1 {font-size:1.47em;line-height:1.36;letter-spacing:.01em;margin-bottom:0;}
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body h2 {font-size:1.17em;font-weight:580;margin:.85em 0 .32em;padding-top:2px;}
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body p {margin-block:.36em;}
+}
+@container reading-pane (width < 900px) {
+  .reader-shell[data-view=single] .malo-paper .reading-stage :is(.mode-read,.mode-visual) .reader-scroll {padding-top:calc(23px + var(--anchor-space,0px));}
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body {letter-spacing:.012em;}
+  .reader-shell .malo-paper .reader-scroll .markdown-body h1:not(:first-child) {margin-top:1.85em;}
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body h1 {font-size:1.36em;line-height:1.4;letter-spacing:-.017em;font-weight:600;margin-bottom:.42em;}
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body p {margin-block:.48em;}
+  .reader-shell[data-view=single] .malo-paper .reader-scroll .markdown-body h2 {padding-top:0;}
+}
+@container reading-pane (width < 520px) {
+  .reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview),
+  .reader-shell[data-view=single] .malo-paper .reading-stage :is(.mode-read,.mode-visual) .reader-scroll {padding:calc(26px + var(--anchor-space,0px)) calc(21px - var(--near-right,0px)) 24px calc(53px - var(--near-left,0px));}
+  .reader-shell .malo-paper .reader-scroll .markdown-body h1 {font-size:1.5em;}
+}
+@container reading-pane (width < 370px) {
+  .reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {padding:calc(16px + var(--anchor-space,0px)) calc(13px - var(--near-right,0px)) 20px calc(40px - var(--near-left,0px));}
+  .reader-shell .malo-paper .reader-scroll .markdown-body h1 {font-size:1.3125em; margin-bottom:8px;}
+  .reader-shell .malo-paper .reader-scroll .markdown-body p {margin:.47em 0;}
+}
+@media (height < 650px) {
+  @container reading-pane (160px <= width < 370px) {
+    .reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {padding-bottom:12px;}
+  }
+}
+/* In short, medium-sized windows both reading surfaces use the compact
+   typography and keep the outline gutter inside the pane. */
+@media (980px <= width < 1320px) and (height < 650px) {
+ @container reading-pane (415px <= width < 520px) {
+  .reader-shell[data-view=compare] .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {
+    padding:calc(22px + var(--anchor-space,0px)) calc(16px - var(--near-right,0px)) 20px calc(49px - var(--near-left,0px));
+  }
+  .reader-shell[data-view=compare] .malo-paper .compare-pane .reader-scroll .markdown-body h1 {
+    font-size:1.36em;line-height:1.4;font-weight:600;margin-bottom:.42em;
+  }
+  .reader-shell[data-view=compare] .malo-paper .compare-pane .reader-scroll .markdown-body h2 {
+    font-size:1.17em;line-height:1.45;font-weight:580;margin:.85em 0 .32em;
+  }
+  .reader-shell[data-view=compare] .malo-paper .compare-pane .reader-scroll .markdown-body p {
+    margin:.48em 0;
+  }
+ }
+}
+/* A narrow column of a wide desk keeps the same first line as its peer.
+   A compact window uses the tighter vertical spacing above. */
+@container desk (width >= 1000px) {
+  .reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {padding-top:calc(clamp(34.9px,6% + .39px,35px) + var(--anchor-space,0px));}
+  @container reading-pane (width < 514px) {
+    .reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {
+      padding-inline:calc(54px - var(--near-left,0px)) calc(25px - var(--near-right,0px));
+    }
+    .reader-shell .malo-paper .compare-pane .reader-scroll .markdown-body h1 {font-size:1.78em;}
+  }
+  @container reading-pane (width < 402px) {
+    .reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {
+      padding-inline:calc(47px - var(--near-left,0px)) calc(18px - var(--near-right,0px));
+    }
+    .reader-shell .malo-paper .compare-pane .reader-scroll .markdown-body p {margin:.3em 0;}
+  }
+  @container reading-pane (width < 334px) {
+    .reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {
+      padding-inline:calc(clamp(38px,15%,42px) - var(--near-left,0px)) calc(12px - var(--near-right,0px));
+    }
+    .reader-shell .malo-paper .compare-pane .reader-scroll .markdown-body h1 {font-size:1.46em;margin-bottom:.44em;}
+    .reader-shell .malo-paper .compare-pane .reader-scroll .markdown-body h2 {font-size:1.22em;}
+  }
+}
+/* At the intermediate window size, the chapter margin and measure stay
+   the same when a neighboring pane switches from prose to source. */
+@media (980px <= width < 1320px) and (height >= 650px) {
+  @container reading-pane (415px <= width < 600px) {
+    .reader-shell[data-view=compare] .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {
+      padding:calc(28px + var(--anchor-space,0px)) calc(31px - var(--near-right,0px)) 28px calc(56px - min(6px,var(--near-left,0px)));
+    }
+    .reader-shell[data-view=compare] .malo-paper .compare-pane .reader-scroll:not(.source-preview) .markdown-body h1 {
+      font-size:1.36em;line-height:1.4;font-weight:600;margin-bottom:.42em;
+    }
+    .reader-shell[data-view=compare] .malo-paper .compare-pane .reader-scroll:not(.source-preview) .markdown-body h2 {
+      font-size:1.17em;font-weight:580;margin-bottom:.45em;
+    }
+    .reader-shell[data-view=compare] .malo-paper .compare-pane .reader-scroll:not(.source-preview) .markdown-body p {
+      margin:.72em 0;
+    }
+    .reader-shell[data-view=compare] .malo-paper .chapter-rail {left:11px;gap:3px;}
+    .reader-shell[data-view=compare] .malo-paper .chapter-rail-sections {gap:3px;}
+    .reader-shell[data-view=compare] .malo-paper .chapter-rail button:not(.menu-command) {height:35px;}
+  }
+}
+@container reading-pane (width < 160px) {
+  .reader-shell .malo-paper .reading-stage .compare-pane .reader-scroll:not(.source-preview) {padding:calc(19px + var(--anchor-space,0px)) max(0px,calc(4px - var(--near-right,0px))) 18px calc(28px - var(--near-left,0px));scrollbar-width:none;}
+  .reader-shell .malo-paper .reader-scroll .markdown-body {letter-spacing:-.012em;}
+  .reader-shell .malo-paper .reader-scroll .markdown-body p {margin:0 0 .88em;}
+  .reader-shell .malo-paper .reader-scroll .markdown-body h1 {font-size:1.095em;}
+  .reader-shell .malo-paper .reader-scroll .markdown-body h2 {font-size:1.08em;}
+  .reader-shell .malo-paper .reading-end-marker {gap:4px;white-space:normal;text-align:center;}
+  .reader-shell .malo-paper .reading-end-marker::before,.reader-shell .malo-paper .reading-end-marker::after {flex:0 1 9px;}
+}
+
+.reader-shell .malo-paper .reader-scroll .markdown-body :is(p,h1,h2):last-child {margin-block-end:0;}
+
+/* Temporary source controls share the document row and never overlap the tabs. */
+.reader-shell .malo-tools .malo-inspect-return {display:inline-flex; align-items:center;gap:5px;flex:none;min-height:var(--hit);padding:0 6px;color:var(--primary);font-weight:550}
+.reader-shell .malo-tools .malo-readonly {font-size:.92em;color:var(--ink-quiet);margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:1000px) and (min-height:640px) {
+ .reader-shell .malo-paper:has(.malo-proof-slot .proof-segment) {--tools-h:54px}
+}
+.reader-shell .malo-proof-slot {flex:auto;display:flex;align-items:center;gap:8px;min-width:0}
+.reader-shell .malo-proof-slot::before {content:'';height:17px;border-left:1px solid var(--border);margin:0 7px}
+@container desk (width >= 820px) {
+ .reader-shell .malo-tools:has(.malo-proof-slot:not(:empty)) .document-quick-access {min-width:auto}
+}
+.reader-shell .malo-proof-slot:empty,.reader-shell .malo-tools .malo-pair:has(.comparison-tools-slot:empty):not(:has(.malo-toggle)) {display:none}
+.malo-paper .proof-segment, .proof-view-actions {display:flex;align-items:center;gap:2px;font:500 14px/1 var(--malo-ui)}
+.malo-paper .proof-segment {border:none;min-width:0;margin:0;padding:3px;border-radius:9px;background:var(--secondary)}
+.reader-shell .malo-proof-slot :is(.paper-selection,.proof-view-actions) {margin-left:auto}
+.reader-shell .malo-tools .malo-proof-slot :is(.proof-segment,.proof-view-actions)>button {
+ display:inline-flex;align-items:center;justify-content:center;min-height:30px;height:30px;min-width:var(--hit);
+ padding-inline:12px;gap:7px;color:var(--ink-quiet);border-radius:7px;font:inherit
+}
+.reader-shell .malo-tools .malo-proof-slot .proof-segment button[aria-pressed=true] {
+ position:relative;background:var(--paper);color:var(--primary);font-weight:600;box-shadow:0 1px 4px #101d1c20
+}
+.malo-proof-slot .paper-selection button[aria-pressed=true]::after {content:'';bottom:0;height:2px;left:26%;right:26%;position:absolute;border-radius:1px;background:var(--primary)}
+.reader-shell .malo-tools .malo-proof-slot .proof-view-actions>button {color:var(--foreground)}
+.malo-proof-slot .proof-view-actions>button+button {border-left:1px solid var(--border)}
+@container desk (width < 810px) {
+ .reader-shell .malo-proof-slot::before {margin:0}
+ .reader-shell .malo-tools .malo-proof-slot :is(.proof-segment,.proof-view-actions)>button {padding-inline:6px;font-size:13px}
+}
+@container desk (width < 640px) {
+ .malo-proof-slot :is(.proof-view-actions,.paper-selection) button>span {display:none}
+ .malo-proof-slot .proof-segment:not(.paper-selection) button svg {display:none}
+ .reader-shell .malo-tools .malo-inspect-return {width:auto;padding:0 1px;font-size:12px}
+}
+@container desk (width < 505px) {
+ .reader-shell .malo-tools .malo-proof-slot .proof-segment button>span {display:none}
+ .reader-shell .malo-tools .malo-proof-slot .proof-segment button svg {display:inline}
+ .reader-shell .malo-inspect-return svg,.reader-shell .malo-proof-slot::before {display:none}
+ .reader-shell .malo-tools .malo-proof-slot :is(.proof-segment,.proof-view-actions)>button {padding:0 4px;min-width:28px}
+ .reader-shell .malo-proof-slot {gap:2px}
+}

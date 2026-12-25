@@ -1,0 +1,15 @@
+.local-link-dialog { width: 560px; }
+.local-link-address, .local-link-change code { overflow-wrap: anywhere; white-space: pre-wrap; font-size: 12px; }
+.local-link-dialog > .task-dialog-body > .local-link-address { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.local-link-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.local-link-actions button { min-width: 0; max-width: 100%; white-space: normal; text-align: start; }
+.local-link-dialog details { margin-top: 16px; font-size: 12px; }
+.local-link-dialog details input { width: 100%; min-width: 0; }
+.local-link-dialog label, .local-link-picker label { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 12px; }
+.local-link-dialog details label { display: block; }
+.local-link-picker { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.local-link-picker small, .local-link-repair small { font-size: 12px; color: var(--muted-foreground); }
+.local-link-repair { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 12px; }
+.local-link-repair h3 { margin: 0; font-size: 13px; }
+.local-link-change { display: grid; gap: 6px; margin-top: 12px; }
+.local-link-change strong { font-size: 12px; }

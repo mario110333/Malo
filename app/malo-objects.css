@@ -1,0 +1,284 @@
+/* 09. Shared reading, source-preview, visual editor and expanded objects. */
+:root, .theme-light {
+  --object-title:#f4f7f6; --object-code:#f4f6f6; --code-number:#956031;
+  --code-key:#036e68; --code-call:#24599b; --quote-text:#45615b;
+}
+.theme-dark {
+  --object-title:#2a2a2b; --object-code:#262629; --code-number:#e1ba85;
+  --code-key:#89cfc5; --code-call:#96bce9; --quote-text:#c4bbae;
+}
+.reader-shell .malo-paper .reader-scroll .markdown-body blockquote {
+  font:inherit; line-height:1.6; margin:.68em 0 .92em; padding:.12em 0 .12em .64em;
+  color:var(--quote-text); background:none; border:0; border-radius:0;
+  border-inline-start:3px solid color-mix(in srgb,var(--primary) 52%,var(--paper));
+}
+.reader-shell .malo-paper .reader-scroll .markdown-body blockquote cite {
+  color:var(--muted-foreground);font-size:.83em;font-style:normal;display:inline-block;max-width:100%;vertical-align:baseline;
+}
+.reader-shell .malo-paper .reader-scroll .markdown-body blockquote p:first-child {margin-top:0}
+.reader-shell .malo-paper .reader-scroll .markdown-body blockquote p:last-child {margin-bottom:0}
+.reader-shell .malo-paper .reader-scroll .markdown-body blockquote[data-alert] {
+  --tone:var(--code-call);
+  font-size:.93em; color:var(--paper-text); margin:.8em 0;
+  background:color-mix(in srgb,var(--tone) 6%,var(--paper)); padding:.55em .85em;
+  border:0; border-radius:7px; overflow-wrap:anywhere;
+}
+.reader-shell .malo-paper .reader-scroll .markdown-body blockquote[data-alert=TIP] {--tone:var(--code-key)}
+.reader-shell .malo-paper .reader-scroll .markdown-body blockquote[data-alert=IMPORTANT] {--tone:var(--primary)}
+.reader-shell .malo-paper .reader-scroll .markdown-body blockquote[data-alert=WARNING] {--tone:var(--code-number)}
+.reader-shell .malo-paper .reader-scroll .markdown-body blockquote[data-alert=CAUTION] {--tone:var(--danger)}
+.reader-shell .markdown-body [data-alert] .alert-title {
+  display:inline; color:var(--tone); padding-inline-end:.7em; font:inherit; font-weight:600;
+}
+.reader-shell .markdown-body [data-alert] .alert-title+p {display:inline;}
+.reader-shell .markdown-body .task-checkbox { accent-color:var(--primary); }
+.reader-shell .markdown-body [data-reader-tool="metadata"] {
+  display:inline-flex; justify-content:center; align-items:center; vertical-align:middle;
+  width:var(--hit,32px); height:var(--hit,32px); padding:0; margin-inline-start:6px;
+  background:none; border:none; color:var(--malo-disabled); border-radius:7px; cursor:pointer;
+}
+.reader-shell .markdown-body [data-reader-tool="metadata"][aria-expanded=true] svg {rotate:180deg}
+.reader-shell .markdown-body .front-matter {
+  font:400 14px/1.6 var(--malo-ui); margin:.65em 0; color:var(--muted-foreground); border:0; padding:0;
+}
+.reader-shell .markdown-body .front-matter pre {padding:0; background:transparent; color:inherit; margin:0;}
+.reader-shell .markdown-body .front-matter pre code {font:inherit; white-space:pre-wrap; overflow-wrap:anywhere;}
+.reader-shell .malo-paper .reader-scroll .markdown-body .footnote-ref {
+  position:static; vertical-align:super; font:500 .69em/1 var(--malo-ui); margin:0 .13em;
+}
+.reader-shell .malo-paper .reader-scroll .markdown-body .footnote-ref a {
+  text-decoration:none; display:inline-block; min-width:1em; min-height:1em; padding:0; text-align:center;
+}
+.reader-shell .markdown-body .footnotes-sep {margin:22px 0 12px;}
+.reader-shell .markdown-body .footnotes {font-size:.9em; color:var(--muted-foreground);}
+.reader-shell .malo-paper .reader-scroll .markdown-body .footnote-backref:not([hidden]) {
+  display:inline-flex; align-items:center; gap:5px; vertical-align:middle; margin-inline-start:6px;
+  font:500 14px/1.6 var(--malo-ui); text-decoration:none; user-select:none;
+}
+.reader-shell .markdown-body .footnote-backref::after {content:attr(data-caption);}
+.reader-shell .markdown-body .footnote-backref:hover::after {text-decoration:underline;text-underline-offset:4px;}
+.malo-object-line {
+  display:flex; align-items:center; justify-content:flex-end; gap:1px;
+  user-select:none; color:var(--muted-foreground); font:500 13.5px/1.4 var(--malo-ui);
+  letter-spacing:.015em; margin-inline-end:-6px; min-height:28px;
+}
+.malo-object-line::before {
+  content:attr(data-language); min-width:0; flex:1 1 auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.reader-shell :is(.markdown-body .malo-object-line .reader-tool, .malo-object-source .malo-object-line button, .reader-object-menu) {
+  position:relative; display:inline-flex; flex:none; align-items:center; justify-content:center;
+  width:var(--hit,32px); height:var(--hit,32px); min-height:0; padding:0; margin:0; color:inherit;
+  background:transparent; border:none; cursor:pointer; border-radius:7px;
+}
+.reader-shell .markdown-body .malo-object-line .reader-tool {
+  pointer-events:auto; opacity:1;
+}
+.reader-shell .markdown-body :is(.reader-tool,[data-reader-tool="metadata"]):is(:hover,:focus-visible,[aria-expanded=true]),
+.reader-shell .malo-object-source button:is(:hover,:focus-visible) {
+  color:var(--heading); background:var(--accent);
+}
+.reader-shell .malo-object-line [data-feedback]::before {
+  content:attr(data-feedback); position:absolute; right:100%; padding:4px 8px;
+  color:var(--primary); background:var(--paper); font:13px/1.5 var(--malo-ui);
+  border-radius:6px; width:max-content; max-width:155px; white-space:normal; pointer-events:none;
+}
+.reader-shell .malo-paper .markdown-body .table-wrap {
+  position:relative; border:none; border-radius:0; overflow:visible; margin:.65em 0 1em; min-width:0; max-width:100%;
+}
+.reader-shell .malo-paper .markdown-body .table-wrap .malo-object-line {margin-bottom:.48em;}
+.reader-shell .malo-paper .reader-scroll .markdown-body :is(h2,h3,h4,h5,h6):has(+ .table-wrap) {
+  padding-inline-end:104px; font-size:1.07em; line-height:1.45; font-weight:590; margin-bottom:.4em;
+  color:var(--heading); min-height:30px;
+}
+.reader-shell .malo-paper .reader-scroll .markdown-body :is(h2,h3,h4,h5,h6)+.table-wrap {margin-top:0;}
+.reader-shell .malo-paper .markdown-body :is(h2,h3,h4,h5,h6)+.table-wrap > .malo-object-line {
+  position:absolute; inset-inline-end:0; bottom:100%; margin:0 -6px .54em 0;
+}
+.reader-shell .malo-table-scroll,.reader-shell .markdown-body pre:has(.malo-object-line)>code {
+  overflow-x:auto; max-width:100%; overscroll-behavior-inline:contain; scrollbar-color:var(--border) transparent;
+  scrollbar-width:thin; user-select:text;
+}
+/* On a wide desk the table edge indicates that more columns are reachable.
+   A static gradient follows the scroll state without a listener or timer.
+   The enclosing table-wrap keeps the hint at the visible edge. */
+@media (hover:hover) and (forced-colors:none) {
+  @container reading-pane (width >= 370px) {
+    .reader-shell .malo-table-scroll {container-type:scroll-state;}
+    .reader-shell .table-wrap:is(:hover,:focus-within) .malo-table-scroll::after {display:none;}
+    .reader-shell .table-wrap:not(:hover,:focus-within) .malo-table-scroll::after {
+      position:absolute;inset-block:calc(var(--hit,32px) + .48em) 0;width:14px;pointer-events:none;
+    }
+    .reader-shell :is(h2,h3,h4,h5,h6)+.table-wrap:not(:hover,:focus-within) .malo-table-scroll::after {top:0;}
+    @container scroll-state(scrollable: right) {
+      .reader-shell .malo-table-scroll::after {content:"";right:0;background:linear-gradient(to right,transparent,var(--paper));}
+    }
+    @container scroll-state(scrollable: left) and (not scroll-state(scrollable: right)) {
+      .reader-shell .malo-table-scroll::after {content:"";left:0;background:linear-gradient(to left,transparent,var(--paper));}
+    }
+  }
+}
+.reader-shell .malo-table-scroll table, .reader-shell .media-canvas .markdown-body table {
+  margin:0; min-width:100%; width:max-content; border-collapse:collapse; font-family:inherit;
+  font-size:.873em; line-height:1.5; letter-spacing:0; table-layout:auto; text-align:left; color:var(--paper-text);
+}
+.reader-shell :is(.malo-table-scroll,.media-canvas) table :is(td,th) {
+  min-width:5em; border:none; border-bottom:1px solid var(--paper-border); white-space:nowrap; text-align:start;
+  padding:.44em .85em; color:inherit; font-weight:inherit; vertical-align:top;
+}
+.reader-shell .malo-paper .reader-scroll .markdown-body .malo-table-scroll table :is(td,th) > p {margin:0;}
+.reader-shell :is(.malo-table-scroll,.media-canvas) table th {
+  color:var(--paper-muted); font-weight:560; background:var(--object-title);
+}
+.reader-shell .malo-table-scroll table {letter-spacing:.012em; font-variant-numeric:tabular-nums;}
+.reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(8)) {min-width:59.1em;}
+.reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(8)) th {min-width:6.6em;}
+.reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(8)) th:first-child {min-width:5em;}
+.reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(8)) th:nth-child(2) {min-width:5.3em;}
+.reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(8)) th:nth-child(3) {min-width:6.65em;}
+.reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(8)) th:nth-child(4) {min-width:7.2em;}
+.reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(8)) th:nth-child(5) {min-width:13.6em;}
+.reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(8)) th:nth-child(6) {min-width:9.35em;}
+.reader-shell :is(.malo-table-scroll,.media-canvas) table th:first-child {border-start-start-radius:7px;}
+.reader-shell :is(.malo-table-scroll,.media-canvas) table th:last-child {border-start-end-radius:7px;}
+.reader-shell :is(.malo-table-scroll,.media-canvas) table tr:hover td {background:var(--object-title);}
+.reader-shell .markdown-body pre:has(.malo-object-line) {
+  background:var(--object-code); color:var(--paper-text); border:0; border-radius:9px; overflow:visible;
+  max-width:100%; position:relative; padding:8px 18px 15.75px; margin:1em 0 .66em;
+  font:inherit; white-space:normal;
+}
+.reader-shell .markdown-body pre:has(.malo-object-line)>code,.reader-shell .malo-object-source pre {
+  display:block; font:.87em/1.6 Consolas,"Courier New",monospace;
+  letter-spacing:inherit; white-space:pre; overflow-wrap:normal; word-break:normal; user-select:text;
+  background:transparent; color:inherit; margin:.15em 0 0; padding:0;
+}
+.reader-shell .markdown-body pre :is(.hljs-operator,.hljs-keyword,.hljs-type,.hljs-attr) {color:var(--code-key)}
+.reader-shell .markdown-body pre :is(.hljs-number,.hljs-string,.hljs-literal) {color:var(--code-number)}
+.reader-shell .markdown-body pre :is(.hljs-built_in,.hljs-title,.hljs-name) {color:var(--code-call)}
+.reader-shell .markdown-body pre .hljs-comment {color:var(--muted-foreground);font-style:normal;}
+.reader-shell .markdown-body pre .hljs-built_in {font-weight:600;}
+.reader-shell .markdown-body .reader-math-object {cursor:pointer; color:var(--heading); border-radius:6px;}
+.reader-shell .markdown-body .reader-math-object:is(:hover,:focus-visible) {background:var(--object-title);}
+.reader-shell .markdown-body .reader-math-object .katex-display {margin:0;}
+.reader-shell .markdown-body .math-block {overflow-x:auto; max-width:100%; scrollbar-width:thin;}
+.reader-shell .markdown-body .math-error {color:var(--danger);white-space:pre-wrap;overflow-wrap:anywhere;}
+.reader-shell .malo-object-menu {padding:6px; border-radius:11px; font-size:14px; min-width:166px;}
+.reader-shell .malo-object-menu button {padding:5px 12px; min-height:38px; gap:10px;}
+.reader-shell .malo-object-menu [data-symbol=sourceOptions]+svg {display:none}
+.reader-shell .malo-object-source {width:min(520px,calc(100vw - 30px));}
+.reader-shell .malo-object-source .malo-object-line {justify-content:space-between;}
+.reader-shell .malo-object-source .malo-object-line::before {display:none;}
+.reader-shell .malo-object-source pre,.reader-shell .malo-formula-result {
+  padding:18px; border-radius:9px; background:var(--object-title); overflow:auto; font-size:15px; max-height:45vh;
+}
+.reader-shell .malo-formula-result {text-align:center; font-size:23px; margin-bottom:18px;}
+.reader-shell .malo-object-source footer button {display:inline-flex; align-items:center; gap:10px; color:var(--primary); background:var(--accent); padding:7px 12px; border-radius:8px;}
+.reader-shell .media-viewer {
+  width:min(1104px,calc(100vw - 32px)); padding:0; gap:0;
+  color:var(--foreground); background:var(--modal-surface); border:1px solid var(--border); border-radius:16px;
+}
+.reader-shell .media-viewer:has(table) {height:fit-content; max-height:calc(100dvh - 32px);}
+.reader-shell .media-viewer .media-viewer-head {padding:18px 24px; border:none; gap:4px; max-height:45vh; overflow:auto;}
+.reader-shell .media-viewer .media-viewer-title strong {overflow:hidden; text-overflow:ellipsis; font:570 18px/1.48 var(--malo-ui);}
+.reader-shell .media-viewer .media-viewer-head button:not(.menu-command) {
+  background:transparent; border:none; padding:5px; border-radius:7px;
+}
+.reader-shell .media-viewer .media-viewer-head button:not(.menu-command):hover {background:var(--accent);}
+.reader-shell .media-viewer:has(table) .media-canvas {flex:0 1 auto;}
+.reader-shell .media-viewer .media-canvas {scrollbar-width:thin; background:transparent; margin:0 28px 30px; padding:0; border-radius:7px;}
+.reader-shell .media-viewer .media-canvas:has(> img) {align-items:safe center; justify-content:safe center;}
+.reader-shell .media-viewer .media-canvas .markdown-body table {font-size:16.5px;}
+.reader-shell .media-viewer .media-canvas .markdown-body {padding:0; margin:0; max-width:none;}
+.reader-shell .media-viewer .media-zoom-tools {flex-wrap:wrap;}
+@supports selector(::-webkit-scrollbar) {
+  .reader-shell .malo-table-scroll {
+    scrollbar-width:auto;
+    scrollbar-color:auto;
+  }
+  /* Reserve the grip inside the object's trailing space, including when
+     the viewport crosses the table width. Neither state moves the next line. */
+  @media (hover:hover) and (forced-colors:none) {
+    .reader-shell .malo-table-scroll {overflow-x:scroll;margin-bottom:-5px;}
+    .reader-shell .table-wrap:not(:hover,:focus-within) .malo-table-scroll::-webkit-scrollbar-thumb,
+    .reader-shell .table-wrap:not(:hover,:focus-within) .malo-table-scroll::-webkit-scrollbar-track {
+      background:transparent;
+    }
+  }
+  .reader-shell .malo-table-scroll::-webkit-scrollbar {height:5px;}
+  .reader-shell .malo-table-scroll::-webkit-scrollbar-track {background:var(--border);border-radius:4px;}
+  .reader-shell .malo-table-scroll::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--muted-foreground) 75%,var(--paper));border-radius:4px;
+  }
+}
+@container reading-pane (width < 370px) {
+  .reader-shell .malo-paper .reader-scroll .markdown-body p[data-standalone-url] {
+    margin:1.27em 0 1.19em;
+    font:400 .84em/1.52 var(--malo-ui);
+    letter-spacing:0;
+  }
+  /* At this width a cut-off column can be mistaken for the end. Keep the
+     native grip visible without painting a track for a table that fits. */
+  @media (hover:hover) and (forced-colors:none) {
+    .reader-shell .malo-table-scroll {margin-bottom:0;padding-bottom:4px;}
+    .reader-shell .table-wrap:not(:hover,:focus-within) .malo-table-scroll::-webkit-scrollbar-track:enabled {
+      background:var(--object-title);
+    }
+    .reader-shell .table-wrap:not(:hover,:focus-within) .malo-table-scroll::-webkit-scrollbar-thumb:enabled {
+      background:color-mix(in srgb,var(--muted-foreground) 45%,var(--paper));
+    }
+  }
+  .reader-shell .malo-table-scroll table {font-size:.844em;line-height:1.45;}
+  .reader-shell .malo-table-scroll table :is(td,th) {padding:.44em .68em;}
+  .reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(5)) th {min-width:7.92em;}
+  .reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(5)) th:first-child {min-width:6.66em;}
+  .reader-shell .malo-table-scroll table:has(tr:first-child>th:nth-child(5)) th:nth-child(2) {min-width:5.85em;}
+}
+@container reading-pane (width < 290px) {
+  .reader-shell .malo-paper .reader-scroll .markdown-body :is(h2,h3,h4,h5,h6):has(+ .table-wrap) {padding-inline-end:0;}
+  .reader-shell .malo-paper .reader-scroll .markdown-body .table-wrap > .malo-object-line {
+    position:static; flex-wrap:wrap; margin:0; max-width:100%; justify-content:flex-start;
+  }
+  .reader-shell .markdown-body pre:has(.malo-object-line) {padding-inline:4px;}
+  .reader-shell .markdown-body .malo-object-line {flex-wrap:wrap; margin:0;}
+}
+
+.reader-shell .malo-tools .table-picker-menu .action-menu-popup {
+  width:max-content; max-height:calc(100dvh - 16px); padding:6px;
+}
+.reader-shell .table-picker input[aria-invalid=true] {border-color:var(--danger);}
+.reader-shell .table-picker [role=alert] {white-space:normal;color:var(--danger);}
+.reader-shell .table-picker .menu-command[aria-disabled=true] {opacity:.52;}
+@media (height < 490px) {
+  .reader-shell .table-picker {gap:6px; padding:2px 6px;}
+  .reader-shell .table-picker-grid button {height:clamp(13px,4vh,19px);}
+}
+
+.reader-shell .malo-tools .table-picker-menu .table-picker-grid button {
+  display:block; width:100%; height:clamp(13px,4vh,22px); min-width:0; min-height:0; border-radius:3px;
+  border:1px solid var(--border); padding:0; background:var(--object-title);
+}
+.reader-shell .malo-tools .table-picker-grid td[aria-selected=true] button {
+  background:color-mix(in srgb,var(--primary) 15%,var(--paper)); border-color:var(--primary);
+}
+.reader-shell .editor-insert-dialog .insert-image-preview output,.editor-insert-note {
+  display:block; font:400 13px/1.6 var(--malo-ui); color:var(--muted-foreground);
+}
+.reader-shell .editor-insert-dialog .insert-image-preview img {max-width:100%; max-height:26vh; object-fit:contain;}
+.reader-shell .editor-insert-dialog .link-preview {overflow-wrap:anywhere;}
+
+/* With a mouse in a compact pane, the table commands appear over its top
+   edge. Their appearance must not displace the selected rows or the text. */
+@media (hover:hover) and (pointer:fine) {
+  @container reading-pane (290px <= width < 370px) {
+    .reader-shell .malo-paper .reader-scroll .markdown-body .table-wrap {position:relative;margin-top:.86em;}
+    .reader-shell .malo-paper .reader-scroll .markdown-body .table-wrap > .malo-object-line {
+      position:absolute;top:-29px;right:0;z-index:1;background:var(--paper);margin:0;
+      opacity:0;pointer-events:none;box-shadow:var(--float-shadow);border-radius:6px;
+    }
+    .reader-shell .malo-paper .reader-scroll .markdown-body .table-wrap:is(:hover,:focus-within) > .malo-object-line {
+      opacity:1;pointer-events:auto;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .reader-shell .malo-paper .reading-stage :is(.mode-read,.mode-visual,.compare-body:not(.source-active)) .reader-scroll {scrollbar-width:auto;}
+}

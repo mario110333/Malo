@@ -1,0 +1,149 @@
+.malo-citation-number {position:fixed;z-index:5;font:600 13px/1.2 'Segoe UI',sans-serif;color:var(--primary);user-select:none;pointer-events:none}
+.reader-shell:has(.malo-question[open])[data-input=pointer] .markdown-body [data-citation-arrival]:focus,
+.reader-shell[data-question-foreground][data-input=pointer] .markdown-body [data-citation-arrival]:focus {outline:none}
+/* Check the dialog once on the pane. A :has() rule targeting each paragraph
+   causes Chromium to restyle a whole book when a tab gains a dirty marker. */
+main.reader-shell[data-view=single]:has(.malo-question[open]) .malo-paper .reading-stage {
+  container-name: reading-pane question-pane;
+}
+@container question-pane (width >= 495px) {
+  main.reader-shell[data-view=single] .malo-paper .reading-stage :is(.mode-read,.mode-visual) .reader-scroll:not([data-thread]){
+    padding:calc(36px + var(--anchor-space,0px)) 36px 15px 71px;
+  }
+  main.reader-shell[data-view=single] .malo-paper .reading-stage .reader-scroll .markdown-body h1 {
+    font-size:1.5em;letter-spacing:0;line-height:1.42;
+  }
+  main.reader-shell[data-view=single] .malo-paper .reading-stage .reader-scroll .markdown-body h2 {
+    font-size:1.2em;line-height:1.45;font-weight:580;margin:1.2em 0 .35em;
+  }
+  main.reader-shell[data-view=single] .malo-paper .reading-stage .reader-scroll .markdown-body p {
+    margin:.67em 0;letter-spacing:.01em;
+  }
+}
+.reader-shell .malo-citation-number[hidden]{display:none}
+/* 问所选资料 — 与正文共用读写面，不改变用户的单、双栏分组。 */
+@container desk (min-width:802px) {
+  main:has(:is(.malo-question,.ai-document-sidebar)[open]) .malo-paper > .workspace {
+    padding-inline-end: min(42cqi,427px);
+  }
+}
+.reader-shell :is(.malo-question,.ai-document-sidebar) {
+  --evidence-panel:#f6f8f7;
+  --question-bg:#e5f1ed;
+  --selected-source:#fff;
+  border:0; border-radius:13px;
+  padding:0 20px 17px;
+  color:var(--foreground);
+  background:var(--evidence-panel);
+  box-shadow:0 0 0 1px #243e3715,0 2px 3px #1a302809;
+  font:400 15px/1.65 "Segoe UI Variable Text","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+}
+.reader-shell[data-theme=dark] :is(.malo-question,.ai-document-sidebar){
+  --evidence-panel:#242627;--question-bg:#1c3934;--selected-source:#323536;
+  box-shadow:0 0 0 1px #ffffff12,0 2px 4px #0002;
+}
+.reader-shell .malo-question:modal {height:min(760px,calc(100dvh - 64px));box-shadow:var(--float-shadow)}
+.reader-shell .malo-question .floating-panel-head {
+  display:flex;gap:8px;align-items:center;
+  height:58px; min-height:0; flex:none;
+  border-bottom:1px solid var(--border);padding:0;margin:0;
+}
+.reader-shell .malo-question .floating-panel-head>div:first-child{flex:1;min-width:0;}
+.reader-shell .malo-question .floating-panel-head h2,.malo-evidence-picker .floating-panel-head h2 {
+  font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;letter-spacing:0;line-height:1.45;
+}
+.malo-question .floating-panel-head>button {min-width:32px;min-height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--muted-foreground)}
+.malo-question .floating-panel-head>button:last-child {margin-right:-7px;}
+.malo-question .floating-panel-head>button.malo-answer-count {width:auto;flex:none;font-size:13.5px;gap:6px;white-space:nowrap}
+.malo-question .floating-panel-head>button.malo-answer-count:disabled {opacity:1}
+.malo-question .floating-panel-head>button:hover:enabled,.malo-question .malo-source-link:hover:enabled {border-radius:7px;background:var(--accent)}
+.reader-shell .malo-question .floating-panel-content{
+  display:flex;min-height:0;flex-direction:column;flex:1;gap:0;padding:0;overflow:visible;
+}
+.reader-shell .malo-question .ai-content{
+  display:block;overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;
+  scrollbar-width:thin;margin:0 -15px 0 -6px;padding:17px 15px 17px 6px;
+  mask-image:linear-gradient(transparent,#000 6px,#000 calc(100% - 8px), transparent);
+}
+.malo-question .ai-question-answer {display:block}
+.malo-question .ai-question-answer[hidden]{display:none}
+.malo-question .ai-question-answer .malo-asked {
+  width:fit-content;max-width:98%;text-wrap:balance;
+  background:var(--question-bg); color:var(--foreground);
+  font-size:15.5px;line-height:1.72;
+  border-radius:13px 13px 4px 13px;padding:10px 15px;margin:0 0 18px auto;white-space:pre-wrap;
+}
+.malo-question .ai-question-answer section {display:block}
+.malo-question .ai-question-answer :is(.ai-result,.ai-conflict) {
+  display:block;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:none;border:0;padding:0;
+  margin:0 0 10px;line-height:1.87;font-size:15.7px;letter-spacing:.006em;color:var(--foreground);
+}
+.malo-question .ai-question-answer .ai-statement .answer-lead {display:block;margin:0 0 7px;font-size:18px;font-weight:600;line-height:1.6;color:var(--heading);}
+.malo-question .ai-question-answer .ai-statement p {white-space:pre-wrap}
+.malo-question .ai-question-answer .ai-statement[data-flow=true],
+.malo-question .ai-question-answer .ai-statement[data-flow=true] .ai-result {display:inline;}
+.malo-question .ai-question-answer .answer-gaps {margin:10px 0 22px;line-height:1.87;font-size:15.7px;letter-spacing:.006em;}
+.malo-question .ai-question-answer .answer-gaps p {margin:0;}
+.malo-question .ai-question-answer .answer-gaps b {font-weight:600;color:var(--heading)}
+.malo-question button.malo-inline-cite {
+  display:inline;vertical-align:baseline;margin:0 2px;min-height:20px;min-width:22px;
+  border-radius:5px;font:600 13px/1.35 "Segoe UI",sans-serif;
+  color:var(--primary);background:var(--accent);padding:1px 4px;
+}
+.malo-question button.malo-inline-cite:is(:hover,[aria-pressed=true]),.malo-source-link[aria-pressed=true] b {
+  background:var(--primary);color:var(--primary-foreground)
+}
+.malo-answer-sources {margin-top:22px}
+.malo-question .ai-question-answer h3 {font-size:14px;font-weight:600;margin:0 0 6px}
+.malo-answer-sources .ai-citation {display:flex;flex-wrap:wrap;gap:0;align-items:center;margin:1px 0;border-radius:9px}
+.malo-answer-sources .ai-citation:has([aria-pressed=true]){background:var(--selected-source);box-shadow:0 0 0 1px var(--border),0 2px 4px #10272104}
+.malo-answer-sources .ai-citation>button{padding:0;display:inline-flex;align-items:center;min-height:39px;min-width:32px;justify-content:center;color:var(--muted-foreground)}
+.malo-answer-sources .ai-citation>button[aria-expanded=true] svg{transform:rotate(90deg)}
+.malo-answer-sources .ai-citation>.malo-source-link{padding:0 0 0 8px;gap:10px;flex:1;min-width:0;justify-content:flex-start;font-size:14px;color:var(--foreground)}
+.malo-source-link b{width:21px;height:21px;flex:none;display:grid;place-items:center;border-radius:6px;background:var(--accent);color:var(--primary);font:600 12.5px/1.25 'Segoe UI',sans-serif}
+.malo-source-link strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
+.malo-source-link span {font-size:13px;color:var(--muted-foreground);flex:1;max-height:3.3em;overflow:hidden}
+.malo-source-link small {font-size:12px;color:var(--primary);flex:none}
+.malo-citation-context{flex-basis:100%;padding:2px 8px 8px;min-width:0}
+.malo-citation-context small{display:block;font-size:12px;color:var(--muted-foreground);overflow-wrap:anywhere}
+.malo-citation-context>button{display:block;text-align:start;min-height:32px;border-radius:5px;padding:5px}
+.malo-citation-context>button:hover:enabled{background:var(--accent)}
+.malo-citation-context mark{background:var(--question-bg);color:var(--primary)}
+.malo-question .malo-answer-actions {display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:16px -6px 0}
+.malo-question .malo-answer-actions button{font-size:13px;gap:6px;padding:0 7px;color:var(--muted-foreground)}
+.malo-question .malo-answer-actions button svg {width:15px;height:15px}
+.malo-question .ai-footer {background:transparent;display:block;padding:0;max-height:48%;overflow-y:auto;scrollbar-width:thin}
+.malo-question .ai-footer>small,.malo-question .ai-footer>output{display:block;font-size:13px;color:var(--muted-foreground);margin:4px 0}
+.malo-question .malo-answer-compose {padding:11px 12px 10px 14px;background:var(--selected-source);border-radius:12px;border:1px solid var(--border);box-shadow:0 2px 3px #1e372607}
+.malo-question .malo-answer-compose:focus-within{border-color:var(--primary)}
+.malo-question .malo-answer-compose textarea {
+  display:block;border:0;background:none;box-shadow:none;resize:none;min-height:34px;height:42px;
+  font-size:15px;line-height:1.4;min-width:0;width:100%;padding:0;margin:0;
+}
+.malo-question .malo-answer-compose>div {display:flex;align-items:center;gap:6px;min-height:31px;margin-top:3px}
+.malo-question .malo-answer-compose .ai-service-strip{flex:1;min-width:0}
+.malo-question .malo-answer-compose>div>button:last-child {margin-left:auto;flex:none}
+.malo-question .malo-answer-compose :is(.ai-model-trigger,.ai-effort-trigger){font-size:13px;height:31px;padding:0 2px;gap:6px;color:var(--muted-foreground)}
+.malo-answer-next {display:grid;place-items:center;width:31px;height:31px;border-radius:50%;color:var(--primary-foreground);background:var(--primary)}
+.malo-answer-next:disabled{color:var(--muted-foreground);background:var(--secondary)}
+.malo-preview-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.malo-preview-title small,.malo-question .ai-evidence-scope :is(p,summary){font-size:13px;color:var(--muted-foreground)}
+.malo-question .ai-evidence-scope section {display:flex;flex-direction:column;gap:6px;padding:15px 0 10px;border-bottom:1px solid var(--border)}
+.malo-question .ai-evidence-scope section label {display:flex;align-items:center;gap:10px;font-size:13px}
+.malo-question .ai-evidence-scope section input,.malo-question .ai-general-option input {width:16px;height:16px;accent-color:var(--primary)}
+.malo-question .ai-evidence-scope blockquote {line-height:1.7;font-size:14.5px;border:none;padding:0 0 5px 26px;margin-top:4px}
+.malo-question .ai-evidence-scope div:has(input:not(:checked)) blockquote {color:var(--muted-foreground);text-decoration:line-through}
+.malo-question .ai-action-row,.malo-question .ai-general-option {margin-top:12px}
+.reader-shell [data-slot=button].ai-citation-return {display:inline-flex;min-height:var(--hit);padding:1px 9px;gap:6px;line-height:1.45;font-weight:400;inset:auto calc(var(--inset,13px) + min(42vw,427px) + 34px) calc(var(--foot-h) + 30px) auto;font-size:13.5px;color:var(--primary);background:var(--accent);border:none;box-shadow:none}
+.reader-shell button.ai-citation-return:hover {background:color-mix(in srgb,var(--primary) 15%,var(--paper))}
+.reader-shell:not(:has(.malo-question[open])) .ai-citation-return {right:35px}
+@media(max-height:500px),(max-width:540px) {
+  .reader-shell .malo-question {padding:0 12px 9px}
+  .reader-shell .malo-question .floating-panel-head{height:43px;gap:2px}
+  .reader-shell .malo-question .ai-content {margin-right:-8px;padding-right:8px}
+  .reader-shell .malo-question .ai-footer {max-height:55%}
+  .malo-question .malo-answer-compose {padding:5px 8px}
+  .malo-question .malo-answer-compose textarea {height:32px;min-height:32px}
+  .malo-question .ai-footer>small {font-size:12px}
+}

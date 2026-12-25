@@ -1,0 +1,70 @@
+.ms-world .ms-stack {
+  position: absolute;
+  z-index: 4;
+  width: min(280px, 100% - 16px);
+  max-height: min(240px, 100% - 108px);
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--hair);
+  background: var(--glass);
+  color: inherit;
+  box-shadow: 0 8px 32px #0004;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ms-stack strong {
+  display: block;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.ms-world .ms-stack button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 32px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+.ms-world .ms-stack button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  color: var(--focus);
+  background: var(--sheen);
+}
+.ms-world canvas:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.ms-world .ms-group-back {
+  position: absolute;
+  z-index: 3;
+  left: clamp(15px, 2.4vw, 42px);
+  top: 79px;
+  padding: 7px 13px;
+  border: 1px solid var(--hair);
+  color: var(--focus);
+  background: var(--glass);
+}
+.ms-world .ms-group-back:hover {
+  background: #204240;
+}
+.ms-world .ms-scene-notice {
+  position: absolute;
+  z-index: 3;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  max-width: 90%;
+  border-radius: 12px;
+  color: var(--focus);
+  background: var(--glass);
+  pointer-events: none;
+}
+@media (max-width: 660px), (max-height: 546px) {
+  .ms-world .ms-group-back {
+    top: 58px;
+    left: 12px;
+  }
+}

@@ -1,0 +1,208 @@
+.ms-analysis {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(760px, calc(100vw - 24px));
+  max-height: min(690px, calc(100vh - 24px));
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid var(--float-border);
+  border-radius: 16px;
+  box-shadow: var(--float-shadow);
+  color: var(--foreground);
+  background: var(--float-surface);
+  text-align: start;
+  font:
+    14px/1.6 var(--font-sans, 'Microsoft YaHei UI'),
+    sans-serif;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+.ms-analysis[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ms-analysis::backdrop {
+  background: #0006;
+}
+.ms-analysis :is(h2, h3, p, pre) {
+  margin: 0;
+}
+.ms-analysis :is(header, footer, h2, article > div) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ms-analysis header {
+  justify-content: space-between;
+}
+.ms-analysis h2 {
+  font-size: 16px;
+  font-weight: 600;
+  flex: none;
+}
+.ms-analysis h3 {
+  font-size: 14px;
+  font-weight: 550;
+  margin-block: 14px 6px;
+}
+.ms-analysis small {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ms-analysis :is(header small, article b, .ms-analysis-picker span) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ms-analysis label {
+  cursor: pointer;
+}
+.ms-analysis input:not([type='checkbox']) {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: inherit;
+  background: var(--paper);
+  font: inherit;
+}
+.ms-analysis input[type='checkbox'] {
+  accent-color: var(--primary);
+  flex: none;
+}
+.ms-analysis input:focus-visible,
+.ms-analysis-result button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.ms-analysis input[type='checkbox']:focus-visible {
+  outline-offset: 2px;
+}
+.ms-analysis .ms-analysis-question {
+  flex: none;
+}
+.ms-analysis-columns {
+  display: grid;
+  grid-template-columns: minmax(140px, 31%) minmax(0, 1fr);
+  min-height: 0;
+  height: min(430px, 58vh);
+  gap: 12px;
+}
+.ms-analysis-picker,
+.ms-analysis-preview {
+  min-height: 0;
+  min-width: 0;
+}
+.ms-analysis-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ms-analysis-picker input[type='search'] {
+  flex: none;
+  width: 100%;
+}
+.ms-analysis-picker > div,
+.ms-analysis-preview,
+.ms-analysis-result {
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ms-analysis-picker label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 6px;
+}
+.ms-analysis-picker label:hover,
+.ms-analysis-result button:hover {
+  background: var(--accent);
+}
+.ms-analysis-preview {
+  padding-inline: 12px 3px;
+  border-inline-start: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.ms-analysis article + article {
+  margin-top: 12px;
+}
+.ms-analysis article > div {
+  justify-content: space-between;
+}
+.ms-analysis .ms-analysis-coverage {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.ms-analysis .ms-analysis-coverage input[type='number'] {
+  width: 7em;
+  padding: 1px 5px;
+}
+.ms-analysis pre,
+.ms-analysis-result p {
+  font: inherit;
+  margin-top: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.ms-analysis pre {
+  font-size: 13px;
+  max-height: clamp(92px, 24vh, 208px);
+  padding: 9px 11px;
+  overflow: auto;
+  background: var(--muted);
+  border-radius: 8px;
+  scrollbar-width: thin;
+}
+.ms-analysis-result button {
+  width: 100%;
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  text-align: start;
+  background: var(--secondary);
+  color: var(--foreground);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  margin-block-end: 6px;
+}
+.ms-analysis-result b {
+  font-size: 13px;
+  color: var(--primary);
+}
+.ms-analysis [role='alert'] {
+  color: var(--danger);
+}
+.ms-analysis footer {
+  justify-content: end;
+}
+.ms-analysis footer small {
+  margin-inline-end: auto;
+}
+@media (max-height: 510px), (max-width: 580px) {
+  .ms-analysis {
+    padding: 12px;
+    max-height: calc(100vh - 12px);
+    width: calc(100vw - 12px);
+  }
+  .ms-analysis[open] {
+    gap: 7px;
+  }
+  .ms-analysis-columns {
+    gap: 7px;
+  }
+  .ms-analysis-preview {
+    padding-inline-start: 7px;
+  }
+  .ms-analysis .ms-analysis-coverage {
+    gap: 3px;
+  }
+}

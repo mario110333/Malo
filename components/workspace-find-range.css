@@ -1,0 +1,17 @@
+.library-find-omissions { padding: 8px 12px; font-size: 13px; overflow-wrap: anywhere; }
+.library-find-omissions summary { cursor: pointer; }
+.library-find-omissions > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+.library-find-omissions button { color: var(--primary); text-decoration: underline; }
+.workspace-find-range .task-dialog-body { display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere; }
+.workspace-find-range .task-dialog-body > * { flex: none; }
+.workspace-find-range label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.workspace-find-range input { min-width: 0; flex: 1 1 130px; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-control); }
+.workspace-find-range .range-hit { text-align: left; padding: 8px; border-radius: var(--radius-control); }
+.workspace-find-range .range-hit:hover, .workspace-find-range .range-hit[aria-current=true] { background: var(--muted); }
+
+.library-coverage {padding:9px 12px;color:var(--muted-foreground);font-size:13px;font-variant-numeric:tabular-nums;}
+.library-find-omissions summary {font-variant-numeric:tabular-nums;color:var(--primary);}
+.library-find-omissions>div {color:var(--muted-foreground);padding-inline-start:15px;}
+.library-content-search .library-result-path {white-space:normal;overflow-wrap:anywhere;}
+.library-content-search .library-find-results .library-read-status,
+.library-content-search .library-find-results .library-read-failure {white-space:normal;flex-wrap:wrap;}

@@ -1,0 +1,14 @@
+.image-ai-dialog { width:min(520px,calc(100vw - 24px)); }
+.image-ai-dialog .task-dialog-head h2 { display:flex; align-items:center; gap:7px; }
+.image-ai-dialog .task-dialog-body { display:grid; gap:10px; }
+.image-ai-dialog .ai-workspace-bar { min-width:0; }
+.image-ai-dialog figure { display:grid; gap:5px; margin:0; }
+.image-ai-dialog figure img { object-fit:contain; width:100%; max-height:clamp(72px,26vh,210px); }
+.image-ai-dialog figcaption { overflow-wrap:anywhere; color:var(--muted-foreground); font-size:.88em; }
+.image-ai-actions { display:flex; flex-wrap:wrap; gap:5px; border:0; margin:0; padding:0; }
+.image-ai-actions [aria-pressed=true] { border-color:var(--primary); color:var(--primary); }
+.image-ai-dialog label { display:grid; gap:5px; }
+.image-ai-dialog textarea { width:100%; min-height:4.5em; resize:vertical; background:var(--background); color:inherit; border:1px solid var(--border); border-radius:6px; padding:7px; }
+.image-ai-dialog p { margin:0; }
+.image-ai-result { overflow-wrap:anywhere; }
+.image-ai-ocr { justify-self:start; color:var(--muted-foreground) }

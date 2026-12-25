@@ -1,0 +1,9 @@
+.cascading-menu { width:100%; }
+.cascading-menu .menu-command-label { text-align:left; }
+.cascading-menu > .menu-command .menu-command-label::before { content:''; width:16px; height:16px; flex:none; }
+.cascading-menu .menu-command-label > .cascading-menu-arrow { margin-left:auto; flex:none; width:14px; height:14px; color:var(--muted-foreground); }
+.reader-shell .cascading-menu > .menu-command[aria-expanded=true] { background:var(--secondary); }
+.reader-shell .cascading-menu-popup[popover] { min-width:0; width:180px; max-width:calc(100vw - 16px); max-height:calc(100vh - 16px); overflow:auto; opacity:1; transform:none; transition:none; }
+.reader-shell .library-menu .cascading-menu-popup .menu-command { white-space:nowrap; }
+.reader-shell .library-menu .menu-command-check { flex:none; text-align:center; width:16px; }
+.reader-shell .cascading-menu-popup .menu-command-label::before { display:none; }

@@ -1,0 +1,2703 @@
+{
+  "schemaVersion": 1,
+  "status": "accepted",
+  "scope": [
+    "app",
+    "components",
+    "hooks",
+    "lib",
+    "desktop"
+  ],
+  "capture": {
+    "at": "2026-10-08T12:46:58.144Z",
+    "owner": "Malo代码治理整合负责人",
+    "reason": "U1查找17项、资料库18项、可视6项及16场景样式等价验收通过；保留原件PDF精确既有债务",
+    "acceptance": "2026-10-08 Malo U1 整合验收（原始记录私有归档）"
+  },
+  "exceptions": [],
+  "debts": {
+    "forbiddenDependencies": [],
+    "runtimeCycles": []
+  },
+  "metrics": [
+    {
+      "file": "app/page.tsx",
+      "lines": 1539,
+      "nonblankLines": 1521,
+      "category": "jsx-ui",
+      "hooks": {
+        "useReaderLibraryState": 1,
+        "useRef": 34,
+        "useState": 52,
+        "useLayoutEffect": 12,
+        "useEffect": 26,
+        "useMemo": 5,
+        "useCallback": 10,
+        "useTransientNotice": 1,
+        "useLocalFolders": 1,
+        "usePendingTask": 1,
+        "useComparisonUndo": 1,
+        "useDocumentFileCommands": 1,
+        "useReaderPersistence": 1,
+        "useDocumentClose": 1,
+        "useEditorWarmup": 1,
+        "useEditorModeController": 1,
+        "useBodyActivation": 1,
+        "useMarkdownPreview": 1,
+        "useSourcePreview": 1,
+        "useSourceSelection": 1,
+        "useDiagrams": 1,
+        "useReaderTools": 1,
+        "useAnnotations": 1,
+        "useFileMonitor": 1,
+        "useSourceZoom": 1,
+        "useDocumentZoom": 1,
+        "useEffectEvent": 6,
+        "useLibraryRemoval": 1
+      },
+      "hookCount": 166,
+      "branches": {
+        "logic": 479,
+        "jsx": 226
+      },
+      "jsxNodes": 152,
+      "jsxLines": 400,
+      "staticDataLines": 0,
+      "functionCount": 396
+    },
+    {
+      "file": "components/annotation-color-picker.tsx",
+      "lines": 311,
+      "nonblankLines": 309,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 4,
+        "useRef": 3,
+        "useEffect": 2
+      },
+      "hookCount": 9,
+      "branches": {
+        "logic": 20,
+        "jsx": 17
+      },
+      "jsxNodes": 36,
+      "jsxLines": 181,
+      "staticDataLines": 0,
+      "functionCount": 30
+    },
+    {
+      "file": "components/annotation-panel.tsx",
+      "lines": 37,
+      "nonblankLines": 35,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 2
+      },
+      "hookCount": 2,
+      "branches": {
+        "logic": 2,
+        "jsx": 17
+      },
+      "jsxNodes": 39,
+      "jsxLines": 24,
+      "staticDataLines": 0,
+      "functionCount": 21
+    },
+    {
+      "file": "components/brand-logo.tsx",
+      "lines": 5,
+      "nonblankLines": 4,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 1,
+      "jsxLines": 1,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "components/cascading-menu.tsx",
+      "lines": 102,
+      "nonblankLines": 100,
+      "category": "jsx-ui",
+      "hooks": {
+        "useId": 1,
+        "useRef": 4,
+        "useState": 1,
+        "useEffect": 1,
+        "useLayoutEffect": 1
+      },
+      "hookCount": 8,
+      "branches": {
+        "logic": 13,
+        "jsx": 12
+      },
+      "jsxNodes": 4,
+      "jsxLines": 37,
+      "staticDataLines": 0,
+      "functionCount": 20
+    },
+    {
+      "file": "components/comparison-reader.tsx",
+      "lines": 1306,
+      "nonblankLines": 1296,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 20,
+        "useLayoutEffect": 9,
+        "useRef": 25,
+        "useCallback": 2,
+        "useEffect": 14,
+        "usePendingTask": 1,
+        "useEditorWarmup": 1,
+        "useEditorModeController": 1,
+        "useBodyActivation": 1,
+        "useEffectEvent": 1,
+        "useMarkdownPreview": 1,
+        "useMemo": 2,
+        "useSourcePreview": 1,
+        "useSourceSelection": 1,
+        "useBodyFindTarget": 1,
+        "useDiagrams": 2,
+        "useReaderTools": 2,
+        "useAnnotations": 1,
+        "useImperativeHandle": 2
+      },
+      "hookCount": 88,
+      "branches": {
+        "logic": 223,
+        "jsx": 145
+      },
+      "jsxNodes": 84,
+      "jsxLines": 487,
+      "staticDataLines": 0,
+      "functionCount": 194
+    },
+    {
+      "file": "components/delete-icon-button.tsx",
+      "lines": 5,
+      "nonblankLines": 4,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 2,
+      "jsxLines": 1,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "components/dialog-frame.tsx",
+      "lines": 63,
+      "nonblankLines": 63,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 1,
+        "useId": 1,
+        "useEffect": 1
+      },
+      "hookCount": 3,
+      "branches": {
+        "logic": 1,
+        "jsx": 1
+      },
+      "jsxNodes": 7,
+      "jsxLines": 27,
+      "staticDataLines": 0,
+      "functionCount": 3
+    },
+    {
+      "file": "components/document-header.tsx",
+      "lines": 17,
+      "nonblankLines": 17,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 3,
+      "jsxLines": 4,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "components/document-quick-access.tsx",
+      "lines": 46,
+      "nonblankLines": 44,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 1,
+        "useEffect": 1
+      },
+      "hookCount": 2,
+      "branches": {
+        "logic": 1,
+        "jsx": 6
+      },
+      "jsxNodes": 27,
+      "jsxLines": 18,
+      "staticDataLines": 0,
+      "functionCount": 14
+    },
+    {
+      "file": "components/document-resource-notice.tsx",
+      "lines": 17,
+      "nonblankLines": 16,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 1,
+        "jsx": 0
+      },
+      "jsxNodes": 8,
+      "jsxLines": 7,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "components/document-save-status.tsx",
+      "lines": 116,
+      "nonblankLines": 116,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 1,
+        "useEffect": 1
+      },
+      "hookCount": 2,
+      "branches": {
+        "logic": 18,
+        "jsx": 14
+      },
+      "jsxNodes": 13,
+      "jsxLines": 50,
+      "staticDataLines": 0,
+      "functionCount": 4
+    },
+    {
+      "file": "components/document-switcher.tsx",
+      "lines": 25,
+      "nonblankLines": 24,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 1,
+        "useMemo": 1
+      },
+      "hookCount": 2,
+      "branches": {
+        "logic": 10,
+        "jsx": 8
+      },
+      "jsxNodes": 12,
+      "jsxLines": 7,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "components/editor-command-row.tsx",
+      "lines": 14,
+      "nonblankLines": 14,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 1
+      },
+      "jsxNodes": 5,
+      "jsxLines": 7,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "components/editor-controls.tsx",
+      "lines": 180,
+      "nonblankLines": 177,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 4,
+        "jsx": 12
+      },
+      "jsxNodes": 22,
+      "jsxLines": 131,
+      "staticDataLines": 0,
+      "functionCount": 17
+    },
+    {
+      "file": "components/export-dialog.tsx",
+      "lines": 400,
+      "nonblankLines": 398,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 3,
+        "useLayoutEffect": 1,
+        "useState": 11,
+        "useEffect": 1
+      },
+      "hookCount": 16,
+      "branches": {
+        "logic": 42,
+        "jsx": 23
+      },
+      "jsxNodes": 67,
+      "jsxLines": 192,
+      "staticDataLines": 0,
+      "functionCount": 24
+    },
+    {
+      "file": "components/export-repair-notice.tsx",
+      "lines": 18,
+      "nonblankLines": 17,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 1
+      },
+      "jsxNodes": 8,
+      "jsxLines": 7,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "components/external-file-notice.tsx",
+      "lines": 47,
+      "nonblankLines": 46,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 10,
+        "jsx": 10
+      },
+      "jsxNodes": 19,
+      "jsxLines": 14,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "components/file-comparison.tsx",
+      "lines": 79,
+      "nonblankLines": 78,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 1,
+        "useId": 1,
+        "useState": 2,
+        "useEffect": 1
+      },
+      "hookCount": 5,
+      "branches": {
+        "logic": 17,
+        "jsx": 9
+      },
+      "jsxNodes": 29,
+      "jsxLines": 31,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "components/find-result-detail.tsx",
+      "lines": 34,
+      "nonblankLines": 32,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 3,
+        "jsx": 2
+      },
+      "jsxNodes": 2,
+      "jsxLines": 7,
+      "staticDataLines": 0,
+      "functionCount": 3
+    },
+    {
+      "file": "components/floating-panel.tsx",
+      "lines": 163,
+      "nonblankLines": 162,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 5,
+        "useId": 1,
+        "useCallback": 1,
+        "useLayoutEffect": 3,
+        "useEffect": 2
+      },
+      "hookCount": 12,
+      "branches": {
+        "logic": 87,
+        "jsx": 3
+      },
+      "jsxNodes": 8,
+      "jsxLines": 8,
+      "staticDataLines": 0,
+      "functionCount": 25
+    },
+    {
+      "file": "components/layout-control.tsx",
+      "lines": 162,
+      "nonblankLines": 161,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 3,
+        "jsx": 8
+      },
+      "jsxNodes": 12,
+      "jsxLines": 86,
+      "staticDataLines": 29,
+      "functionCount": 9
+    },
+    {
+      "file": "components/library-panel-dialogs.tsx",
+      "lines": 538,
+      "nonblankLines": 537,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 2,
+        "useEffect": 1
+      },
+      "hookCount": 3,
+      "branches": {
+        "logic": 7,
+        "jsx": 62
+      },
+      "jsxNodes": 78,
+      "jsxLines": 429,
+      "staticDataLines": 0,
+      "functionCount": 53
+    },
+    {
+      "file": "components/library-panel-menu.tsx",
+      "lines": 419,
+      "nonblankLines": 418,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 7,
+        "jsx": 51
+      },
+      "jsxNodes": 52,
+      "jsxLines": 309,
+      "staticDataLines": 0,
+      "functionCount": 53
+    },
+    {
+      "file": "components/library-panel-model.ts",
+      "lines": 321,
+      "nonblankLines": 317,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 62,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 1,
+      "functionCount": 41
+    },
+    {
+      "file": "components/library-panel-tree.tsx",
+      "lines": 329,
+      "nonblankLines": 328,
+      "category": "jsx-ui",
+      "hooks": {
+        "useMemo": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 1,
+        "jsx": 82
+      },
+      "jsxNodes": 18,
+      "jsxLines": 247,
+      "staticDataLines": 0,
+      "functionCount": 27
+    },
+    {
+      "file": "components/library-panel.tsx",
+      "lines": 297,
+      "nonblankLines": 295,
+      "category": "jsx-ui",
+      "hooks": {
+        "useMemo": 1,
+        "useState": 9,
+        "useLibraryPanelFeedback": 1,
+        "useLibraryPanelSelection": 1,
+        "useLibraryPanelMenu": 1,
+        "useLibraryPanelOrganization": 1,
+        "useLibraryPanelRemoval": 1
+      },
+      "hookCount": 15,
+      "branches": {
+        "logic": 4,
+        "jsx": 15
+      },
+      "jsxNodes": 35,
+      "jsxLines": 194,
+      "staticDataLines": 0,
+      "functionCount": 18
+    },
+    {
+      "file": "components/loading-indicator.tsx",
+      "lines": 52,
+      "nonblankLines": 50,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 1,
+        "useEffect": 1
+      },
+      "hookCount": 2,
+      "branches": {
+        "logic": 2,
+        "jsx": 0
+      },
+      "jsxNodes": 4,
+      "jsxLines": 15,
+      "staticDataLines": 0,
+      "functionCount": 5
+    },
+    {
+      "file": "components/markdown-editor.tsx",
+      "lines": 1046,
+      "nonblankLines": 1044,
+      "category": "jsx-ui",
+      "hooks": {
+        "useWorkspaceFind": 1,
+        "useRef": 20,
+        "useLayoutEffect": 13,
+        "useState": 5,
+        "useEffect": 2,
+        "useCallback": 1,
+        "useImperativeHandle": 1
+      },
+      "hookCount": 43,
+      "branches": {
+        "logic": 206,
+        "jsx": 21
+      },
+      "jsxNodes": 46,
+      "jsxLines": 137,
+      "staticDataLines": 0,
+      "functionCount": 121
+    },
+    {
+      "file": "components/media-viewer.tsx",
+      "lines": 56,
+      "nonblankLines": 54,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 2,
+        "useState": 3,
+        "useEffect": 1
+      },
+      "hookCount": 6,
+      "branches": {
+        "logic": 3,
+        "jsx": 16
+      },
+      "jsxNodes": 22,
+      "jsxLines": 32,
+      "staticDataLines": 0,
+      "functionCount": 12
+    },
+    {
+      "file": "components/operation-hint.tsx",
+      "lines": 174,
+      "nonblankLines": 171,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 1,
+        "useRef": 2,
+        "useId": 1,
+        "useEffect": 1,
+        "useLayoutEffect": 1
+      },
+      "hookCount": 6,
+      "branches": {
+        "logic": 8,
+        "jsx": 10
+      },
+      "jsxNodes": 5,
+      "jsxLines": 72,
+      "staticDataLines": 0,
+      "functionCount": 19
+    },
+    {
+      "file": "components/prepared-editors.tsx",
+      "lines": 91,
+      "nonblankLines": 90,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 17,
+        "jsx": 0
+      },
+      "jsxNodes": 7,
+      "jsxLines": 6,
+      "staticDataLines": 0,
+      "functionCount": 13
+    },
+    {
+      "file": "components/reading-edge-tools.tsx",
+      "lines": 228,
+      "nonblankLines": 223,
+      "category": "jsx-ui",
+      "hooks": {
+        "useMemo": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 2,
+        "jsx": 5
+      },
+      "jsxNodes": 33,
+      "jsxLines": 135,
+      "staticDataLines": 0,
+      "functionCount": 21
+    },
+    {
+      "file": "components/replacement-notice.tsx",
+      "lines": 11,
+      "nonblankLines": 11,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 3,
+        "useRef": 1,
+        "useEffect": 1
+      },
+      "hookCount": 5,
+      "branches": {
+        "logic": 4,
+        "jsx": 1
+      },
+      "jsxNodes": 4,
+      "jsxLines": 3,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "components/selection-annotations.tsx",
+      "lines": 23,
+      "nonblankLines": 22,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 1,
+        "jsx": 11
+      },
+      "jsxNodes": 16,
+      "jsxLines": 11,
+      "staticDataLines": 0,
+      "functionCount": 14
+    },
+    {
+      "file": "components/selection-context.tsx",
+      "lines": 15,
+      "nonblankLines": 15,
+      "category": "jsx-ui",
+      "hooks": {
+        "useState": 1,
+        "useEffect": 1,
+        "useContext": 1
+      },
+      "hookCount": 3,
+      "branches": {
+        "logic": 7,
+        "jsx": 1
+      },
+      "jsxNodes": 1,
+      "jsxLines": 1,
+      "staticDataLines": 0,
+      "functionCount": 7
+    },
+    {
+      "file": "components/settings-window.tsx",
+      "lines": 653,
+      "nonblankLines": 652,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 5,
+        "useState": 2,
+        "useEffect": 2,
+        "useCallback": 2,
+        "useMemo": 1
+      },
+      "hookCount": 12,
+      "branches": {
+        "logic": 8,
+        "jsx": 27
+      },
+      "jsxNodes": 152,
+      "jsxLines": 503,
+      "staticDataLines": 0,
+      "functionCount": 41
+    },
+    {
+      "file": "components/source-controls.tsx",
+      "lines": 54,
+      "nonblankLines": 52,
+      "category": "jsx-ui",
+      "hooks": {
+        "useCallback": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 1,
+        "jsx": 1
+      },
+      "jsxNodes": 24,
+      "jsxLines": 21,
+      "staticDataLines": 0,
+      "functionCount": 12
+    },
+    {
+      "file": "components/ui/button.tsx",
+      "lines": 87,
+      "nonblankLines": 83,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 4,
+        "jsx": 3
+      },
+      "jsxNodes": 2,
+      "jsxLines": 23,
+      "staticDataLines": 33,
+      "functionCount": 3
+    },
+    {
+      "file": "components/ui/slider.tsx",
+      "lines": 58,
+      "nonblankLines": 54,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 4,
+        "jsx": 0
+      },
+      "jsxNodes": 5,
+      "jsxLines": 30,
+      "staticDataLines": 0,
+      "functionCount": 2
+    },
+    {
+      "file": "components/ui/tabs.tsx",
+      "lines": 82,
+      "nonblankLines": 74,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 4,
+      "jsxLines": 31,
+      "staticDataLines": 11,
+      "functionCount": 4
+    },
+    {
+      "file": "components/unsaved-dialog.tsx",
+      "lines": 93,
+      "nonblankLines": 93,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 14
+      },
+      "jsxNodes": 20,
+      "jsxLines": 70,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "components/update-check.tsx",
+      "lines": 69,
+      "nonblankLines": 68,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 1,
+        "useState": 3,
+        "useEffect": 1
+      },
+      "hookCount": 5,
+      "branches": {
+        "logic": 19,
+        "jsx": 11
+      },
+      "jsxNodes": 12,
+      "jsxLines": 13,
+      "staticDataLines": 10,
+      "functionCount": 12
+    },
+    {
+      "file": "components/use-library-panel-feedback.ts",
+      "lines": 53,
+      "nonblankLines": 52,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 4,
+        "useEffect": 1
+      },
+      "hookCount": 5,
+      "branches": {
+        "logic": 5,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 7
+    },
+    {
+      "file": "components/use-library-panel-menu.ts",
+      "lines": 172,
+      "nonblankLines": 171,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 3,
+        "useRef": 1,
+        "useEffect": 1,
+        "useLayoutEffect": 1
+      },
+      "hookCount": 6,
+      "branches": {
+        "logic": 28,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 19
+    },
+    {
+      "file": "components/use-library-panel-organization.ts",
+      "lines": 243,
+      "nonblankLines": 242,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 35,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 54
+    },
+    {
+      "file": "components/use-library-panel-removal.ts",
+      "lines": 183,
+      "nonblankLines": 182,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 32,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 6,
+      "functionCount": 12
+    },
+    {
+      "file": "components/use-library-panel-selection.ts",
+      "lines": 210,
+      "nonblankLines": 209,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 4,
+        "useRef": 4,
+        "useEffect": 1
+      },
+      "hookCount": 9,
+      "branches": {
+        "logic": 39,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 20
+    },
+    {
+      "file": "components/visual-editor-dialog.tsx",
+      "lines": 163,
+      "nonblankLines": 163,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 21
+      },
+      "jsxNodes": 22,
+      "jsxLines": 131,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "components/visual-editor-toolbar.tsx",
+      "lines": 210,
+      "nonblankLines": 208,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 2,
+        "jsx": 20
+      },
+      "jsxNodes": 15,
+      "jsxLines": 150,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "components/visual-editor-types.ts",
+      "lines": 53,
+      "nonblankLines": 51,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 0
+    },
+    {
+      "file": "components/visual-editor.tsx",
+      "lines": 1091,
+      "nonblankLines": 1087,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 13,
+        "useState": 6,
+        "useImageResources": 1,
+        "useLayoutEffect": 8,
+        "useEffect": 2,
+        "useDiagrams": 1,
+        "useAnnotations": 1
+      },
+      "hookCount": 32,
+      "branches": {
+        "logic": 172,
+        "jsx": 20
+      },
+      "jsxNodes": 15,
+      "jsxLines": 113,
+      "staticDataLines": 0,
+      "functionCount": 69
+    },
+    {
+      "file": "components/window-controls.tsx",
+      "lines": 33,
+      "nonblankLines": 32,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 1,
+        "useState": 1,
+        "useEffect": 1
+      },
+      "hookCount": 3,
+      "branches": {
+        "logic": 6,
+        "jsx": 1
+      },
+      "jsxNodes": 8,
+      "jsxLines": 5,
+      "staticDataLines": 0,
+      "functionCount": 9
+    },
+    {
+      "file": "components/windows-integration.tsx",
+      "lines": 209,
+      "nonblankLines": 207,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 1,
+        "useState": 4,
+        "useEffect": 1
+      },
+      "hookCount": 6,
+      "branches": {
+        "logic": 20,
+        "jsx": 20
+      },
+      "jsxNodes": 19,
+      "jsxLines": 108,
+      "staticDataLines": 22,
+      "functionCount": 8
+    },
+    {
+      "file": "components/workspace-controls.tsx",
+      "lines": 385,
+      "nonblankLines": 381,
+      "category": "jsx-ui",
+      "hooks": {
+        "useRef": 8,
+        "useId": 1,
+        "useLayoutEffect": 2,
+        "useEffect": 2,
+        "useSelectionTools": 1
+      },
+      "hookCount": 14,
+      "branches": {
+        "logic": 27,
+        "jsx": 45
+      },
+      "jsxNodes": 14,
+      "jsxLines": 187,
+      "staticDataLines": 0,
+      "functionCount": 28
+    },
+    {
+      "file": "components/workspace-find-bar.tsx",
+      "lines": 467,
+      "nonblankLines": 464,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 13,
+        "jsx": 49
+      },
+      "jsxNodes": 61,
+      "jsxLines": 374,
+      "staticDataLines": 0,
+      "functionCount": 39
+    },
+    {
+      "file": "components/workspace-find-context.ts",
+      "lines": 7,
+      "nonblankLines": 6,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useContext": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "components/workspace-find-library-panel.tsx",
+      "lines": 374,
+      "nonblankLines": 370,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 16,
+        "jsx": 30
+      },
+      "jsxNodes": 56,
+      "jsxLines": 270,
+      "staticDataLines": 0,
+      "functionCount": 29
+    },
+    {
+      "file": "components/workspace-find-options.tsx",
+      "lines": 83,
+      "nonblankLines": 82,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 6
+      },
+      "jsxNodes": 6,
+      "jsxLines": 58,
+      "staticDataLines": 0,
+      "functionCount": 4
+    },
+    {
+      "file": "components/workspace-find-types.ts",
+      "lines": 62,
+      "nonblankLines": 60,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 0
+    },
+    {
+      "file": "components/workspace-find.tsx",
+      "lines": 130,
+      "nonblankLines": 126,
+      "category": "jsx-ui",
+      "hooks": {
+        "useBodyFindTarget": 1,
+        "useWorkspaceFindSession": 1,
+        "useWorkspaceFindAdapters": 1,
+        "useWorkspaceFindLibrary": 1,
+        "useWorkspaceFindSearch": 1,
+        "useWorkspaceFindSourceFallback": 1,
+        "useWorkspaceFindNavigation": 1,
+        "useWorkspaceFindInteractions": 1,
+        "useMemo": 1,
+        "useContext": 1
+      },
+      "hookCount": 10,
+      "branches": {
+        "logic": 1,
+        "jsx": 1
+      },
+      "jsxNodes": 4,
+      "jsxLines": 34,
+      "staticDataLines": 0,
+      "functionCount": 5
+    },
+    {
+      "file": "desktop/main.tsx",
+      "lines": 20,
+      "nonblankLines": 19,
+      "category": "jsx-ui",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 2,
+      "jsxLines": 3,
+      "staticDataLines": 0,
+      "functionCount": 0
+    },
+    {
+      "file": "hooks/use-annotations.ts",
+      "lines": 116,
+      "nonblankLines": 115,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 5,
+        "useEffectEvent": 2,
+        "useRef": 2,
+        "useEffect": 3
+      },
+      "hookCount": 12,
+      "branches": {
+        "logic": 54,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 36
+    },
+    {
+      "file": "hooks/use-body-activation.ts",
+      "lines": 102,
+      "nonblankLines": 100,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 6,
+        "useState": 1,
+        "useEffect": 1,
+        "useLayoutEffect": 1
+      },
+      "hookCount": 9,
+      "branches": {
+        "logic": 44,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 17
+    },
+    {
+      "file": "hooks/use-compact-search-engine.ts",
+      "lines": 44,
+      "nonblankLines": 39,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 2,
+        "useState": 2,
+        "useEffect": 2
+      },
+      "hookCount": 6,
+      "branches": {
+        "logic": 16,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 1,
+      "functionCount": 9
+    },
+    {
+      "file": "hooks/use-comparison-undo.ts",
+      "lines": 12,
+      "nonblankLines": 12,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 1,
+        "useEffect": 1
+      },
+      "hookCount": 2,
+      "branches": {
+        "logic": 16,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 11
+    },
+    {
+      "file": "hooks/use-diagrams.ts",
+      "lines": 41,
+      "nonblankLines": 40,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useEffect": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 13,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "hooks/use-document-close.ts",
+      "lines": 172,
+      "nonblankLines": 169,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 3,
+        "useEffectEvent": 2,
+        "useEffect": 3
+      },
+      "hookCount": 8,
+      "branches": {
+        "logic": 34,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 21
+    },
+    {
+      "file": "hooks/use-document-file-commands.ts",
+      "lines": 402,
+      "nonblankLines": 399,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 4,
+        "useRef": 1,
+        "useCallback": 4
+      },
+      "hookCount": 9,
+      "branches": {
+        "logic": 74,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 31
+    },
+    {
+      "file": "hooks/use-document-zoom.ts",
+      "lines": 45,
+      "nonblankLines": 44,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useCallback": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 7,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 4
+    },
+    {
+      "file": "hooks/use-editor-mode-controller.ts",
+      "lines": 279,
+      "nonblankLines": 273,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 2,
+        "useLayoutEffect": 2,
+        "usePendingTask": 1
+      },
+      "hookCount": 5,
+      "branches": {
+        "logic": 69,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 13
+    },
+    {
+      "file": "hooks/use-editor-warmup.ts",
+      "lines": 19,
+      "nonblankLines": 18,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useEffect": 1
+      },
+      "hookCount": 1,
+      "branches": {
+        "logic": 3,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "hooks/use-file-monitor.ts",
+      "lines": 67,
+      "nonblankLines": 65,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 1,
+        "useEffectEvent": 1,
+        "useEffect": 1,
+        "useCallback": 1
+      },
+      "hookCount": 4,
+      "branches": {
+        "logic": 23,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 14
+    },
+    {
+      "file": "hooks/use-image-resources.ts",
+      "lines": 89,
+      "nonblankLines": 87,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 1,
+        "useEffect": 1
+      },
+      "hookCount": 2,
+      "branches": {
+        "logic": 31,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 19
+    },
+    {
+      "file": "hooks/use-library-removal.ts",
+      "lines": 311,
+      "nonblankLines": 308,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 66,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 32
+    },
+    {
+      "file": "hooks/use-local-folders.ts",
+      "lines": 321,
+      "nonblankLines": 320,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 3,
+        "useRef": 6,
+        "useLayoutEffect": 1,
+        "useEffectEvent": 2,
+        "useEffect": 1
+      },
+      "hookCount": 13,
+      "branches": {
+        "logic": 64,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 45
+    },
+    {
+      "file": "hooks/use-markdown-preview.ts",
+      "lines": 164,
+      "nonblankLines": 161,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 2,
+        "useMemo": 1,
+        "useEffect": 3,
+        "useRef": 1
+      },
+      "hookCount": 7,
+      "branches": {
+        "logic": 44,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 2,
+      "functionCount": 17
+    },
+    {
+      "file": "hooks/use-pending-task.ts",
+      "lines": 95,
+      "nonblankLines": 93,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 4,
+        "useMemo": 1,
+        "useState": 1,
+        "useLayoutEffect": 1,
+        "useCallback": 5
+      },
+      "hookCount": 12,
+      "branches": {
+        "logic": 13,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 15
+    },
+    {
+      "file": "hooks/use-reader-library-state.ts",
+      "lines": 36,
+      "nonblankLines": 35,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 8
+      },
+      "hookCount": 8,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 2
+    },
+    {
+      "file": "hooks/use-reader-persistence.ts",
+      "lines": 75,
+      "nonblankLines": 73,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 2,
+        "useRef": 1,
+        "useEffectEvent": 1,
+        "useEffect": 2
+      },
+      "hookCount": 6,
+      "branches": {
+        "logic": 9,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "hooks/use-reader-tools.ts",
+      "lines": 46,
+      "nonblankLines": 45,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useImageResources": 1,
+        "useEffect": 1
+      },
+      "hookCount": 2,
+      "branches": {
+        "logic": 14,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 11
+    },
+    {
+      "file": "hooks/use-source-preview.ts",
+      "lines": 160,
+      "nonblankLines": 159,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 2,
+        "useLayoutEffect": 1
+      },
+      "hookCount": 3,
+      "branches": {
+        "logic": 26,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 19
+    },
+    {
+      "file": "hooks/use-source-selection.ts",
+      "lines": 292,
+      "nonblankLines": 291,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 4,
+        "useLayoutEffect": 2
+      },
+      "hookCount": 6,
+      "branches": {
+        "logic": 82,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 28
+    },
+    {
+      "file": "hooks/use-transient-notice.ts",
+      "lines": 36,
+      "nonblankLines": 33,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 1,
+        "useRef": 1,
+        "useCallback": 2,
+        "useEffect": 1
+      },
+      "hookCount": 5,
+      "branches": {
+        "logic": 7,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 9
+    },
+    {
+      "file": "hooks/use-workspace-find-adapters.ts",
+      "lines": 38,
+      "nonblankLines": 35,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 2,
+        "useCallback": 2
+      },
+      "hookCount": 4,
+      "branches": {
+        "logic": 2,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 6
+    },
+    {
+      "file": "hooks/use-workspace-find-body.ts",
+      "lines": 175,
+      "nonblankLines": 174,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useWorkspaceFind": 1,
+        "useRef": 1,
+        "useLayoutEffect": 1,
+        "useEffect": 1
+      },
+      "hookCount": 4,
+      "branches": {
+        "logic": 33,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 13
+    },
+    {
+      "file": "hooks/use-workspace-find-interactions.ts",
+      "lines": 169,
+      "nonblankLines": 165,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 2,
+        "useLayoutEffect": 1,
+        "useEffect": 2
+      },
+      "hookCount": 5,
+      "branches": {
+        "logic": 47,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 12
+    },
+    {
+      "file": "hooks/use-workspace-find-library.ts",
+      "lines": 154,
+      "nonblankLines": 149,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useState": 12,
+        "useRef": 1,
+        "useEffect": 1
+      },
+      "hookCount": 14,
+      "branches": {
+        "logic": 11,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 16
+    },
+    {
+      "file": "hooks/use-workspace-find-navigation.ts",
+      "lines": 195,
+      "nonblankLines": 192,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 1,
+        "useEffect": 2
+      },
+      "hookCount": 3,
+      "branches": {
+        "logic": 53,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 16
+    },
+    {
+      "file": "hooks/use-workspace-find-search.ts",
+      "lines": 193,
+      "nonblankLines": 191,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useMemo": 4,
+        "useCompactSearchEngine": 1
+      },
+      "hookCount": 5,
+      "branches": {
+        "logic": 42,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 16
+    },
+    {
+      "file": "hooks/use-workspace-find-session.ts",
+      "lines": 240,
+      "nonblankLines": 234,
+      "category": "logic-or-adapter",
+      "hooks": {
+        "useRef": 5,
+        "useState": 9,
+        "useTransientNotice": 1,
+        "useLayoutEffect": 1,
+        "useCallback": 3,
+        "useEffect": 2
+      },
+      "hookCount": 21,
+      "branches": {
+        "logic": 35,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 20
+    },
+    {
+      "file": "lib/annotations.ts",
+      "lines": 142,
+      "nonblankLines": 137,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 104,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 4,
+      "functionCount": 28
+    },
+    {
+      "file": "lib/brand.ts",
+      "lines": 6,
+      "nonblankLines": 6,
+      "category": "static-data",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 6,
+      "functionCount": 0
+    },
+    {
+      "file": "lib/compact-search.ts",
+      "lines": 291,
+      "nonblankLines": 270,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 77,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 8,
+      "functionCount": 32
+    },
+    {
+      "file": "lib/compact-search.worker.ts",
+      "lines": 58,
+      "nonblankLines": 55,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 24,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 2,
+      "functionCount": 3
+    },
+    {
+      "file": "lib/comparison.ts",
+      "lines": 26,
+      "nonblankLines": 26,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 8,
+      "functionCount": 3
+    },
+    {
+      "file": "lib/dialog-focus.ts",
+      "lines": 29,
+      "nonblankLines": 26,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 7,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 5
+    },
+    {
+      "file": "lib/document-export.ts",
+      "lines": 298,
+      "nonblankLines": 297,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 57,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 6,
+      "functionCount": 23
+    },
+    {
+      "file": "lib/document-intelligence.ts",
+      "lines": 256,
+      "nonblankLines": 252,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 124,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 2,
+      "functionCount": 22
+    },
+    {
+      "file": "lib/document-source.ts",
+      "lines": 63,
+      "nonblankLines": 58,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 21,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 7
+    },
+    {
+      "file": "lib/documents.ts",
+      "lines": 81,
+      "nonblankLines": 77,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 13,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 4
+    },
+    {
+      "file": "lib/dom-find-text.ts",
+      "lines": 103,
+      "nonblankLines": 103,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 34,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 13,
+      "functionCount": 6
+    },
+    {
+      "file": "lib/editing-i18n.ts",
+      "lines": 139,
+      "nonblankLines": 138,
+      "category": "static-data",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 139,
+      "functionCount": 0
+    },
+    {
+      "file": "lib/editing-viewport.ts",
+      "lines": 104,
+      "nonblankLines": 104,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 46,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 12
+    },
+    {
+      "file": "lib/editor-commands.ts",
+      "lines": 191,
+      "nonblankLines": 186,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 41,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "lib/editor-history.ts",
+      "lines": 45,
+      "nonblankLines": 42,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 12,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 14
+    },
+    {
+      "file": "lib/editor-session.ts",
+      "lines": 202,
+      "nonblankLines": 184,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 61,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 5,
+      "functionCount": 38
+    },
+    {
+      "file": "lib/editor-text.ts",
+      "lines": 28,
+      "nonblankLines": 28,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 6,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 2
+    },
+    {
+      "file": "lib/font-preview.ts",
+      "lines": 77,
+      "nonblankLines": 76,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 23,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "lib/fonts.ts",
+      "lines": 18,
+      "nonblankLines": 18,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 0
+    },
+    {
+      "file": "lib/i18n.ts",
+      "lines": 1083,
+      "nonblankLines": 1079,
+      "category": "static-data-with-logic",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 5,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 1048,
+      "functionCount": 1
+    },
+    {
+      "file": "lib/layout-limits.ts",
+      "lines": 2,
+      "nonblankLines": 2,
+      "category": "static-data",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 2,
+      "functionCount": 0
+    },
+    {
+      "file": "lib/library-backup.ts",
+      "lines": 63,
+      "nonblankLines": 62,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 33,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 15
+    },
+    {
+      "file": "lib/library-i18n.ts",
+      "lines": 244,
+      "nonblankLines": 244,
+      "category": "static-data",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 244,
+      "functionCount": 0
+    },
+    {
+      "file": "lib/library-workspace.ts",
+      "lines": 211,
+      "nonblankLines": 204,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 72,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 33
+    },
+    {
+      "file": "lib/markdown-extensions.ts",
+      "lines": 57,
+      "nonblankLines": 56,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 23,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 6
+    },
+    {
+      "file": "lib/markdown-preview-cache.ts",
+      "lines": 92,
+      "nonblankLines": 85,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 24,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 1,
+      "functionCount": 11
+    },
+    {
+      "file": "lib/markdown-search-text.ts",
+      "lines": 123,
+      "nonblankLines": 117,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 64,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 4,
+      "functionCount": 10
+    },
+    {
+      "file": "lib/markdown-worker.ts",
+      "lines": 12,
+      "nonblankLines": 11,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 1,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "lib/markdown.ts",
+      "lines": 226,
+      "nonblankLines": 222,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 69,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 16
+    },
+    {
+      "file": "lib/mermaid-renderer.ts",
+      "lines": 37,
+      "nonblankLines": 36,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 16,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 6
+    },
+    {
+      "file": "lib/native-file-contract.ts",
+      "lines": 172,
+      "nonblankLines": 169,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 55,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 7
+    },
+    {
+      "file": "lib/native-files.ts",
+      "lines": 100,
+      "nonblankLines": 98,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 17,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 9
+    },
+    {
+      "file": "lib/original-recognition-backend.ts",
+      "lines": 68,
+      "nonblankLines": 66,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 22,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 10
+    },
+    {
+      "file": "lib/original-source.ts",
+      "lines": 216,
+      "nonblankLines": 210,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 120,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 3,
+      "functionCount": 21
+    },
+    {
+      "file": "lib/pdf-source.ts",
+      "lines": 271,
+      "nonblankLines": 266,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 101,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 1,
+      "functionCount": 33
+    },
+    {
+      "file": "lib/preview-lines.ts",
+      "lines": 50,
+      "nonblankLines": 46,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 16,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 5
+    },
+    {
+      "file": "lib/reader-storage.ts",
+      "lines": 390,
+      "nonblankLines": 377,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 156,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 2,
+      "functionCount": 56
+    },
+    {
+      "file": "lib/reading-anchor.ts",
+      "lines": 180,
+      "nonblankLines": 174,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 44,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 8
+    },
+    {
+      "file": "lib/reading-navigation.ts",
+      "lines": 83,
+      "nonblankLines": 79,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 19,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 10
+    },
+    {
+      "file": "lib/recognition-task-runner.ts",
+      "lines": 96,
+      "nonblankLines": 94,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 25,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 12
+    },
+    {
+      "file": "lib/recognition-task-store.ts",
+      "lines": 216,
+      "nonblankLines": 214,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 101,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 3,
+      "functionCount": 62
+    },
+    {
+      "file": "lib/settings.ts",
+      "lines": 136,
+      "nonblankLines": 133,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 22,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 23,
+      "functionCount": 5
+    },
+    {
+      "file": "lib/source-selection-map.ts",
+      "lines": 71,
+      "nonblankLines": 70,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 55,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 4
+    },
+    {
+      "file": "lib/source-viewport.ts",
+      "lines": 64,
+      "nonblankLines": 60,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 5,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 5
+    },
+    {
+      "file": "lib/startup-feedback.ts",
+      "lines": 21,
+      "nonblankLines": 17,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 1,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 4
+    },
+    {
+      "file": "lib/storage-errors.ts",
+      "lines": 7,
+      "nonblankLines": 7,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 5,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "lib/structured-draft-store.ts",
+      "lines": 236,
+      "nonblankLines": 233,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 101,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 1,
+      "functionCount": 60
+    },
+    {
+      "file": "lib/tesseract-result.ts",
+      "lines": 67,
+      "nonblankLines": 66,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 36,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 2
+    },
+    {
+      "file": "lib/themes.ts",
+      "lines": 13,
+      "nonblankLines": 13,
+      "category": "static-data-with-logic",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 4,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 7,
+      "functionCount": 3
+    },
+    {
+      "file": "lib/utils.ts",
+      "lines": 6,
+      "nonblankLines": 5,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 0,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 1
+    },
+    {
+      "file": "lib/visual-commands.ts",
+      "lines": 120,
+      "nonblankLines": 115,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 28,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 15
+    },
+    {
+      "file": "lib/visual-editor-address.ts",
+      "lines": 8,
+      "nonblankLines": 8,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 3,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 3
+    },
+    {
+      "file": "lib/visual-editor-session.ts",
+      "lines": 155,
+      "nonblankLines": 154,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 29,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 1,
+      "functionCount": 11
+    },
+    {
+      "file": "lib/visual-input-rules.ts",
+      "lines": 53,
+      "nonblankLines": 50,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 22,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 5
+    },
+    {
+      "file": "lib/visual-markdown.ts",
+      "lines": 237,
+      "nonblankLines": 233,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 42,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 12,
+      "functionCount": 20
+    },
+    {
+      "file": "lib/visual-outline.ts",
+      "lines": 14,
+      "nonblankLines": 13,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 4,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 2
+    },
+    {
+      "file": "lib/windows-integration.ts",
+      "lines": 104,
+      "nonblankLines": 101,
+      "category": "logic-or-adapter",
+      "hooks": {},
+      "hookCount": 0,
+      "branches": {
+        "logic": 23,
+        "jsx": 0
+      },
+      "jsxNodes": 0,
+      "jsxLines": 0,
+      "staticDataLines": 0,
+      "functionCount": 11
+    }
+  ]
+}

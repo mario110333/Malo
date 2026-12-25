@@ -1,0 +1,46 @@
+/* Shared editing surfaces use the existing theme and tool dimensions. */
+.operation-hint { position:fixed; inset:auto; margin:0; border:0; border-radius:6px; padding:7px 10px; max-width:min(320px,calc(100vw - 16px)); background:var(--foreground,#20252b); color:var(--background,#fff); font:12px/1.5 system-ui; box-shadow:0 3px 12px #0003; pointer-events:none; }
+.reader-shell button[data-variant=ghost], .reader-shell button[data-variant=outline], .reader-shell button[data-variant=secondary] { color:var(--foreground); }
+.reader-shell button[data-variant=outline] { background:var(--paper); border-color:var(--border); }
+.reader-shell button[data-variant=secondary] { background:var(--secondary); }
+.paragraph-style { min-width:200px; justify-content:space-between!important; line-height:1.35; }
+.paragraph-style.style-0 { font-size:14px!important; font-weight:400; }
+.paragraph-style.style-1 { font-size:26px!important; font-weight:750; }
+.paragraph-style.style-2 { font-size:23px!important; font-weight:700; }
+.paragraph-style.style-3 { font-size:20px!important; font-weight:650; }
+.paragraph-style.style-4 { font-size:18px!important; font-weight:600; }
+.paragraph-style.style-5 { font-size:16px!important; font-weight:600; }
+.paragraph-style.style-6 { font-size:14px!important; font-weight:600; }
+.reader-shell button[aria-pressed=true] { background:color-mix(in srgb,var(--primary) 14%,var(--background)); color:var(--primary); }
+.reader-shell button[aria-disabled=true] { opacity:.55; cursor:not-allowed; }
+.action-menu-popup { max-width:calc(100vw - 16px); max-height:calc(100dvh - 16px); overflow:auto; }
+.table-picker { width:min(280px,calc(100vw - 44px)); display:grid; gap:12px; padding:8px; }
+.table-picker output { font-size:13px; }
+.table-picker-grid { display:grid; gap:3px; outline-offset:4px; }
+.table-picker-grid tbody { display:contents; }
+.table-picker-grid tr { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:3px; }
+.table-picker-grid td { padding:0; border:0; display:flex; }
+.reader-shell .table-picker-grid button { padding:0; width:100%; min-width:0; min-height:0; height:22px; border:1px solid var(--border); border-radius:3px; background:var(--background); }
+.reader-shell .table-picker-grid td[aria-selected=true] button { background:color-mix(in srgb,var(--primary) 23%,var(--background)); border-color:var(--primary); }
+.table-size-inputs { display:flex; gap:12px; }
+.table-size-inputs label { display:flex; align-items:center; gap:6px; }
+.table-size-inputs input { width:72px; border:1px solid var(--border); border-radius:6px; padding:5px; background:var(--background); color:var(--foreground); }
+.editor-format-tools { flex-wrap:nowrap; min-width:0; gap:4px; }
+.reader-shell .editor-format-tools > button, .reader-shell .editor-format-tools > .action-menu > button { font-size:12px; min-width:32px; white-space:nowrap; }
+.editor-format-tools > .action-menu > button { white-space:nowrap; }
+.source-option { display:flex; gap:8px; padding:8px; justify-content:space-between; font-size:13px; }
+.source-option select { background:var(--background); color:var(--foreground); border:1px solid var(--border); border-radius:6px; }
+.source-editor-body { position:relative; flex:1; min-height:0; display:flex; min-width:0; }
+.source-editor-body .markdown-editor { flex:1; min-width:0; }
+.cm-preview-viewport { background:color-mix(in srgb,var(--primary) 7%,transparent); }
+.mode-split.source-stacked > .reader-scroll { grid-column:1; grid-row:3; }
+.mode-split.source-stacked > .editor-host { grid-column:1; grid-row:1; overflow:hidden; }
+.mode-split.source-stacked > .horizontal-divider { grid-column:1; grid-row:2; height:8px; width:100%; cursor:row-resize; }
+.horizontal-divider::before { inset:-3px 0; }
+.document-panels:not(.mode-read) { container-type:inline-size; }
+.editor-host { container-type:inline-size; }
+.format-toolbar.editor-format-tools { flex-wrap:nowrap; }
+@container(max-width:680px) { .reader-shell .editor-format-tools > button, .reader-shell .editor-format-tools > .action-menu > button { font-size:0; gap:2px; } }
+@container(max-width:560px) { .format-toolbar.editor-format-tools { gap:2px; padding:4px; } .format-toolbar.editor-format-tools > .action-menu { margin:0; } .format-toolbar.editor-format-tools > .action-menu > button { gap:2px; padding:4px; } }
+@media(max-height:500px) { .source-map-status { display:none; } }
+

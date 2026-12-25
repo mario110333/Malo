@@ -1,0 +1,81 @@
+{
+  "upstream": "https://github.com/liberationfonts/liberation-1.7-fonts/tree/819661898cf7b177602210b019821e98e4d901b3",
+  "pdfjs": "https://github.com/mozilla/pdf.js/tree/v6.4.299/external/standard_fonts",
+  "license": "GPL version 2 with the Liberation font exception. See License.txt and COPYING.",
+  "sourceArchive": "LiberationSans-1.07.4.zip",
+  "archiveSha256": "3141e9f2ff288153c56241274776e5c7f294f079cc91303ec7158d2a81b7ccf2",
+  "files": [
+    {
+      "path": "src/LiberationSans-Regular.sfd",
+      "gitBlob": "36528ffbd6c3a990d133b180865bfbeb83df659c",
+      "sha256": "b0b85c9c3617efb38f9bb7734ad811c81e9b40bff7ace71c827615a9a405e531"
+    },
+    {
+      "path": "src/LiberationSans-Italic.sfd",
+      "gitBlob": "167705e80919d99959d2c7677731697fbaa2af11",
+      "sha256": "c0c3b8f2e7e212339666b0228437379c78441f5bebead47b9c80df96850c3c89"
+    },
+    {
+      "path": "src/LiberationSans-Bold.sfd",
+      "gitBlob": "615330450faacaac35fb6df7a019a3615886bfe4",
+      "sha256": "83fb5f250d3d167e94264af0f2b1e3942866e2c25e9a39f029fe9c1c7a214057"
+    },
+    {
+      "path": "src/LiberationSans-BoldItalic.sfd",
+      "gitBlob": "f694262f0239cfa038e6902b6d3ab09eb93f9f50",
+      "sha256": "6912e4c5f07eeb6db347624f4c3438c05fa1db622c4d980de5efc26a52ae4a5b"
+    },
+    {
+      "path": "Makefile",
+      "gitBlob": "7903b78f97b1e87a946cccea128e02000c2dc00a",
+      "sha256": "78f5441712f066d30a9bd525515cd40f0e956616133b89763c3a4156dc5e6af6"
+    },
+    {
+      "path": "scripts/fontexport.pe",
+      "gitBlob": "343f808ed6a683a3f2e1bf0252f825d65f068ca1",
+      "sha256": "cc3d3bf735b45aa5f1fdd983de140a7d54c4508281b19fc589afb5d9446f7ad5"
+    },
+    {
+      "path": "COPYING",
+      "gitBlob": "d511905c1647a1e311e8b20d5930a37a9c2531cd",
+      "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6"
+    },
+    {
+      "path": "License.txt",
+      "gitBlob": "e4a7e16f172d519b30ffeec67db7a57da2a7d637",
+      "sha256": "c40dd6adebad817defd68c7edad151d9c13d2ac3b4e1790ce2b727b024438b6d"
+    },
+    {
+      "path": "AUTHORS",
+      "gitBlob": "9062fe627822e8ad764b58f02947d82128103875",
+      "sha256": "0f056151c210fa1acc8dd8cf1ae3febbba19339322dcd9154c01a5991c001d28"
+    },
+    {
+      "path": "README",
+      "gitBlob": "89acc9f03aecc6664fc731939ec708f83d8b7798",
+      "sha256": "0f9c5beacf180de8cac8e04bc404d1db2f9ec5bd95e497f5162c98405cc2a99b"
+    }
+  ],
+  "fonts": [
+    {
+      "file": "LiberationSans-Regular.ttf",
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f",
+      "source": "src/LiberationSans-Regular.sfd"
+    },
+    {
+      "file": "LiberationSans-Italic.ttf",
+      "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512",
+      "source": "src/LiberationSans-Italic.sfd"
+    },
+    {
+      "file": "LiberationSans-Bold.ttf",
+      "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc",
+      "source": "src/LiberationSans-Bold.sfd"
+    },
+    {
+      "file": "LiberationSans-BoldItalic.ttf",
+      "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d",
+      "source": "src/LiberationSans-BoldItalic.sfd"
+    }
+  ]
+}

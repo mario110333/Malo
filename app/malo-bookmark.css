@@ -1,0 +1,88 @@
+/* 12-01. Notes and clustered hits share one header and keep the progress line stationary. */
+.malo-mark-ticks .action-menu-label {
+  font:600 11.5px/16px 'Segoe UI',sans-serif;padding:0 5px;min-width:18px;text-align:center;
+  border-radius:5px;background:var(--accent);color:var(--primary);
+}
+.reader-shell .malo-edges .malo-mark-ticks>div[data-here=false]>button:not(.menu-command) {
+  color:var(--mark-quiet);
+  --malo-bookmark-fill:color-mix(in srgb,var(--mark-quiet) 30%,var(--paper));
+}
+.malo-edges {--mark-quiet:#536562;--mark-line:#d5ddda;--mark-surface:#fff;}
+.theme-dark .malo-edges {--mark-quiet:#bdbbb9;--mark-line:#464646;--mark-surface:#303031;}
+.reader-shell .malo-edges .malo-mark-ticks>div[data-here=false]>button:is(:hover,:focus-visible):not(.menu-command) {
+  color:var(--primary);--malo-bookmark-fill:currentColor;
+}
+.reader-shell .malo-edges .mark-cluster>button[aria-expanded=true]:not(.menu-command) {background:transparent;}
+@container reading-pane (width >= 224px) {
+  .reader-shell .malo-edges .malo-progress .malo-mark-ticks :is(div,.action-menu)>button:not(.menu-command) {
+    position:relative;padding-bottom:clamp(0px,var(--footer-space) - 52px,10px);
+  }
+  .mark-cluster>button::after {
+    content:"";position:absolute;bottom:8px;left:calc(50% - 2px);border-radius:50%;
+    background:var(--primary);width:4px;height:4px;pointer-events:none;
+  }
+}
+.reader-shell .malo-edges .malo-mark-ticks>div:hover .action-menu-label {background:var(--primary);color:var(--primary-foreground);}
+.reader-shell .malo-edges :is(.mark-cluster,.malo-mark-editor)>.action-menu-popup {
+  width:min(360px,calc(100vw - 16px));max-height:calc(100dvh - 122px);
+  padding:7px 7px 6px;border-radius:14px;background:var(--mark-surface);
+  border:1px solid var(--mark-line);white-space:normal;
+  box-shadow:0 4px 12px #1321220a,0 12px 35px #1633311e;
+  font:400 14px/1.55 var(--malo-ui);
+}
+.mark-head {display:flex;gap:9px;align-items:center;min-height:39px;border-bottom:1px solid var(--border);margin-bottom:5px;padding:0 2px 5px 10px;color:var(--heading);font-size:14px;}
+.mark-head>.malo-icon {color:var(--primary);flex:none;}
+.mark-head strong {margin-right:calc(1em - 9px);}
+.mark-head :is(strong,b) {font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mark-head :is(time,span),.mark-list time,.mark-list small {color:var(--mark-quiet,var(--muted-foreground));font-variant-numeric:tabular-nums;font-size:12.5px;flex:none;}
+.reader-shell .malo-edges .mark-head>button:not(.menu-command) {
+  display:flex;align-items:center;justify-content:center;flex:none;margin-left:auto;min-height:32px;
+  min-width:32px;width:32px;height:32px;padding:0;background:transparent;border-radius:7px;
+}
+.reader-shell .malo-edges .mark-head button>.malo-icon {color:var(--muted-foreground);}
+.reader-shell .malo-edges .mark-head>button:not(.menu-command):hover {background:var(--accent);}
+.reader-shell .malo-edges .mark-list .menu-command {padding:10px;height:auto;min-height:48px;align-items:start;text-align:left;border-radius:7px;}
+.reader-shell .malo-edges .mark-list .menu-command-label {
+  display:grid;grid-template-columns:35px minmax(0,1fr) 38px;gap:9px;align-items:start;
+  white-space:normal;overflow-wrap:anywhere;font:400 14px/1.55 var(--malo-ui);width:100%;text-align:left;
+}
+.mark-list .menu-command-label>span:first-child {font:500 13px/21px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--mark-quiet);}
+.mark-list .menu-command-label>small,.mark-list .menu-command-label small {display:block;font-weight:410;margin-top:3px;}
+.mark-list .menu-command-label>time {text-align:right;}
+.reader-shell .malo-edges .mark-list [aria-current=location] {background:var(--accent);color:var(--primary);}
+.mark-list [aria-current=location] :is(.menu-command-label>span:first-child,time) {color:inherit;}
+.mark-list [aria-current=location] .menu-command-label>span:first-child {font-weight:600;}
+.malo-mark-note {display:grid;gap:11px;padding:5px 6px 6px;white-space:normal;overflow-wrap:anywhere;}
+.malo-mark-note p {margin:0 4px;font-size:14px;}
+.malo-mark-note textarea {
+  padding:6px 10px;font:inherit;font-size:14px;width:100%;height:36px;min-height:36px;max-height:32dvh;
+  background:var(--muted);border-radius:7px;border:1px solid var(--float-border);color:var(--heading);resize:vertical;
+}
+.mark-actions {display:flex;justify-content:space-between;align-items:center;padding:4px 6px;}
+.reader-shell .malo-edges .mark-actions .menu-command {width:auto;font-size:13.5px;min-height:32px;height:32px;color:var(--muted-foreground);padding:0 6px;}
+.mark-actions .menu-command-label {display:flex;align-items:center;gap:6px;}
+.mark-actions .menu-command svg {width:14px;height:14px;}
+.reader-shell .malo-edges .mark-actions .menu-command:last-child {background:var(--primary);color:var(--primary-foreground);padding-inline:15px;font-weight:600;}
+.reader-shell .malo-edges .mark-actions .menu-command:last-child:hover {filter:brightness(1.08);}
+.operation-hint:has(.mark-hint) {
+  background:var(--float-surface);color:var(--foreground);border:1px solid var(--float-border);box-shadow:var(--float-shadow);
+  padding:10px 15px 12px;width:min(310px,calc(100vw - 16px));border-radius:12px;
+  font:400 14px/1.55 var(--malo-ui);overflow-wrap:anywhere;
+}
+.mark-hint .mark-head {padding:0;border:none;min-height:24px;}
+.mark-hint .mark-head time {margin-left:auto;}
+.mark-hint>div:last-child {display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;}
+.malo-here {position:relative;}
+.malo-mark-receipt {
+  position:absolute;z-index:4;bottom:calc(100% + 4px);right:-68px;pointer-events:none;
+  display:flex;align-items:center;gap:7px;width:max-content;max-width:min(280px,55cqw);
+  color:var(--heading);font:400 14px/1.45 var(--malo-ui);white-space:nowrap;
+  background:var(--paper);border:1px solid var(--border);padding:8px 12px;border-radius:9px;
+  box-shadow:0 3px 14px #101c2021;
+}
+.malo-mark-receipt>span {overflow:hidden;text-overflow:ellipsis;}
+.malo-mark-receipt .malo-icon {color:var(--primary);flex:none;}
+@container reading-pane (width < 515px) {
+  .malo-edges .malo-here:has(.malo-mark-receipt) {position:static;}
+  .malo-mark-receipt {bottom:calc(100% + 3px);right:0;max-width:100%;}
+}
